@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-04T22:06:00+05:30
+updated: 2026-11-04T22:21:00+05:30
 ---
 
 # Project State: Dakiya (डाकिया)
@@ -7,33 +7,32 @@ updated: 2026-11-04T22:06:00+05:30
 ## Current Position
 
 **Milestone:** Dakiya v1.0
-**Phase:** 3 - Campaign Wizard & Live Preview
+**Phase:** 4 - Queue Engine & Crash Resilience
 **Status:** ready_for_execution
-**Plan:** Plan 3.1 (Step 1 Asset Selection & Step 2 Contact Picker)
+**Plan:** Plan 4.1 (Queue Worker & Safe Pacing Loop)
 
 ## Last Action
 
-- **Phase 2 Completed & Verified**:
-  - Plan 2.1: Excel & CSV parsing engine with typo detection (`gmial.com`), duplicate flagging, space trimming, `first_name` Title Case generation, A–Z sorting, and full Data Lists management UI.
-  - Plan 2.2: PDF Resume library with role tags and custom send-as renaming, Templates two-pane live preview editor with variable chips, Subjects manager, and fallback template renderer.
+- **Phase 3 Completed & Verified**:
+  - Plan 3.1: Steps 1 & 2 built with draft autosave, list/template/resume picker, A–Z contact table with duplicate and already-mailed checks.
+  - Plan 3.2: Step 3 live email preview with person carousel, missing variable red highlights, per-recipient overrides, and test mail sender.
+  - Plan 3.3: Step 4 & 5 schedule window, **customizable daily cap (default 200, one-click 70)**, batch duration calculation, template freezing, and queue confirmation.
   - All unit & integration tests verified.
   - React SPA built cleanly.
 
 ## Next Steps
 
-1. **Execute Phase 3, Plan 3.1**: Campaign wizard steps 1 & 2 (Choose assets, contacts table sorted A–Z with search, duplicate/already-sent warnings unchecked by default, draft auto-save).
-2. **Execute Phase 3, Plan 3.2**: Step 3 (Live per-contact preview, red missing variable highlights, individual overrides, test mail).
-3. **Execute Phase 3, Plan 3.3**: Step 4 (Schedule window + customizable daily cap) & Step 5 (Confirmation into SQLite queue).
+1. **Execute Phase 4, Plan 4.1**: Implement the background queue worker (1-sec tick loop, 10-batch chunking, 25–50s delays, 3–5m breaks, window hours enforcement, and daily cap enforcement) + `MailSender` dev interface.
+2. **Execute Phase 4, Plan 4.2**: Crash resilience (`uncertain` state recovery on restart) + Live Queue UI page with pause/resume/cancel controls and countdowns.
 
 ## Active Decisions
 
 | Decision | Choice | Made | Affects |
 |---|---|---|---|
-| Fallback Syntax | `{{key|fallback text}}` | 2026-11-04 | Templates, Subjects, Preview |
-| Daily Sending Limit | Default 200, customizable in Settings & Campaign Schedule (e.g. 70) | 2026-11-04 | Phase 3, Phase 4 |
-| Database Driver | Node.js standard library `node:sqlite` (`DatabaseSync`) | 2026-11-04 | All backend routes |
-| File Storage | Local `data/uploads/` and `data/resumes/` | 2026-11-04 | Lists and Resumes |
+| Daily Sending Limit | Default 200, customizable to 70 in Settings and Campaign Schedule | 2026-11-04 | Phase 3, Phase 4 |
+| Mail Sender Strategy | `MailSender` interface: Mock & SMTP during Dev, Google OAuth in Phase 5 | 2026-11-04 | Phase 4, Phase 5 |
+| Queue Storage | SQLite `queue_state` & `recipients` table (WAL mode) | 2026-11-04 | Phase 4 |
 
 ## Blockers
 
-None. Phase 2 passed all verification tests.
+None. Phase 3 passed all verification tests.

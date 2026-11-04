@@ -5,6 +5,8 @@ import { apiRequest } from '../../api/client';
 import { StepChoose } from './StepChoose';
 import { StepSelect } from './StepSelect';
 import { StepPreview } from './StepPreview';
+import { StepSchedule } from './StepSchedule';
+import { StepConfirm } from './StepConfirm';
 
 const STEPS = [
   { num: 1, label: 'Choose Assets' },
@@ -140,23 +142,19 @@ export const CampaignWizard: React.FC = () => {
           />
         )}
 
-        {currentStep >= 4 && (
-          <div className="bg-malt rounded-xl border border-turmeric/15 p-12 text-center space-y-3">
-            <h4 className="font-display text-lg font-bold text-ghost">
-              Step {currentStep}: Next Step Underway
-            </h4>
-            <p className="text-sm text-muted">
-              Steps 1 & 2 are complete. Steps 3, 4, 5 are being connected next.
-            </p>
-            <div className="pt-2">
-              <button
-                onClick={() => goToStep(2)}
-                className="px-4 py-2 rounded-lg bg-malt-raised text-xs text-ghost hover:text-turmeric"
-              >
-                Back to Select People
-              </button>
-            </div>
-          </div>
+        {currentStep === 4 && (
+          <StepSchedule
+            campaignId={campaign.id}
+            onBack={() => goToStep(3)}
+            onNext={() => goToStep(5)}
+          />
+        )}
+
+        {currentStep === 5 && (
+          <StepConfirm
+            campaignId={campaign.id}
+            onBack={() => goToStep(4)}
+          />
         )}
       </div>
     </div>

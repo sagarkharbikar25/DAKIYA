@@ -47,22 +47,14 @@ updated: 2026-11-04T21:00:00+05:30
 ---
 
 ### Phase 3: Campaign Wizard & Live Preview
-**Status:** ⬜ Not Started
+**Status:** ✅ Complete
 **Objective:** Build the 5-step draft-safe campaign creator with contact selection, per-person customization, scheduling with daily limit adjustment, and queue snapshotting.
 **Depends on:** Phase 2
 
 **Plans:**
-- [ ] **Plan 3.1: Steps 1 & 2 (Asset Selection & Contact Filtering)**
-  - Step 1: Select data list, template, subject, and resume with draft autosave.
-  - Step 2: Interactive contacts table sorted A–Z with checkboxes, search, and warning badges. Uncheck invalid and previously-mailed contacts by default.
-- [ ] **Plan 3.2: Step 3 (Preview, Overrides & Test Mail)**
-  - Render actual emails for each selected contact. Highlight missing variables in red.
-  - Support "Edit this mail only" (individual override) vs "Edit for everyone" (campaign template override).
-  - "Send test to me" button to preview email in the user's personal inbox.
-- [ ] **Plan 3.3: Steps 4 & 5 (Scheduling, Daily Cap & Confirmation)**
-  - Step 4: Schedule window configuration (default 7:00 PM – 11:00 PM IST) and **customizable daily cap** (default 200, easy preset/input for ~70).
-  - Calculate realistic batch time estimates before launching.
-  - Step 5: Freeze template/subject snapshots, commit recipients to database, and push to queue.
+- [x] **Plan 3.1: Steps 1 & 2 (Asset Selection & Contact Filtering)**
+- [x] **Plan 3.2: Step 3 (Preview, Overrides & Test Mail)**
+- [x] **Plan 3.3: Steps 4 & 5 (Scheduling, Daily Cap & Confirmation)**
 
 ---
 
@@ -112,7 +104,7 @@ updated: 2026-11-04T21:00:00+05:30
 |---|---|---|---|---|
 | **1** | Foundation & Project Shell | ✅ Complete | 2/2 | 100% |
 | **2** | Asset Management (Data, Resumes, Templates) | ✅ Complete | 2/2 | 100% |
-| **3** | Campaign Wizard & Live Preview | ⬜ Not Started | 0/3 | — |
+| **3** | Campaign Wizard & Live Preview | ✅ Complete | 3/3 | 100% |
 | **4** | Queue Engine & Crash Resilience | ⬜ Not Started | 0/2 | — |
 | **5** | Google OAuth, Follow-ups, Dashboard & Launcher | ⬜ Not Started | 0/3 | — |
 

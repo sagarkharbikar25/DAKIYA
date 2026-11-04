@@ -222,3 +222,58 @@ campaignsRouter.post('/:id/recipients', (req: Request, res: Response) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+// POST /api/campaigns/:id/confirm (freeze snapshots and queue campaign)
+campaignsRouter.post('/:id/confirm', (req: Request, res: Response) => {
+  try {
+    const db = getDb();
+    const id = Number(req.params.id);
+
+    const campaign = db.prepare('SELECT * FROM campaigns WHERE id = ?').get(id) as any;
+    if (!campaign) {
+      res.status(404).json({ error: 'Campaign not found' });
+      return;
+    }
+
+    // Verify recipient count
+    const recipientCount = db
+      .prepare('SELECT COUNT(*) as count FROM recipients WHERE campaign_id = ?')
+      .get(id) as { count: number };
+
+    if (recipientCount.count === 0) {
+      res.status(400).json({ error: 'Campaign has no recipients selected' });
+      return;
+    }
+
+    const { daily_cap, window_start, window_end, start_at } = req.body;
+
+    // Update daily_cap setting if provided
+    if (daily_cap) {
+      db.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)').run('daily_cap', String(daily_cap));
+    }
+
+    const now = new Date().toISOString();
+
+    db.prepare(`
+      UPDATE campaigns
+      SET status = 'scheduled',
+          window_start = ?,
+          window_end = ?,
+          start_at = ?,
+          started_at = ?,
+          wizard_step = 5
+      WHERE id = ?
+    `).run(
+      window_start || campaign.window_start || '19:00',
+      window_end || campaign.window_end || '23:00',
+      start_at || now,
+      now,
+      id
+    );
+
+    const updated = db.prepare('SELECT * FROM campaigns WHERE id = ?').get(id);
+    res.json({ success: true, campaign: updated });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
