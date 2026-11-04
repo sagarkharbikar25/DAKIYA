@@ -12,7 +12,9 @@ import { templatesRouter } from './routes/templates';
 import { subjectsRouter } from './routes/subjects';
 import { campaignsRouter } from './routes/campaigns';
 import { previewRouter } from './routes/preview';
+import { queueRouter } from './routes/queue';
 import { startQueueWorker } from './queue/worker';
+import { recoverInFlightEmails } from './queue/recovery';
 
 const app = express();
 
@@ -40,6 +42,7 @@ app.use('/api/templates', templatesRouter);
 app.use('/api/subjects', subjectsRouter);
 app.use('/api/campaigns', campaignsRouter);
 app.use('/api/campaigns', previewRouter);
+app.use('/api/queue', queueRouter);
 
 // Serve built client assets in production if available
 const clientDistPath = path.resolve(__dirname, '../../client/dist');
@@ -53,6 +56,7 @@ if (fs.existsSync(clientDistPath)) {
 // Start server
 app.listen(PORT, HOST, () => {
   console.log(`Dakiya server running on http://${HOST}:${PORT}`);
+  recoverInFlightEmails();
   startQueueWorker();
 });
 
