@@ -7,6 +7,9 @@ import { getDb } from './db/connection';
 import { authGuard, SESSION_TOKEN } from './middleware/auth-guard';
 import { settingsRouter } from './routes/settings';
 import { listsRouter } from './routes/lists';
+import { resumesRouter } from './routes/resumes';
+import { templatesRouter } from './routes/templates';
+import { subjectsRouter } from './routes/subjects';
 
 const app = express();
 
@@ -29,6 +32,9 @@ app.use(authGuard);
 // API routes
 app.use('/api/settings', settingsRouter);
 app.use('/api/lists', listsRouter);
+app.use('/api/resumes', resumesRouter);
+app.use('/api/templates', templatesRouter);
+app.use('/api/subjects', subjectsRouter);
 
 // Serve built client assets in production if available
 const clientDistPath = path.resolve(__dirname, '../../client/dist');

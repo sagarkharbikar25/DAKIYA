@@ -20,3 +20,4 @@ Established monorepo workspace (`client` and `server`), configured TypeScript, i
 - `server/src/middleware/auth-guard.ts`
 - `server/src/routes/settings.ts`
 - `server/src/index.ts`
+

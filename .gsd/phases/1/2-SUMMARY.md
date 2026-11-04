@@ -25,3 +25,4 @@ Scaffolded React + Vite + Tailwind CSS frontend in `client/` using the exact ref
 - `client/src/components/Header.tsx`
 - `client/src/components/Layout.tsx`
 - `client/src/pages/*` (Dashboard, Campaigns, Templates, Subjects, Resumes, DataLists, Queue, History, Settings)
+

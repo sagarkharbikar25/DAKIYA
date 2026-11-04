@@ -36,20 +36,13 @@ updated: 2026-11-04T21:00:00+05:30
 ---
 
 ### Phase 2: Asset Management (Data, Resumes, Templates & Settings)
-**Status:** ⬜ Not Started
+**Status:** ✅ Complete
 **Objective:** Provide full CRUD and file processing for data lists (Excel/CSV), resumes, templates, and user profile settings.
 **Depends on:** Phase 1
 
 **Plans:**
-- [ ] **Plan 2.1: Excel/CSV Ingestion & Cleaning Engine**
-  - Implement `excel.service.ts` using `exceljs` and `papaparse`.
-  - Column auto-detection (email, name), space trimming, lowercase normalization, typo flagging (`gmial.com`), duplicate removal, and A–Z name sorting.
-  - API endpoint `POST /api/lists/upload` returning cleaning metrics report.
-  - UI page for Data Lists with upload modal and table preview.
-- [ ] **Plan 2.2: Resumes, Templates & Subjects Library**
-  - Resume upload with role tagging (e.g. Backend, Frontend, AI), custom "send-as" filename, and local file storage in `data/resumes/`.
-  - Template & Subject editors with placeholder chips (`{{first_name}}`, `{{company}}`, `{{role}}`), fallback syntax (`{{company|your company}}`), and live preview render.
-  - Settings page with sender profile (`my_name`, `my_phone`, `my_github`, `my_linkedin`, `my_portfolio`) and global daily send limit (default 200).
+- [x] **Plan 2.1: Excel/CSV Ingestion & Cleaning Engine**
+- [x] **Plan 2.2: Resumes, Templates & Subjects Library**
 
 ---
 
@@ -118,7 +111,7 @@ updated: 2026-11-04T21:00:00+05:30
 | Phase | Description | Status | Plans | Complete |
 |---|---|---|---|---|
 | **1** | Foundation & Project Shell | ✅ Complete | 2/2 | 100% |
-| **2** | Asset Management (Data, Resumes, Templates) | ⬜ Not Started | 0/2 | — |
+| **2** | Asset Management (Data, Resumes, Templates) | ✅ Complete | 2/2 | 100% |
 | **3** | Campaign Wizard & Live Preview | ⬜ Not Started | 0/3 | — |
 | **4** | Queue Engine & Crash Resilience | ⬜ Not Started | 0/2 | — |
 | **5** | Google OAuth, Follow-ups, Dashboard & Launcher | ⬜ Not Started | 0/3 | — |
