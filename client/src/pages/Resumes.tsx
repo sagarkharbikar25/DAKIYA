@@ -25,3 +25,4 @@ export const Resumes: React.FC = () => {
     </div>
   );
 };
+

@@ -25,3 +25,4 @@ export const Templates: React.FC = () => {
     </div>
   );
 };
+

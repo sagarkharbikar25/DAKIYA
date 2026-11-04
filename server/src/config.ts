@@ -24,3 +24,4 @@ export function ensureDataDirsExist(): void {
     fs.mkdirSync(UPLOADS_DIR, { recursive: true });
   }
 }
+

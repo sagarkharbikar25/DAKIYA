@@ -6,6 +6,7 @@ import { PORT, HOST, ensureDataDirsExist } from './config';
 import { getDb } from './db/connection';
 import { authGuard, SESSION_TOKEN } from './middleware/auth-guard';
 import { settingsRouter } from './routes/settings';
+import { listsRouter } from './routes/lists';
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.use(authGuard);
 
 // API routes
 app.use('/api/settings', settingsRouter);
+app.use('/api/lists', listsRouter);
 
 // Serve built client assets in production if available
 const clientDistPath = path.resolve(__dirname, '../../client/dist');
@@ -43,3 +45,4 @@ app.listen(PORT, HOST, () => {
 });
 
 export default app;
+

@@ -153,3 +153,4 @@ INSERT OR IGNORE INTO settings (key, value) VALUES
   ('sender_linkedin', ''),
   ('sender_portfolio', '');
 `;
+
