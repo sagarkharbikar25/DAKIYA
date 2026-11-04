@@ -12,6 +12,7 @@ import { templatesRouter } from './routes/templates';
 import { subjectsRouter } from './routes/subjects';
 import { campaignsRouter } from './routes/campaigns';
 import { previewRouter } from './routes/preview';
+import { startQueueWorker } from './queue/worker';
 
 const app = express();
 
@@ -52,6 +53,7 @@ if (fs.existsSync(clientDistPath)) {
 // Start server
 app.listen(PORT, HOST, () => {
   console.log(`Dakiya server running on http://${HOST}:${PORT}`);
+  startQueueWorker();
 });
 
 export default app;
