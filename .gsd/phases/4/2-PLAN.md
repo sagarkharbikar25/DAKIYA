@@ -73,3 +73,4 @@ Implement crash & reboot safety protocols (auto-transition in-flight `sending` e
 - [ ] Server boot automatically moves interrupted `sending` emails to `uncertain`.
 - [ ] Queue can be paused and resumed on demand.
 - [ ] Real-time Queue UI polls status and shows batch progress.
+

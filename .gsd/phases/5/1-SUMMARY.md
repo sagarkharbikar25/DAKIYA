@@ -23,3 +23,4 @@
 - Verified round-trip authenticated encryption/decryption.
 - Verified MIME message generation with stream transport.
 - Verified TypeScript builds for both `@dakiya/server` and `@dakiya/client`.
+

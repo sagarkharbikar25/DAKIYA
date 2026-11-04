@@ -77,3 +77,4 @@ Build the asset management interfaces and endpoints for PDF resumes (with role t
 - [ ] PDF resumes uploaded, role tagged, and saved with custom send-as names.
 - [ ] Templates & Subjects support fallback variables (`{{company|your company}}`).
 - [ ] Live preview updates immediately as the user types.
+

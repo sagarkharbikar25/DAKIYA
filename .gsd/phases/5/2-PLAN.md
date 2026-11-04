@@ -110,3 +110,4 @@ Build the real-time analytics Dashboard (all-time stats, today's sent progress v
 - [ ] Dashboard aggregates all-time sent, today sent vs cap, success rate %, and 14-day history.
 - [ ] History page allows searching, filtering by status, and manual reply toggling.
 - [ ] Threaded follow-up generator creates linked campaigns with original `gmail_thread_id`.
+

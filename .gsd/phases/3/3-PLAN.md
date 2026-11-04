@@ -68,3 +68,4 @@ Implement Step 4 (Schedule & Custom Daily Limit: configurable daily cap defaulti
 - [ ] Daily cap can be customized on Step 4 (default 200, quick setting for ~70).
 - [ ] Realistic runtime estimation displayed before confirmation.
 - [ ] Confirming freezes template and subject snapshots and transitions campaign to 'scheduled'.
+

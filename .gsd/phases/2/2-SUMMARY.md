@@ -23,3 +23,4 @@ Built full asset management for Dakiya:
 - `client/src/pages/Resumes.tsx`
 - `client/src/pages/Templates.tsx`
 - `client/src/pages/Subjects.tsx`
+

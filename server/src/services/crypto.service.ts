@@ -61,3 +61,4 @@ export function decryptToken(encryptedBuffer: Buffer): string {
   const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
   return decrypted.toString('utf8');
 }
+

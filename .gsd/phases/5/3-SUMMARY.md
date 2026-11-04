@@ -27,3 +27,4 @@
 - Production bundles built cleanly:
   - `@dakiya/client`: `tsc -b && vite build` (450 kB JS bundle, 25 kB CSS bundle).
   - `@dakiya/server`: `tsc` (zero TypeScript errors).
+

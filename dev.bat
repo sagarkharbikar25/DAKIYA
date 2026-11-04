@@ -26,3 +26,4 @@ echo [READY] Development environment started!
 echo Frontend: http://localhost:5173
 echo Backend:  http://127.0.0.1:4747
 echo.
+

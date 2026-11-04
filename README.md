@@ -108,3 +108,4 @@ dakiya/
 
 ## 📜 License
 MIT License. Crafted with care for job seekers everywhere.
+

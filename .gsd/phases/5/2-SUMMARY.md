@@ -17,3 +17,4 @@
 ## Verification
 - Verified SQL queries for dashboard aggregates and history items.
 - Verified TypeScript compilation for `@dakiya/server` and `@dakiya/client`.
+

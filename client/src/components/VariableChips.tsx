@@ -38,3 +38,4 @@ export const VariableChips: React.FC<VariableChipsProps> = ({ onInsert }) => {
     </div>
   );
 };
+

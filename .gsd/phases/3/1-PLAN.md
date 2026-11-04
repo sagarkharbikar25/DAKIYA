@@ -71,3 +71,4 @@ Build the campaign creation workflow starting with Step 1 (Asset Selection: choo
 - [ ] Wizard auto-saves draft step so user never loses state if browser refreshes.
 - [ ] Contacts table is sorted A–Z.
 - [ ] Contacts previously emailed in other campaigns are flagged and unchecked by default.
+

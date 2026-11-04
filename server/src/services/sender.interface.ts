@@ -20,3 +20,4 @@ export interface SendResult {
 export interface MailSender {
   send(mail: OutgoingMail): Promise<SendResult>;
 }
+

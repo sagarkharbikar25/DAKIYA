@@ -126,22 +126,109 @@ previewRouter.put('/:id/recipients/:rid/override', (req: Request, res: Response)
 });
 
 // POST /api/campaigns/:id/test-send
-previewRouter.post('/:id/test-send', (req: Request, res: Response) => {
+previewRouter.post('/:id/test-send', async (req: Request, res: Response) => {
   try {
+    const db = getDb();
+    const campaignId = Number(req.params.id);
     const { recipient_id, test_email } = req.body;
     if (!test_email) {
       res.status(400).json({ error: 'Test email is required' });
       return;
     }
 
-    // In Dev/Phase 3 mode, log test mail dispatch
-    console.log(`[TEST MAIL] Dispatched test mail for recipient #${recipient_id} to ${test_email}`);
+    const campaign = db.prepare('SELECT * FROM campaigns WHERE id = ?').get(campaignId) as any;
+    const recipient = db
+      .prepare(`
+        SELECT r.*, c.data_json
+        FROM recipients r
+        LEFT JOIN contacts c ON r.contact_id = c.id
+        WHERE r.id = ? AND r.campaign_id = ?
+      `)
+      .get(recipient_id, campaignId) as any;
 
+    if (!recipient) {
+      res.status(404).json({ error: 'Recipient not found' });
+      return;
+    }
+
+    // Load settings
+    const settingRows = db.prepare('SELECT key, value FROM settings').all() as Array<{ key: string; value: string }>;
+    const senderVars: Record<string, string> = {};
+    for (const s of settingRows) {
+      if (s.key.startsWith('sender_')) {
+        senderVars[`my_${s.key.replace('sender_', '')}`] = s.value;
+      }
+    }
+
+    let contactData: Record<string, string> = {};
+    try {
+      contactData = JSON.parse(recipient.data_json || '{}');
+    } catch (_) {}
+
+    const mergedVars = {
+      name: recipient.name || '',
+      email: recipient.email_norm,
+      ...contactData,
+      ...senderVars,
+    };
+
+    const subjectRaw = recipient.subject_override || campaign.subject_snapshot || 'Job Application (Test)';
+    const bodyRaw = recipient.body_override || campaign.template_snapshot || '';
+
+    const renderedSub = renderTemplate(subjectRaw, mergedVars);
+    const renderedBody = renderTemplate(bodyRaw, mergedVars);
+
+    // Resume info
+    let attachmentPath: string | undefined;
+    let attachmentFilename: string | undefined;
+    if (campaign.resume_id) {
+      const resume = db.prepare('SELECT * FROM resumes WHERE id = ?').get(campaign.resume_id) as any;
+      if (resume) {
+        attachmentPath = resume.stored_path;
+        attachmentFilename = resume.send_as_name;
+      }
+    }
+
+    // Check sender
+    const smtpUserRow = db.prepare("SELECT value FROM settings WHERE key = 'smtp_user'").get() as any;
+    const smtpPassRow = db.prepare("SELECT value FROM settings WHERE key = 'smtp_pass_enc'").get() as any;
+
+    if (smtpUserRow?.value && smtpPassRow?.value) {
+      const { decryptToken } = await import('../services/crypto.service');
+      const { SmtpSender } = await import('../services/smtp-sender');
+      const pass = decryptToken(Buffer.from(smtpPassRow.value, 'hex'));
+      const sender = new SmtpSender(smtpUserRow.value, pass);
+
+      const sendRes = await sender.send({
+        to: test_email,
+        name: recipient.name || 'Test Recipient',
+        subject: `[TEST] ${renderedSub.renderedText}`,
+        body: renderedBody.renderedText,
+        html: renderedBody.renderedHtml,
+        attachmentPath,
+        attachmentFilename,
+      });
+
+      if (!sendRes.success) {
+        res.status(500).json({ error: sendRes.error });
+        return;
+      }
+
+      res.json({
+        success: true,
+        message: `Real test mail dispatched to ${test_email} via ${smtpUserRow.value} (Message ID: ${sendRes.messageId})`,
+      });
+      return;
+    }
+
+    // Default mock dispatch
+    console.log(`[TEST MAIL] Dispatched test mail for recipient #${recipient_id} to ${test_email}`);
     res.json({
       success: true,
-      message: `Test mail successfully queued to ${test_email}. (Mock dispatch in Dev Mode)`,
+      message: `Test mail successfully simulated to ${test_email}. (Mock dispatch)`,
     });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
   }
 });
+

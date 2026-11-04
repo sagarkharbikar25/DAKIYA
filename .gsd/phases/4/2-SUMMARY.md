@@ -20,3 +20,4 @@
 ## Verification
 - Verified crash recovery logic with node script simulating in-flight recipients, transitioning to `uncertain` and pausing queue.
 - Verified TypeScript compilation across client (`tsc -b && vite build`) and server (`tsc`).
+

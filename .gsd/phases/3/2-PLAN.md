@@ -71,3 +71,4 @@ Implement Step 3 of the Campaign Wizard: render the real email for each selected
 - [ ] Every selected recipient's rendered email can be inspected.
 - [ ] Missing variables without fallbacks show red warnings.
 - [ ] Individual override ("Edit this mail only") updates only that recipient.
+

@@ -37,3 +37,4 @@ export function recoverInFlightEmails(): number {
 
   return inFlight.length;
 }
+

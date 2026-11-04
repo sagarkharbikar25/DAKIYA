@@ -52,3 +52,4 @@ echo.
 node server\dist\index.js
 
 pause
+

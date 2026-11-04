@@ -1,5 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { Save, Check, ShieldCheck, Mail, Sparkles, Key, CheckCircle, AlertTriangle, LogOut, ExternalLink } from 'lucide-react';
+import {
+  Save,
+  Check,
+  ShieldCheck,
+  Mail,
+  Sparkles,
+  Key,
+  CheckCircle,
+  AlertTriangle,
+  LogOut,
+  ExternalLink,
+  Lock,
+} from 'lucide-react';
 import { apiRequest } from '../api/client';
 
 interface AuthStatus {
@@ -10,7 +22,9 @@ interface AuthStatus {
   has_client_id: boolean;
   has_client_secret: boolean;
   client_id: string;
-  sender_mode: 'gmail' | 'mock';
+  is_smtp?: boolean;
+  smtp_user?: string | null;
+  sender_mode: 'gmail_oauth' | 'gmail_smtp' | 'mock';
 }
 
 export const Settings: React.FC = () => {
@@ -18,13 +32,22 @@ export const Settings: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [authStatus, setAuthStatus] = useState<AuthStatus | null>(null);
+
+  // App Password Form state
+  const [smtpUser, setSmtpUser] = useState('');
+  const [smtpPass, setSmtpPass] = useState('');
+  const [connectingSmtp, setConnectingSmtp] = useState(false);
+
+  // OAuth Form state
   const [clientIdInput, setClientIdInput] = useState('');
   const [clientSecretInput, setClientSecretInput] = useState('');
   const [savingCreds, setSavingCreds] = useState(false);
+  const [authMethod, setAuthMethod] = useState<'app_pass' | 'oauth'>('app_pass');
+
   const [notice, setNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   const [settings, setSettings] = useState<Record<string, string>>({
-    daily_cap: '200',
+    daily_cap: '70',
     batch_size: '10',
     delay_min_s: '25',
     delay_max_s: '50',
@@ -32,11 +55,11 @@ export const Settings: React.FC = () => {
     break_max_s: '300',
     window_start: '19:00',
     window_end: '23:00',
-    sender_name: '',
-    sender_phone: '',
-    sender_github: '',
-    sender_linkedin: '',
-    sender_portfolio: '',
+    sender_name: 'Sagar Kharbikar',
+    sender_phone: '+91 9876543210',
+    sender_github: 'https://github.com/sagarkharbikar-bit',
+    sender_linkedin: 'https://linkedin.com/in/sagarkharbikar',
+    sender_portfolio: 'https://sagarkharbikar.dev',
   });
 
   const loadAuthStatus = () => {
@@ -45,6 +68,9 @@ export const Settings: React.FC = () => {
         setAuthStatus(data);
         if (data.client_id) {
           setClientIdInput(data.client_id);
+        }
+        if (data.smtp_user) {
+          setSmtpUser(data.smtp_user);
         }
       })
       .catch((err) => console.error('Failed to load auth status:', err));
@@ -73,6 +99,9 @@ export const Settings: React.FC = () => {
         if (authData.client_id) {
           setClientIdInput(authData.client_id);
         }
+        if (authData.smtp_user) {
+          setSmtpUser(authData.smtp_user);
+        }
       })
       .catch((err) => console.error('Failed to load settings:', err))
       .finally(() => setLoading(false));
@@ -100,7 +129,29 @@ export const Settings: React.FC = () => {
     }
   };
 
-  const handleSaveCredentials = async () => {
+  const handleConnectSmtp = async () => {
+    if (!smtpUser || !smtpPass) {
+      alert('Please enter your Gmail address and 16-character App Password');
+      return;
+    }
+    setConnectingSmtp(true);
+    try {
+      await apiRequest('/api/auth/smtp', {
+        method: 'POST',
+        body: JSON.stringify({ user: smtpUser, pass: smtpPass }),
+      });
+      loadAuthStatus();
+      setSmtpPass('');
+      setNotice({ type: 'success', message: `Connected to Gmail (${smtpUser}) successfully!` });
+      setTimeout(() => setNotice(null), 3000);
+    } catch (err: any) {
+      setNotice({ type: 'error', message: err.message });
+    } finally {
+      setConnectingSmtp(false);
+    }
+  };
+
+  const handleSaveOAuthCredentials = async () => {
     setSavingCreds(true);
     try {
       await apiRequest('/api/auth/google/credentials', {
@@ -134,7 +185,11 @@ export const Settings: React.FC = () => {
       return;
     }
     try {
-      await apiRequest('/api/auth/google/disconnect', { method: 'POST' });
+      if (authStatus?.is_smtp) {
+        await apiRequest('/api/auth/smtp/disconnect', { method: 'POST' });
+      } else {
+        await apiRequest('/api/auth/google/disconnect', { method: 'POST' });
+      }
       loadAuthStatus();
       setNotice({ type: 'success', message: 'Gmail disconnected. Switched to Mock mode.' });
       setTimeout(() => setNotice(null), 3000);
@@ -158,7 +213,11 @@ export const Settings: React.FC = () => {
           }`}
         >
           <div className="flex items-center gap-2 text-sm font-medium">
-            {notice.type === 'success' ? <CheckCircle className="w-5 h-5 text-emerald-400" /> : <AlertTriangle className="w-5 h-5 text-rose-400" />}
+            {notice.type === 'success' ? (
+              <CheckCircle className="w-5 h-5 text-emerald-400" />
+            ) : (
+              <AlertTriangle className="w-5 h-5 text-rose-400" />
+            )}
             <span>{notice.message}</span>
           </div>
           <button onClick={() => setNotice(null)} className="text-xs hover:underline opacity-80">
@@ -167,7 +226,7 @@ export const Settings: React.FC = () => {
         </div>
       )}
 
-      {/* Google Account & OAuth Section */}
+      {/* Gmail Account & Dispatch Mode */}
       <div className="bg-malt rounded-xl border border-turmeric/15 p-6 space-y-5">
         <div className="flex items-center justify-between border-b border-turmeric/10 pb-3">
           <div className="flex items-center gap-2 text-turmeric">
@@ -181,7 +240,11 @@ export const Settings: React.FC = () => {
                 : 'bg-turmeric/10 text-turmeric border border-turmeric/20'
             }`}
           >
-            {authStatus?.connected ? 'Gmail Connected' : 'Mock Mode Active'}
+            {authStatus?.connected
+              ? authStatus.is_smtp
+                ? 'Gmail App Password Active'
+                : 'Gmail OAuth Active'
+              : 'Mock Mode Active'}
           </span>
         </div>
 
@@ -191,9 +254,12 @@ export const Settings: React.FC = () => {
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-emerald-400" />
                 <span className="text-sm font-medium text-ghost">{authStatus.email}</span>
+                <span className="text-[10px] font-mono uppercase bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">
+                  {authStatus.is_smtp ? 'App Password' : 'OAuth 2.0'}
+                </span>
               </div>
               <p className="text-xs text-muted">
-                Official Gmail REST API connected on {new Date(authStatus.connected_at || '').toLocaleDateString()}. Emails will be sent from your real Gmail account with PDF attachments.
+                Your real Gmail account is verified and ready. Emails dispatched from campaigns will be delivered to real recipient inboxes with attached PDF resumes.
               </p>
             </div>
             <button
@@ -206,58 +272,132 @@ export const Settings: React.FC = () => {
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="bg-malt-raised p-4 rounded-lg border border-turmeric/10 text-xs text-muted space-y-1">
-              <p className="text-ghost font-medium">Currently using Mock Mode for safe testing.</p>
-              <p>
-                To send real emails via your personal Gmail, provide your Google OAuth 2.0 Desktop app credentials below and click "Connect with Google". Tokens are encrypted locally via AES-256-GCM.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-1">
-                <label className="text-xs text-ghost font-medium">Google Client ID</label>
-                <input
-                  type="text"
-                  placeholder="xxxx.apps.googleusercontent.com"
-                  value={clientIdInput}
-                  onChange={(e) => setClientIdInput(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-xs text-ghost font-medium">Google Client Secret</label>
-                <input
-                  type="password"
-                  placeholder={authStatus?.has_client_secret ? '••••••••••••••••' : 'Client secret'}
-                  value={clientSecretInput}
-                  onChange={(e) => setClientSecretInput(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric"
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex items-center gap-2 border-b border-turmeric/10 pb-2">
               <button
                 type="button"
-                onClick={handleSaveCredentials}
-                disabled={savingCreds || !clientIdInput}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/20 text-ghost hover:border-turmeric text-xs font-medium transition-colors disabled:opacity-50"
+                onClick={() => setAuthMethod('app_pass')}
+                className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-colors ${
+                  authMethod === 'app_pass'
+                    ? 'bg-turmeric text-malt-dark font-semibold'
+                    : 'text-muted hover:text-ghost'
+                }`}
               >
-                <Key className="w-3.5 h-3.5 text-turmeric" />
-                <span>{savingCreds ? 'Saving...' : 'Save Credentials'}</span>
+                1. Gmail App Password (Fastest)
               </button>
-
               <button
                 type="button"
-                onClick={handleConnectGoogle}
-                disabled={!authStatus?.has_client_id && !clientIdInput}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-turmeric text-malt-dark font-medium text-xs hover:brightness-105 transition-all shadow-sm disabled:opacity-50"
+                onClick={() => setAuthMethod('oauth')}
+                className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-colors ${
+                  authMethod === 'oauth'
+                    ? 'bg-turmeric text-malt-dark font-semibold'
+                    : 'text-muted hover:text-ghost'
+                }`}
               >
-                <ExternalLink className="w-3.5 h-3.5" />
-                <span>Connect with Google</span>
+                2. Google OAuth 2.0
               </button>
             </div>
+
+            {authMethod === 'app_pass' ? (
+              <div className="space-y-4">
+                <div className="bg-malt-raised p-4 rounded-lg border border-turmeric/10 text-xs text-muted space-y-1">
+                  <p className="text-ghost font-medium">Connect using your 16-character Google App Password.</p>
+                  <p>
+                    Generate an App Password at <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noreferrer" className="text-turmeric hover:underline">Google Account ➔ Security ➔ App Passwords</a>. Password is encrypted locally via AES-256-GCM.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-xs text-ghost font-medium">Your Gmail Address</label>
+                    <input
+                      type="email"
+                      placeholder="yourname@gmail.com"
+                      value={smtpUser}
+                      onChange={(e) => setSmtpUser(e.target.value)}
+                      className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric"
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="text-xs text-ghost font-medium">16-Character App Password</label>
+                    <input
+                      type="password"
+                      placeholder="abcd efgh ijkl mnop"
+                      value={smtpPass}
+                      onChange={(e) => setSmtpPass(e.target.value)}
+                      className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex justify-end pt-2">
+                  <button
+                    type="button"
+                    onClick={handleConnectSmtp}
+                    disabled={connectingSmtp || !smtpUser || !smtpPass}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-turmeric text-malt-dark font-medium text-xs hover:brightness-105 transition-all shadow-sm disabled:opacity-50"
+                  >
+                    <Lock className="w-3.5 h-3.5" />
+                    <span>{connectingSmtp ? 'Verifying with Gmail...' : 'Connect Gmail Account'}</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <div className="bg-malt-raised p-4 rounded-lg border border-turmeric/10 text-xs text-muted space-y-1">
+                  <p className="text-ghost font-medium">Connect using Google Cloud OAuth 2.0 Web Application credentials.</p>
+                  <p>
+                    Set redirect URI to <code className="text-turmeric font-mono">http://127.0.0.1:4747/api/auth/google/callback</code>.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-xs text-ghost font-medium">Google Client ID</label>
+                    <input
+                      type="text"
+                      placeholder="xxxx.apps.googleusercontent.com"
+                      value={clientIdInput}
+                      onChange={(e) => setClientIdInput(e.target.value)}
+                      className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric"
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="text-xs text-ghost font-medium">Google Client Secret</label>
+                    <input
+                      type="password"
+                      placeholder={authStatus?.has_client_secret ? '••••••••••••••••' : 'Client secret'}
+                      value={clientSecretInput}
+                      onChange={(e) => setClientSecretInput(e.target.value)}
+                      className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-2">
+                  <button
+                    type="button"
+                    onClick={handleSaveOAuthCredentials}
+                    disabled={savingCreds || !clientIdInput}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/20 text-ghost hover:border-turmeric text-xs font-medium transition-colors disabled:opacity-50"
+                  >
+                    <Key className="w-3.5 h-3.5 text-turmeric" />
+                    <span>{savingCreds ? 'Saving...' : 'Save Credentials'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleConnectGoogle}
+                    disabled={!authStatus?.has_client_id && !clientIdInput}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-turmeric text-malt-dark font-medium text-xs hover:brightness-105 transition-all shadow-sm disabled:opacity-50"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Connect with Google</span>
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -296,15 +436,13 @@ export const Settings: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-ghost block">
-                Daily Limit (Emails / Day)
-              </label>
+              <label className="text-xs font-medium text-ghost block">Daily Limit (Emails / Day)</label>
               <div className="flex items-center gap-2">
                 <input
                   type="number"
                   min="1"
                   max="500"
-                  value={settings.daily_cap || '200'}
+                  value={settings.daily_cap || '70'}
                   onChange={(e) => handleChange('daily_cap', e.target.value)}
                   className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
                 />
@@ -323,9 +461,7 @@ export const Settings: React.FC = () => {
                   Def 200
                 </button>
               </div>
-              <p className="text-[11px] text-muted">
-                Default 200. Click "Set 70" for your standard daily routine.
-              </p>
+              <p className="text-[11px] text-muted">Configured to 70 for your routine. Default is 200.</p>
             </div>
 
             <div className="space-y-1.5">
@@ -446,7 +582,7 @@ export const Settings: React.FC = () => {
               <label className="text-xs text-ghost font-medium">GitHub Profile {'{{my_github}}'}</label>
               <input
                 type="text"
-                placeholder="https://github.com/yourhandle"
+                placeholder="https://github.com/sagarkharbikar-bit"
                 value={settings.sender_github || ''}
                 onChange={(e) => handleChange('sender_github', e.target.value)}
                 className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
@@ -457,7 +593,7 @@ export const Settings: React.FC = () => {
               <label className="text-xs text-ghost font-medium">LinkedIn Profile {'{{my_linkedin}}'}</label>
               <input
                 type="text"
-                placeholder="https://linkedin.com/in/yourhandle"
+                placeholder="https://linkedin.com/in/sagarkharbikar"
                 value={settings.sender_linkedin || ''}
                 onChange={(e) => handleChange('sender_linkedin', e.target.value)}
                 className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
@@ -468,7 +604,7 @@ export const Settings: React.FC = () => {
               <label className="text-xs text-ghost font-medium">Portfolio / Website {'{{my_portfolio}}'}</label>
               <input
                 type="text"
-                placeholder="https://yourportfolio.dev"
+                placeholder="https://sagarkharbikar.dev"
                 value={settings.sender_portfolio || ''}
                 onChange={(e) => handleChange('sender_portfolio', e.target.value)}
                 className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"

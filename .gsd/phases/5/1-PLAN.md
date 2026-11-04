@@ -117,3 +117,4 @@ Implement secure Google OAuth2 authentication flow with AES-256-GCM token encryp
 - [ ] RFC 2822 MIME builder with PDF attachment and base64url encoding.
 - [ ] Pluggable `MailSender` seamlessly defaults to `MockSender` when Gmail is not connected.
 - [ ] Settings UI displays Gmail connection status and OAuth setup fields.
+

@@ -76,3 +76,4 @@ Implement an Excel (.xlsx) and CSV ingestion engine that validates, cleans (trim
 - [ ] Contacts are auto-sorted A–Z by name (empty names at end).
 - [ ] Duplicates and typos (`gmial.com`) are flagged with proper status.
 - [ ] Full list of contacts visible in UI table.
+

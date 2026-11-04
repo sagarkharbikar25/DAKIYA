@@ -157,3 +157,4 @@ export const StepConfirm: React.FC<StepConfirmProps> = ({ campaignId, onBack }) 
     </div>
   );
 };
+

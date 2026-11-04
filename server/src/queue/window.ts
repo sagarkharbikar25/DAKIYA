@@ -62,3 +62,4 @@ export function isDailyCapReached(db: DatabaseSync, dailyCap: number): boolean {
   const sentToday = getTodaySentCount(db);
   return sentToday >= dailyCap;
 }
+

@@ -92,3 +92,4 @@ Create the zero-install Windows launchers (`start-dakiya.bat` and `dev.bat`), co
 - [ ] `dev.bat` provides concurrent development runner.
 - [ ] End-to-end smoke test verifies all subsystems without regressions.
 - [ ] README provides clear setup and usage instructions.
+

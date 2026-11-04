@@ -2,6 +2,8 @@ import { getDb } from '../db/connection';
 import { MailSender } from '../services/sender.interface';
 import { MockSender } from '../services/mock-sender';
 import { GmailSender } from '../services/gmail-sender';
+import { SmtpSender } from '../services/smtp-sender';
+import { decryptToken } from '../services/crypto.service';
 import { isInsideWindow, isDailyCapReached } from './window';
 import { renderTemplate } from '../services/render.service';
 
@@ -17,10 +19,25 @@ function getActiveSender(): MailSender {
     return customSender;
   }
   const db = getDb();
+  // 1. Check Google OAuth account
   const account = db.prepare("SELECT id FROM gmail_account WHERE id = 1 AND status = 'ok'").get();
   if (account) {
     return new GmailSender();
   }
+
+  // 2. Check Gmail SMTP App Password in settings
+  const smtpUserRow = db.prepare("SELECT value FROM settings WHERE key = 'smtp_user'").get() as any;
+  const smtpPassRow = db.prepare("SELECT value FROM settings WHERE key = 'smtp_pass_enc'").get() as any;
+  if (smtpUserRow?.value && smtpPassRow?.value) {
+    try {
+      const pass = decryptToken(Buffer.from(smtpPassRow.value, 'hex'));
+      return new SmtpSender(smtpUserRow.value, pass);
+    } catch (err) {
+      console.error('[SMTP SENDER ERROR] Could not decrypt SMTP password:', err);
+    }
+  }
+
+  // 3. Fallback to mock
   return new MockSender();
 }
 

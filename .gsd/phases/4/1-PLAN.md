@@ -63,3 +63,4 @@ Implement Dakiya's core background sending engine: a 1-second tick loop operatin
 - [ ] Safe batch pacing (10 batch chunks, random delays).
 - [ ] Window hours and custom daily cap (70 / 200) strictly enforced.
 - [ ] `next_send_at` saved in SQLite across app restarts.
+

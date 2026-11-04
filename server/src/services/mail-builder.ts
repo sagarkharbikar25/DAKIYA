@@ -58,3 +58,4 @@ export async function buildGmailRawMessage(opts: BuildMailOptions): Promise<stri
 
   return rawBuffer.toString('base64url');
 }
+
