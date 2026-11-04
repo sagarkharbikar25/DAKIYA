@@ -10,6 +10,7 @@ import { listsRouter } from './routes/lists';
 import { resumesRouter } from './routes/resumes';
 import { templatesRouter } from './routes/templates';
 import { subjectsRouter } from './routes/subjects';
+import { campaignsRouter } from './routes/campaigns';
 
 const app = express();
 
@@ -35,6 +36,7 @@ app.use('/api/lists', listsRouter);
 app.use('/api/resumes', resumesRouter);
 app.use('/api/templates', templatesRouter);
 app.use('/api/subjects', subjectsRouter);
+app.use('/api/campaigns', campaignsRouter);
 
 // Serve built client assets in production if available
 const clientDistPath = path.resolve(__dirname, '../../client/dist');

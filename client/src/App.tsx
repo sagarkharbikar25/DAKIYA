@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Layout } from './components/Layout';
 import { Dashboard } from './pages/Dashboard';
 import { Campaigns } from './pages/Campaigns';
+import { CampaignWizard } from './pages/campaign/CampaignWizard';
 import { Templates } from './pages/Templates';
 import { Subjects } from './pages/Subjects';
 import { Resumes } from './pages/Resumes';
@@ -22,6 +23,7 @@ export const App: React.FC = () => {
           <Route path="/" element={<Layout />}>
             <Route index element={<Dashboard />} />
             <Route path="campaigns" element={<Campaigns />} />
+            <Route path="campaigns/:id" element={<CampaignWizard />} />
             <Route path="templates" element={<Templates />} />
             <Route path="subjects" element={<Subjects />} />
             <Route path="resumes" element={<Resumes />} />
