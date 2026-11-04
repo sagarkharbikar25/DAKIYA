@@ -14,6 +14,9 @@ import { campaignsRouter } from './routes/campaigns';
 import { previewRouter } from './routes/preview';
 import { queueRouter } from './routes/queue';
 import { authRouter } from './routes/auth';
+import { dashboardRouter } from './routes/dashboard';
+import { historyRouter } from './routes/history';
+import { followupsRouter } from './routes/followups';
 import { startQueueWorker } from './queue/worker';
 import { recoverInFlightEmails } from './queue/recovery';
 
@@ -45,6 +48,9 @@ app.use('/api/campaigns', campaignsRouter);
 app.use('/api/campaigns', previewRouter);
 app.use('/api/queue', queueRouter);
 app.use('/api/auth', authRouter);
+app.use('/api/dashboard', dashboardRouter);
+app.use('/api/history', historyRouter);
+app.use('/api/followups', followupsRouter);
 
 // Serve built client assets in production if available
 const clientDistPath = path.resolve(__dirname, '../../client/dist');
