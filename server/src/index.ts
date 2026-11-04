@@ -11,6 +11,7 @@ import { resumesRouter } from './routes/resumes';
 import { templatesRouter } from './routes/templates';
 import { subjectsRouter } from './routes/subjects';
 import { campaignsRouter } from './routes/campaigns';
+import { previewRouter } from './routes/preview';
 
 const app = express();
 
@@ -37,6 +38,7 @@ app.use('/api/resumes', resumesRouter);
 app.use('/api/templates', templatesRouter);
 app.use('/api/subjects', subjectsRouter);
 app.use('/api/campaigns', campaignsRouter);
+app.use('/api/campaigns', previewRouter);
 
 // Serve built client assets in production if available
 const clientDistPath = path.resolve(__dirname, '../../client/dist');

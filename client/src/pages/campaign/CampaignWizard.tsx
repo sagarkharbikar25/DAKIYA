@@ -4,6 +4,7 @@ import { Check, Clock, ChevronRight } from 'lucide-react';
 import { apiRequest } from '../../api/client';
 import { StepChoose } from './StepChoose';
 import { StepSelect } from './StepSelect';
+import { StepPreview } from './StepPreview';
 
 const STEPS = [
   { num: 1, label: 'Choose Assets' },
@@ -131,7 +132,15 @@ export const CampaignWizard: React.FC = () => {
           />
         )}
 
-        {currentStep >= 3 && (
+        {currentStep === 3 && (
+          <StepPreview
+            campaignId={campaign.id}
+            onBack={() => goToStep(2)}
+            onNext={() => goToStep(4)}
+          />
+        )}
+
+        {currentStep >= 4 && (
           <div className="bg-malt rounded-xl border border-turmeric/15 p-12 text-center space-y-3">
             <h4 className="font-display text-lg font-bold text-ghost">
               Step {currentStep}: Next Step Underway
