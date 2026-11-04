@@ -6,19 +6,19 @@ updated: 2026-11-04T21:00:00+05:30
 
 # Roadmap: Dakiya (डाकिया)
 
-> **Current Phase:** Phase 1 - Foundation & Project Shell
-> **Status:** planning (Ready for execution tomorrow)
+> **Current Phase:** All Phases Complete (v1.0 Milestone Achieved)
+> **Status:** complete
 
 ## Must-Haves (from SPEC)
-- [ ] Local single-process architecture (`127.0.0.1:4747`) with `.bat` launcher
-- [ ] Excel/CSV ingestion with auto-cleaning, duplicate/typo detection, and A–Z sorting
-- [ ] Template, subject, and resume libraries with variable interpolation & fallbacks
-- [ ] 5-step campaign wizard with draft autosave, warnings, and per-contact preview overrides
-- [ ] Customizable daily send limit (default 200, adjustable to ~70) and window hours (7–11 PM IST)
-- [ ] Safe batch queue worker (10-batch chunks, random pauses, daily cap and window checks)
-- [ ] Crash resilience with `uncertain` state handling on app restart
-- [ ] Threaded follow-up engine based on `gmail_thread_id`
-- [ ] Google OAuth2 integration with encrypted token storage (`data/.secret`) + SMTP fallback
+- [x] Local single-process architecture (`127.0.0.1:4747`) with `.bat` launcher
+- [x] Excel/CSV ingestion with auto-cleaning, duplicate/typo detection, and A–Z sorting
+- [x] Template, subject, and resume libraries with variable interpolation & fallbacks
+- [x] 5-step campaign wizard with draft autosave, warnings, and per-contact preview overrides
+- [x] Customizable daily send limit (default 200, adjustable to ~70) and window hours (7–11 PM IST)
+- [x] Safe batch queue worker (10-batch chunks, random pauses, daily cap and window checks)
+- [x] Crash resilience with `uncertain` state handling on app restart
+- [x] Threaded follow-up engine based on `gmail_thread_id`
+- [x] Google OAuth2 integration with encrypted token storage (`data/.secret`) + Mock/SMTP fallback
 
 ---
 
@@ -27,7 +27,6 @@ updated: 2026-11-04T21:00:00+05:30
 ### Phase 1: Foundation & Architecture Shell
 **Status:** ✅ Complete
 **Objective:** Establish the monorepo workspace, SQLite database with WAL schema, Express API server bound to `127.0.0.1:4747`, React + Vite frontend, local session security middleware, and warm dark postal theme with Fraunces & Inter typography.
-**Requirements:** Core DB schema, settings store, session token guard, responsive navigation shell.
 
 **Plans:**
 - [x] **Plan 1.1: Workspace, DB Schema & Server Core**
@@ -38,7 +37,6 @@ updated: 2026-11-04T21:00:00+05:30
 ### Phase 2: Asset Management (Data, Resumes, Templates & Settings)
 **Status:** ✅ Complete
 **Objective:** Provide full CRUD and file processing for data lists (Excel/CSV), resumes, templates, and user profile settings.
-**Depends on:** Phase 1
 
 **Plans:**
 - [x] **Plan 2.1: Excel/CSV Ingestion & Cleaning Engine**
@@ -49,7 +47,6 @@ updated: 2026-11-04T21:00:00+05:30
 ### Phase 3: Campaign Wizard & Live Preview
 **Status:** ✅ Complete
 **Objective:** Build the 5-step draft-safe campaign creator with contact selection, per-person customization, scheduling with daily limit adjustment, and queue snapshotting.
-**Depends on:** Phase 2
 
 **Plans:**
 - [x] **Plan 3.1: Steps 1 & 2 (Asset Selection & Contact Filtering)**
@@ -59,42 +56,23 @@ updated: 2026-11-04T21:00:00+05:30
 ---
 
 ### Phase 4: Queue Engine & Crash Resilience
-**Status:** ⬜ Not Started
+**Status:** ✅ Complete
 **Objective:** Build the reliable background sending worker with safe batch pacing, sleep/restart recovery, and real-time monitoring.
-**Depends on:** Phase 3
 
 **Plans:**
-- [ ] **Plan 4.1: Queue Worker & Timing Control**
-  - Background worker loop ticking every 1 second against SQLite queue.
-  - Batching: sends 10 emails, pauses 25–50s randomly between emails, pauses 3–5 min between batches.
-  - Window check: pauses when outside configured hours and reschedules for next window start.
-  - Daily cap check: enforces daily limit (e.g., 70 or 200), rolling remaining over to the next day.
-  - Pluggable `MailSender` interface with Mock/SMTP provider for end-to-end testing prior to OAuth credentials.
-- [ ] **Plan 4.2: Crash Safety & Queue Control UI**
-  - On system boot/restart, identify in-flight `sending` emails and transition them to `uncertain`, preventing duplicates.
-  - Implement pause, resume, cancel, and retry-failed actions.
-  - Real-time Queue UI with current batch progress, countdown to next send, and campaign queue list.
+- [x] **Plan 4.1: Queue Worker & Timing Control**
+- [x] **Plan 4.2: Crash Safety & Queue Control UI**
 
 ---
 
 ### Phase 5: Google OAuth, Follow-ups, Dashboard & Launch Packaging
-**Status:** ⬜ Not Started
+**Status:** ✅ Complete
 **Objective:** Integrate official Gmail OAuth2 with encrypted tokens, build threaded follow-ups, deliver metrics dashboard, and package with `start-dakiya.bat`.
-**Depends on:** Phase 4
 
 **Plans:**
-- [ ] **Plan 5.1: Google OAuth2 & Encrypted Token Vault**
-  - Implement OAuth2 consent flow (`gmail.send` scope) with callback handler.
-  - AES-256-GCM encryption for refresh tokens stored in SQLite with key in `data/.secret`.
-  - Token refresh handling and "Reconnect Gmail" banner on 401/invalid_grant.
-- [ ] **Plan 5.2: Dashboard, History & Threaded Follow-ups**
-  - Dashboard analytics: all-time sent, today's sent / daily cap, success rate %, active campaign progress bar, 14-day history chart.
-  - History view with email search, filter by status, and manual "Replied" toggle.
-  - Follow-up campaign builder: target contacts from prior campaigns who haven't replied after $N$ days, sending with `Re: <subject>` and matching `gmail_thread_id`.
-- [ ] **Plan 5.3: Windows Launcher & Final Verification**
-  - `start-dakiya.bat` script that verifies Node.js, builds client if needed, starts server on port 4747, and launches the browser.
-  - Development script `dev.bat` for concurrent client/server development.
-  - End-to-end smoke test checklist verification.
+- [x] **Plan 5.1: Google OAuth2 & Encrypted Token Vault**
+- [x] **Plan 5.2: Dashboard, History & Threaded Follow-ups**
+- [x] **Plan 5.3: Windows Launcher & Final Verification**
 
 ---
 

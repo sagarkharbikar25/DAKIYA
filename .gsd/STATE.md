@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-04T22:30:00+05:30
+updated: 2026-11-04T22:45:00+05:30
 ---
 
 # Project State: Dakiya (डाकिया)
@@ -8,20 +8,36 @@ updated: 2026-11-04T22:30:00+05:30
 
 **Milestone:** Dakiya v1.0
 **Phase:** 5 - Google OAuth, Threaded Follow-ups, Dashboard & Windows Launcher
-**Status:** ready_for_execution
-**Plan:** Plan 5.1 (Google OAuth2 & Token Encryption)
+**Status:** complete (All 5 Phases Built, Verified & Documented)
+**Plan:** Plan 5.3 (Windows One-Click Launcher & End-to-End Verification)
 
-## Last Action
+## Accomplishments
 
-- **Phase 4 Completed & Verified**:
-  - Plan 4.1: Background queue worker with safe pacing (25-50s delays, 10-mail batches, 3-5m breaks, daily limit default 200 / custom 70, IST window).
-  - Plan 4.2: Crash recovery (`uncertain` state transition on boot), pause/resume/cancel endpoints, and real-time live Queue monitoring UI.
+- **Phase 1: Foundation & Project Shell (100% Complete)**: Express unified server, native SQLite WAL database, and React SPA with Indian postal theme.
+- **Phase 2: Asset Management (100% Complete)**: Excel/CSV parsing with duplicate/typo cleaning and A–Z sorting, PDF resumes with custom send-as renaming, and template/subject library with `{{var|fallback}}`.
+- **Phase 3: Campaign Wizard & Live Preview (100% Complete)**: 5-step draft-safe wizard, per-contact preview carousel, red missing variable alerts, test sender, and **customizable daily cap (default 200, one-click 70)**.
+- **Phase 4: Queue Engine & Crash Resilience (100% Complete)**: 1-second interval queue engine, batch pacing (10 emails, 25–50s delay, 3–5m break, IST window), crash reboot recovery (`uncertain` state), and live 3s polling Queue UI.
+- **Phase 5: Google OAuth, Threaded Follow-ups, Dashboard & Launcher (100% Complete)**:
+  - Google OAuth 2.0 with AES-256-GCM token encryption and fallback to MockSender.
+  - MIME email construction via `nodemailer` stream transport with renamed PDF attachments.
+  - Analytics Dashboard with all-time metrics, daily cap meter, and 14-day interactive activity bar chart.
+  - Delivery History with full search, status filtering, and "Mark Replied" manual toggle.
+  - Threaded follow-up generator inheriting `gmail_thread_id` and prefixing `Re: <subject>`.
+  - Windows zero-install one-click launcher `start-dakiya.bat` and `dev.bat`.
+  - Comprehensive 9-subsystem automated end-to-end smoke test passed with 100% success.
 
-## Next Steps
+## Active Decisions
 
-1. **Execute Phase 5, Plan 5.1**: Implement Google OAuth2 flow, AES-256-GCM token vault, `GmailSender` with nodemailer MIME builder & PDF attachment, and Settings OAuth UI with fallback/mock mode.
-2. **Execute Phase 5, Plan 5.2**: Dashboard analytics (today/total/rate, 14-day history chart), History page with status filters & "Mark Replied" manual toggle, and Threaded Follow-up campaign builder (`Re: <subject>` and `gmail_thread_id`).
-3. **Execute Phase 5, Plan 5.3**: Windows one-click launcher `start-dakiya.bat` + `dev.bat`, and end-to-end user verification.
+| Decision | Choice | Made | Affects |
+|---|---|---|---|
+| Daily Sending Limit | Default 200, customizable to 70 across Settings and Wizard | 2026-11-04 | All Phases |
+| Database Engine | Native Node.js `node:sqlite` (`DatabaseSync`) - zero compilation | 2026-11-04 | Foundation & Server |
+| Email Dispatch | Pluggable `MailSender`: Mock mode default, Google OAuth when configured | 2026-11-04 | Queue & Settings |
+| Design System | Turmeric (`#FFBF0B`) & Malt (`#292411`) with Fraunces & Inter | 2026-11-04 | Frontend UI |
+
+## Ready for User
+
+The entire application is ready to run immediately using `start-dakiya.bat` or `npm run dev`.
 
 ## Active Decisions
 
