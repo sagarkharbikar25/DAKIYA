@@ -12,8 +12,8 @@ const ALLOWED_ORIGINS = [
 ];
 
 export function authGuard(req: Request, res: Response, next: NextFunction): void {
-  // Allow GET /api/session without token check so client can bootstrap
-  if (req.path === '/api/session') {
+  // Allow session handshake and OAuth callback without token check
+  if (req.path === '/api/session' || req.path === '/api/auth/google/callback') {
     return next();
   }
 

@@ -1,11 +1,28 @@
 import React, { useEffect, useState } from 'react';
-import { Save, Check, ShieldCheck, Mail, Sparkles } from 'lucide-react';
+import { Save, Check, ShieldCheck, Mail, Sparkles, Key, CheckCircle, AlertTriangle, LogOut, ExternalLink } from 'lucide-react';
 import { apiRequest } from '../api/client';
+
+interface AuthStatus {
+  connected: boolean;
+  email: string | null;
+  status: string;
+  connected_at: string | null;
+  has_client_id: boolean;
+  has_client_secret: boolean;
+  client_id: string;
+  sender_mode: 'gmail' | 'mock';
+}
 
 export const Settings: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
+  const [authStatus, setAuthStatus] = useState<AuthStatus | null>(null);
+  const [clientIdInput, setClientIdInput] = useState('');
+  const [clientSecretInput, setClientSecretInput] = useState('');
+  const [savingCreds, setSavingCreds] = useState(false);
+  const [notice, setNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+
   const [settings, setSettings] = useState<Record<string, string>>({
     daily_cap: '200',
     batch_size: '10',
@@ -22,11 +39,39 @@ export const Settings: React.FC = () => {
     sender_portfolio: '',
   });
 
-  useEffect(() => {
-    apiRequest<{ settings: Record<string, string> }>('/api/settings')
+  const loadAuthStatus = () => {
+    apiRequest<AuthStatus>('/api/auth/google/status')
       .then((data) => {
-        if (data.settings) {
-          setSettings((prev) => ({ ...prev, ...data.settings }));
+        setAuthStatus(data);
+        if (data.client_id) {
+          setClientIdInput(data.client_id);
+        }
+      })
+      .catch((err) => console.error('Failed to load auth status:', err));
+  };
+
+  useEffect(() => {
+    // Check URL params for OAuth callbacks
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('connected') === 'true') {
+      setNotice({ type: 'success', message: 'Gmail account connected successfully!' });
+      window.history.replaceState({}, '', window.location.pathname);
+    } else if (params.get('oauth_error')) {
+      setNotice({ type: 'error', message: `Google OAuth failed: ${params.get('oauth_error')}` });
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+
+    Promise.all([
+      apiRequest<{ settings: Record<string, string> }>('/api/settings'),
+      apiRequest<AuthStatus>('/api/auth/google/status'),
+    ])
+      .then(([settingsData, authData]) => {
+        if (settingsData.settings) {
+          setSettings((prev) => ({ ...prev, ...settingsData.settings }));
+        }
+        setAuthStatus(authData);
+        if (authData.client_id) {
+          setClientIdInput(authData.client_id);
         }
       })
       .catch((err) => console.error('Failed to load settings:', err))
@@ -55,215 +100,383 @@ export const Settings: React.FC = () => {
     }
   };
 
+  const handleSaveCredentials = async () => {
+    setSavingCreds(true);
+    try {
+      await apiRequest('/api/auth/google/credentials', {
+        method: 'POST',
+        body: JSON.stringify({
+          client_id: clientIdInput.trim(),
+          client_secret: clientSecretInput.trim(),
+        }),
+      });
+      loadAuthStatus();
+      setNotice({ type: 'success', message: 'Google OAuth credentials saved.' });
+      setTimeout(() => setNotice(null), 3000);
+    } catch (err) {
+      setNotice({ type: 'error', message: (err as Error).message });
+    } finally {
+      setSavingCreds(false);
+    }
+  };
+
+  const handleConnectGoogle = async () => {
+    try {
+      const { url } = await apiRequest<{ url: string }>('/api/auth/google/url');
+      window.location.href = url;
+    } catch (err) {
+      alert('Could not start Google login: ' + (err as Error).message);
+    }
+  };
+
+  const handleDisconnect = async () => {
+    if (!confirm('Are you sure you want to disconnect your Gmail account? Dakiya will revert to Mock mode.')) {
+      return;
+    }
+    try {
+      await apiRequest('/api/auth/google/disconnect', { method: 'POST' });
+      loadAuthStatus();
+      setNotice({ type: 'success', message: 'Gmail disconnected. Switched to Mock mode.' });
+      setTimeout(() => setNotice(null), 3000);
+    } catch (err) {
+      alert('Failed to disconnect: ' + (err as Error).message);
+    }
+  };
+
   if (loading) {
     return <div className="text-muted text-sm">Loading settings from database...</div>;
   }
 
   return (
-    <form onSubmit={handleSave} className="space-y-6 max-w-4xl mx-auto">
-      <div className="flex items-center justify-between">
-        <div>
-          <h3 className="font-display text-xl font-bold text-ghost">App Settings</h3>
-          <p className="text-sm text-muted">Configure daily caps, safe sending paces, and sender profile variables</p>
-        </div>
-        <button
-          type="submit"
-          disabled={saving}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-turmeric text-malt-dark font-medium text-sm hover:brightness-105 transition-all shadow-sm disabled:opacity-50"
+    <div className="space-y-6 max-w-4xl mx-auto">
+      {notice && (
+        <div
+          className={`p-4 rounded-xl border flex items-center justify-between ${
+            notice.type === 'success'
+              ? 'bg-emerald-950/40 border-emerald-500/30 text-emerald-300'
+              : 'bg-rose-950/40 border-rose-500/30 text-rose-300'
+          }`}
         >
-          {savedSuccess ? (
-            <>
-              <Check className="w-4 h-4 text-malt-dark stroke-[3]" />
-              <span>Saved!</span>
-            </>
-          ) : (
-            <>
-              <Save className="w-4 h-4" />
-              <span>{saving ? 'Saving...' : 'Save Settings'}</span>
-            </>
-          )}
-        </button>
+          <div className="flex items-center gap-2 text-sm font-medium">
+            {notice.type === 'success' ? <CheckCircle className="w-5 h-5 text-emerald-400" /> : <AlertTriangle className="w-5 h-5 text-rose-400" />}
+            <span>{notice.message}</span>
+          </div>
+          <button onClick={() => setNotice(null)} className="text-xs hover:underline opacity-80">
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {/* Google Account & OAuth Section */}
+      <div className="bg-malt rounded-xl border border-turmeric/15 p-6 space-y-5">
+        <div className="flex items-center justify-between border-b border-turmeric/10 pb-3">
+          <div className="flex items-center gap-2 text-turmeric">
+            <Mail className="w-5 h-5" />
+            <h4 className="font-display font-semibold text-ghost text-base">Gmail Account & Dispatch Mode</h4>
+          </div>
+          <span
+            className={`px-2.5 py-0.5 rounded-full text-xs font-medium uppercase tracking-wider ${
+              authStatus?.connected
+                ? 'bg-emerald-900/60 text-emerald-300 border border-emerald-500/30'
+                : 'bg-turmeric/10 text-turmeric border border-turmeric/20'
+            }`}
+          >
+            {authStatus?.connected ? 'Gmail Connected' : 'Mock Mode Active'}
+          </span>
+        </div>
+
+        {authStatus?.connected ? (
+          <div className="flex items-center justify-between bg-malt-raised p-4 rounded-lg border border-turmeric/10">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-emerald-400" />
+                <span className="text-sm font-medium text-ghost">{authStatus.email}</span>
+              </div>
+              <p className="text-xs text-muted">
+                Official Gmail REST API connected on {new Date(authStatus.connected_at || '').toLocaleDateString()}. Emails will be sent from your real Gmail account with PDF attachments.
+              </p>
+            </div>
+            <button
+              onClick={handleDisconnect}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-500/30 bg-rose-950/30 text-rose-300 text-xs hover:bg-rose-900/50 transition-colors"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              Disconnect
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <div className="bg-malt-raised p-4 rounded-lg border border-turmeric/10 text-xs text-muted space-y-1">
+              <p className="text-ghost font-medium">Currently using Mock Mode for safe testing.</p>
+              <p>
+                To send real emails via your personal Gmail, provide your Google OAuth 2.0 Desktop app credentials below and click "Connect with Google". Tokens are encrypted locally via AES-256-GCM.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-1">
+                <label className="text-xs text-ghost font-medium">Google Client ID</label>
+                <input
+                  type="text"
+                  placeholder="xxxx.apps.googleusercontent.com"
+                  value={clientIdInput}
+                  onChange={(e) => setClientIdInput(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-xs text-ghost font-medium">Google Client Secret</label>
+                <input
+                  type="password"
+                  placeholder={authStatus?.has_client_secret ? '••••••••••••••••' : 'Client secret'}
+                  value={clientSecretInput}
+                  onChange={(e) => setClientSecretInput(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-2">
+              <button
+                type="button"
+                onClick={handleSaveCredentials}
+                disabled={savingCreds || !clientIdInput}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/20 text-ghost hover:border-turmeric text-xs font-medium transition-colors disabled:opacity-50"
+              >
+                <Key className="w-3.5 h-3.5 text-turmeric" />
+                <span>{savingCreds ? 'Saving...' : 'Save Credentials'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleConnectGoogle}
+                disabled={!authStatus?.has_client_id && !clientIdInput}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-turmeric text-malt-dark font-medium text-xs hover:brightness-105 transition-all shadow-sm disabled:opacity-50"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Connect with Google</span>
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Sending Limits & Controls */}
-      <div className="bg-malt rounded-xl border border-turmeric/15 p-6 space-y-5">
-        <div className="flex items-center gap-2 text-turmeric border-b border-turmeric/10 pb-3">
-          <ShieldCheck className="w-5 h-5" />
-          <h4 className="font-display font-semibold text-ghost text-base">Daily Sending Quota & Safe Window</h4>
+      <form onSubmit={handleSave} className="space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="font-display text-xl font-bold text-ghost">App Settings</h3>
+            <p className="text-sm text-muted">Configure daily caps, safe sending paces, and sender profile variables</p>
+          </div>
+          <button
+            type="submit"
+            disabled={saving}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-turmeric text-malt-dark font-medium text-sm hover:brightness-105 transition-all shadow-sm disabled:opacity-50"
+          >
+            {savedSuccess ? (
+              <>
+                <Check className="w-4 h-4 text-malt-dark stroke-[3]" />
+                <span>Saved!</span>
+              </>
+            ) : (
+              <>
+                <Save className="w-4 h-4" />
+                <span>{saving ? 'Saving...' : 'Save Settings'}</span>
+              </>
+            )}
+          </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="space-y-1.5">
-            <label className="text-xs font-medium text-ghost block">
-              Daily Limit (Emails / Day)
-            </label>
-            <div className="flex items-center gap-2">
+        {/* Sending Limits & Controls */}
+        <div className="bg-malt rounded-xl border border-turmeric/15 p-6 space-y-5">
+          <div className="flex items-center gap-2 text-turmeric border-b border-turmeric/10 pb-3">
+            <ShieldCheck className="w-5 h-5" />
+            <h4 className="font-display font-semibold text-ghost text-base">Daily Sending Quota & Safe Window</h4>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-ghost block">
+                Daily Limit (Emails / Day)
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="number"
+                  min="1"
+                  max="500"
+                  value={settings.daily_cap || '200'}
+                  onChange={(e) => handleChange('daily_cap', e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                />
+                <button
+                  type="button"
+                  onClick={() => handleChange('daily_cap', '70')}
+                  className="px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/20 text-turmeric text-xs font-medium hover:border-turmeric transition-colors whitespace-nowrap"
+                >
+                  Set 70
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleChange('daily_cap', '200')}
+                  className="px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/20 text-ghost text-xs font-medium hover:border-turmeric transition-colors whitespace-nowrap"
+                >
+                  Def 200
+                </button>
+              </div>
+              <p className="text-[11px] text-muted">
+                Default 200. Click "Set 70" for your standard daily routine.
+              </p>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-ghost block">Batch Size (Emails)</label>
               <input
                 type="number"
                 min="1"
-                max="500"
-                value={settings.daily_cap || '200'}
-                onChange={(e) => handleChange('daily_cap', e.target.value)}
+                max="50"
+                value={settings.batch_size || '10'}
+                onChange={(e) => handleChange('batch_size', e.target.value)}
                 className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
               />
-              <button
-                type="button"
-                onClick={() => handleChange('daily_cap', '70')}
-                className="px-3 py-2 rounded-lg bg-malt-hover border border-turmeric/20 text-xs text-turmeric font-medium hover:bg-turmeric hover:text-malt-dark transition-all whitespace-nowrap"
-              >
-                Set 70 (Normal)
-              </button>
+              <p className="text-[11px] text-muted">Default 10 emails sent before taking a resting break</p>
             </div>
-            <p className="text-[11px] text-muted">
-              Default is 200. Set to ~70 for regular personal application pace.
-            </p>
-          </div>
 
-          <div className="space-y-1.5">
-            <label className="text-xs font-medium text-ghost block">
-              Sending Hours Window (Asia/Kolkata)
-            </label>
-            <div className="flex items-center gap-2">
-              <input
-                type="time"
-                value={settings.window_start || '19:00'}
-                onChange={(e) => handleChange('window_start', e.target.value)}
-                className="w-1/2 px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
-              />
-              <span className="text-muted text-xs">to</span>
-              <input
-                type="time"
-                value={settings.window_end || '23:00'}
-                onChange={(e) => handleChange('window_end', e.target.value)}
-                className="w-1/2 px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
-              />
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-ghost block">IST Window Hours (24h format)</label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  placeholder="19:00"
+                  value={settings.window_start || '19:00'}
+                  onChange={(e) => handleChange('window_start', e.target.value)}
+                  className="w-1/2 px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                />
+                <span className="text-muted text-xs">to</span>
+                <input
+                  type="text"
+                  placeholder="23:00"
+                  value={settings.window_end || '23:00'}
+                  onChange={(e) => handleChange('window_end', e.target.value)}
+                  className="w-1/2 px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                />
+              </div>
+              <p className="text-[11px] text-muted">Default 19:00–23:00 (7 PM to 11 PM IST)</p>
             </div>
-            <p className="text-[11px] text-muted">Mails pause outside this window and resume automatically next day.</p>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-ghost block">Delay Between Emails (seconds)</label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="number"
+                  min="5"
+                  value={settings.delay_min_s || '25'}
+                  onChange={(e) => handleChange('delay_min_s', e.target.value)}
+                  className="w-1/2 px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                />
+                <span className="text-muted text-xs">to</span>
+                <input
+                  type="number"
+                  min="5"
+                  value={settings.delay_max_s || '50'}
+                  onChange={(e) => handleChange('delay_max_s', e.target.value)}
+                  className="w-1/2 px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                />
+              </div>
+              <p className="text-[11px] text-muted">Random delay between successive emails (25–50s)</p>
+            </div>
+
+            <div className="space-y-1.5 md:col-span-2">
+              <label className="text-xs font-medium text-ghost block">Batch Break Rest (seconds)</label>
+              <div className="flex items-center gap-2 max-w-sm">
+                <input
+                  type="number"
+                  min="30"
+                  value={settings.break_min_s || '180'}
+                  onChange={(e) => handleChange('break_min_s', e.target.value)}
+                  className="w-1/2 px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                />
+                <span className="text-muted text-xs">to</span>
+                <input
+                  type="number"
+                  min="30"
+                  value={settings.break_max_s || '300'}
+                  onChange={(e) => handleChange('break_max_s', e.target.value)}
+                  className="w-1/2 px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                />
+              </div>
+              <p className="text-[11px] text-muted">Random rest between 10-email batches (180–300s / 3–5 mins)</p>
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-          <div className="space-y-1">
-            <label className="text-xs font-medium text-ghost block">Batch Size</label>
-            <input
-              type="number"
-              value={settings.batch_size || '10'}
-              onChange={(e) => handleChange('batch_size', e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
-            />
-            <p className="text-[10px] text-muted">Emails per burst (default 10)</p>
+        {/* Sender Profile */}
+        <div className="bg-malt rounded-xl border border-turmeric/15 p-6 space-y-4">
+          <div className="flex items-center gap-2 text-turmeric border-b border-turmeric/10 pb-3">
+            <Sparkles className="w-5 h-5" />
+            <h4 className="font-display font-semibold text-ghost text-base">Sender Profile Variables</h4>
           </div>
+          <p className="text-xs text-muted">
+            Values entered here will be available in all templates as dynamic variables.
+          </p>
 
-          <div className="space-y-1">
-            <label className="text-xs font-medium text-ghost block">Delay Between Emails (sec)</label>
-            <div className="flex items-center gap-1.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-1">
+              <label className="text-xs text-ghost font-medium">Your Full Name {'{{my_name}}'}</label>
               <input
-                type="number"
-                value={settings.delay_min_s || '25'}
-                onChange={(e) => handleChange('delay_min_s', e.target.value)}
-                className="w-1/2 px-2.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
-              />
-              <span className="text-muted text-xs">–</span>
-              <input
-                type="number"
-                value={settings.delay_max_s || '50'}
-                onChange={(e) => handleChange('delay_max_s', e.target.value)}
-                className="w-1/2 px-2.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                type="text"
+                placeholder="Sagar Kharbikar"
+                value={settings.sender_name || ''}
+                onChange={(e) => handleChange('sender_name', e.target.value)}
+                className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
               />
             </div>
-            <p className="text-[10px] text-muted">Random wait (25–50s)</p>
-          </div>
 
-          <div className="space-y-1">
-            <label className="text-xs font-medium text-ghost block">Break Between Batches (sec)</label>
-            <div className="flex items-center gap-1.5">
+            <div className="space-y-1">
+              <label className="text-xs text-ghost font-medium">Phone Number {'{{my_phone}}'}</label>
               <input
-                type="number"
-                value={settings.break_min_s || '180'}
-                onChange={(e) => handleChange('break_min_s', e.target.value)}
-                className="w-1/2 px-2.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
-              />
-              <span className="text-muted text-xs">–</span>
-              <input
-                type="number"
-                value={settings.break_max_s || '300'}
-                onChange={(e) => handleChange('break_max_s', e.target.value)}
-                className="w-1/2 px-2.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                type="text"
+                placeholder="+91 9876543210"
+                value={settings.sender_phone || ''}
+                onChange={(e) => handleChange('sender_phone', e.target.value)}
+                className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
               />
             </div>
-            <p className="text-[10px] text-muted">Random rest (3–5 mins)</p>
+
+            <div className="space-y-1">
+              <label className="text-xs text-ghost font-medium">GitHub Profile {'{{my_github}}'}</label>
+              <input
+                type="text"
+                placeholder="https://github.com/yourhandle"
+                value={settings.sender_github || ''}
+                onChange={(e) => handleChange('sender_github', e.target.value)}
+                className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-xs text-ghost font-medium">LinkedIn Profile {'{{my_linkedin}}'}</label>
+              <input
+                type="text"
+                placeholder="https://linkedin.com/in/yourhandle"
+                value={settings.sender_linkedin || ''}
+                onChange={(e) => handleChange('sender_linkedin', e.target.value)}
+                className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
+              />
+            </div>
+
+            <div className="space-y-1 md:col-span-2">
+              <label className="text-xs text-ghost font-medium">Portfolio / Website {'{{my_portfolio}}'}</label>
+              <input
+                type="text"
+                placeholder="https://yourportfolio.dev"
+                value={settings.sender_portfolio || ''}
+                onChange={(e) => handleChange('sender_portfolio', e.target.value)}
+                className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
+              />
+            </div>
           </div>
         </div>
-      </div>
-
-      {/* Sender Profile */}
-      <div className="bg-malt rounded-xl border border-turmeric/15 p-6 space-y-4">
-        <div className="flex items-center gap-2 text-turmeric border-b border-turmeric/10 pb-3">
-          <Sparkles className="w-5 h-5" />
-          <h4 className="font-display font-semibold text-ghost text-base">Sender Profile Variables</h4>
-        </div>
-        <p className="text-xs text-muted">
-          Values entered here will be available in all templates as dynamic variables.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="space-y-1">
-            <label className="text-xs text-ghost font-medium">Your Full Name {'{{my_name}}'}</label>
-            <input
-              type="text"
-              placeholder="Sagar Kharbikar"
-              value={settings.sender_name || ''}
-              onChange={(e) => handleChange('sender_name', e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
-            />
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-xs text-ghost font-medium">Phone Number {'{{my_phone}}'}</label>
-            <input
-              type="text"
-              placeholder="+91 9876543210"
-              value={settings.sender_phone || ''}
-              onChange={(e) => handleChange('sender_phone', e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
-            />
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-xs text-ghost font-medium">GitHub Profile {'{{my_github}}'}</label>
-            <input
-              type="text"
-              placeholder="https://github.com/yourhandle"
-              value={settings.sender_github || ''}
-              onChange={(e) => handleChange('sender_github', e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
-            />
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-xs text-ghost font-medium">LinkedIn Profile {'{{my_linkedin}}'}</label>
-            <input
-              type="text"
-              placeholder="https://linkedin.com/in/yourhandle"
-              value={settings.sender_linkedin || ''}
-              onChange={(e) => handleChange('sender_linkedin', e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
-            />
-          </div>
-
-          <div className="space-y-1 md:col-span-2">
-            <label className="text-xs text-ghost font-medium">Portfolio / Website {'{{my_portfolio}}'}</label>
-            <input
-              type="text"
-              placeholder="https://yourportfolio.dev"
-              value={settings.sender_portfolio || ''}
-              onChange={(e) => handleChange('sender_portfolio', e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
-            />
-          </div>
-        </div>
-      </div>
-    </form>
+      </form>
+    </div>
   );
 };
-

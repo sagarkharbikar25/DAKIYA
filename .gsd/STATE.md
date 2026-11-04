@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-04T22:21:00+05:30
+updated: 2026-11-04T22:30:00+05:30
 ---
 
 # Project State: Dakiya (डाकिया)
@@ -7,23 +7,21 @@ updated: 2026-11-04T22:21:00+05:30
 ## Current Position
 
 **Milestone:** Dakiya v1.0
-**Phase:** 4 - Queue Engine & Crash Resilience
+**Phase:** 5 - Google OAuth, Threaded Follow-ups, Dashboard & Windows Launcher
 **Status:** ready_for_execution
-**Plan:** Plan 4.1 (Queue Worker & Safe Pacing Loop)
+**Plan:** Plan 5.1 (Google OAuth2 & Token Encryption)
 
 ## Last Action
 
-- **Phase 3 Completed & Verified**:
-  - Plan 3.1: Steps 1 & 2 built with draft autosave, list/template/resume picker, A–Z contact table with duplicate and already-mailed checks.
-  - Plan 3.2: Step 3 live email preview with person carousel, missing variable red highlights, per-recipient overrides, and test mail sender.
-  - Plan 3.3: Step 4 & 5 schedule window, **customizable daily cap (default 200, one-click 70)**, batch duration calculation, template freezing, and queue confirmation.
-  - All unit & integration tests verified.
-  - React SPA built cleanly.
+- **Phase 4 Completed & Verified**:
+  - Plan 4.1: Background queue worker with safe pacing (25-50s delays, 10-mail batches, 3-5m breaks, daily limit default 200 / custom 70, IST window).
+  - Plan 4.2: Crash recovery (`uncertain` state transition on boot), pause/resume/cancel endpoints, and real-time live Queue monitoring UI.
 
 ## Next Steps
 
-1. **Execute Phase 4, Plan 4.1**: Implement the background queue worker (1-sec tick loop, 10-batch chunking, 25–50s delays, 3–5m breaks, window hours enforcement, and daily cap enforcement) + `MailSender` dev interface.
-2. **Execute Phase 4, Plan 4.2**: Crash resilience (`uncertain` state recovery on restart) + Live Queue UI page with pause/resume/cancel controls and countdowns.
+1. **Execute Phase 5, Plan 5.1**: Implement Google OAuth2 flow, AES-256-GCM token vault, `GmailSender` with nodemailer MIME builder & PDF attachment, and Settings OAuth UI with fallback/mock mode.
+2. **Execute Phase 5, Plan 5.2**: Dashboard analytics (today/total/rate, 14-day history chart), History page with status filters & "Mark Replied" manual toggle, and Threaded Follow-up campaign builder (`Re: <subject>` and `gmail_thread_id`).
+3. **Execute Phase 5, Plan 5.3**: Windows one-click launcher `start-dakiya.bat` + `dev.bat`, and end-to-end user verification.
 
 ## Active Decisions
 

@@ -13,6 +13,7 @@ import { subjectsRouter } from './routes/subjects';
 import { campaignsRouter } from './routes/campaigns';
 import { previewRouter } from './routes/preview';
 import { queueRouter } from './routes/queue';
+import { authRouter } from './routes/auth';
 import { startQueueWorker } from './queue/worker';
 import { recoverInFlightEmails } from './queue/recovery';
 
@@ -43,6 +44,7 @@ app.use('/api/subjects', subjectsRouter);
 app.use('/api/campaigns', campaignsRouter);
 app.use('/api/campaigns', previewRouter);
 app.use('/api/queue', queueRouter);
+app.use('/api/auth', authRouter);
 
 // Serve built client assets in production if available
 const clientDistPath = path.resolve(__dirname, '../../client/dist');

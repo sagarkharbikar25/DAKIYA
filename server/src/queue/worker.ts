@@ -1,14 +1,27 @@
 import { getDb } from '../db/connection';
 import { MailSender } from '../services/sender.interface';
 import { MockSender } from '../services/mock-sender';
+import { GmailSender } from '../services/gmail-sender';
 import { isInsideWindow, isDailyCapReached } from './window';
 import { renderTemplate } from '../services/render.service';
 
 let workerInterval: NodeJS.Timeout | null = null;
-let currentSender: MailSender = new MockSender();
+let customSender: MailSender | null = null;
 
-export function setMailSender(sender: MailSender) {
-  currentSender = sender;
+export function setMailSender(sender: MailSender | null) {
+  customSender = sender;
+}
+
+function getActiveSender(): MailSender {
+  if (customSender) {
+    return customSender;
+  }
+  const db = getDb();
+  const account = db.prepare("SELECT id FROM gmail_account WHERE id = 1 AND status = 'ok'").get();
+  if (account) {
+    return new GmailSender();
+  }
+  return new MockSender();
 }
 
 function getRandomInt(min: number, max: number): number {
@@ -156,7 +169,8 @@ export async function tickQueue(): Promise<void> {
 
   try {
     // 9. Dispatch email via active sender
-    const result = await currentSender.send({
+    const sender = getActiveSender();
+    const result = await sender.send({
       to: nextRecipient.email_norm,
       name: nextRecipient.name || 'Recipient',
       subject: renderedSub.renderedText,
@@ -164,6 +178,8 @@ export async function tickQueue(): Promise<void> {
       html: renderedBody.renderedHtml,
       attachmentPath,
       attachmentFilename,
+      threadId: nextRecipient.gmail_thread_id || undefined,
+      inReplyTo: nextRecipient.gmail_message_id || undefined,
     });
 
     const sentAt = new Date().toISOString();
