@@ -1,0 +1,45 @@
+import express from 'express';
+import cors from 'cors';
+import path from 'path';
+import fs from 'fs';
+import { PORT, HOST, ensureDataDirsExist } from './config';
+import { getDb } from './db/connection';
+import { authGuard, SESSION_TOKEN } from './middleware/auth-guard';
+import { settingsRouter } from './routes/settings';
+
+const app = express();
+
+// Ensure storage directories exist and SQLite migrations run
+ensureDataDirsExist();
+getDb();
+
+// Basic middlewares
+app.use(cors());
+app.use(express.json());
+
+// Session handshake endpoint for local client
+app.get('/api/session', (_req, res) => {
+  res.json({ token: SESSION_TOKEN });
+});
+
+// Enforce session token on all other /api endpoints
+app.use(authGuard);
+
+// API routes
+app.use('/api/settings', settingsRouter);
+
+// Serve built client assets in production if available
+const clientDistPath = path.resolve(__dirname, '../../client/dist');
+if (fs.existsSync(clientDistPath)) {
+  app.use(express.static(clientDistPath));
+  app.get('*', (_req, res) => {
+    res.sendFile(path.join(clientDistPath, 'index.html'));
+  });
+}
+
+// Start server
+app.listen(PORT, HOST, () => {
+  console.log(`Dakiya server running on http://${HOST}:${PORT}`);
+});
+
+export default app;
