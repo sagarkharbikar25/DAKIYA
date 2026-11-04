@@ -82,3 +82,4 @@ After all tasks complete, verify:
 ## Success Criteria
 - [ ] All tasks verified passing.
 - [ ] Atomic commits per task following `feat(phase-1): ...`.
+
