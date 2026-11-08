@@ -119,3 +119,4 @@ export const PostmarkBadge: React.FC<PostmarkBadgeProps> = ({
     </span>
   );
 };
+

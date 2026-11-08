@@ -147,7 +147,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
               placeholder="e.g. Bangalore AI Recruiters"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost text-sm focus:outline-none focus:border-turmeric/60 placeholder:text-muted/40"
+              className="w-full px-3.5 py-2.5 rounded bg-white border border-postal text-black text-xs font-mono focus:outline-none focus:ring-1 focus:ring-turmeric focus:border-turmeric placeholder:text-stone-500 shadow-sm"
             />
           </div>
 

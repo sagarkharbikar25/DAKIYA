@@ -108,7 +108,7 @@ export const History: React.FC = () => {
             placeholder="Search by contact name or email..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-malt-raised border border-white/[0.08] text-ghost text-xs focus:outline-none focus:border-turmeric transition-colors placeholder:text-subtle font-medium"
+            className="w-full pl-9 pr-3.5 py-2 rounded bg-white border border-postal text-black text-xs font-mono focus:outline-none focus:ring-1 focus:ring-turmeric focus:border-turmeric transition-colors placeholder:text-stone-500 shadow-sm"
           />
         </div>
 

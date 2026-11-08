@@ -51,3 +51,4 @@ export const StampCard: React.FC<StampCardProps> = ({
     </div>
   );
 };
+

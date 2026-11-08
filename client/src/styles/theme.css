@@ -33,6 +33,30 @@ body {
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'tnum';
 }
 
+/* Form inputs: crisp white paper background with dark black font color */
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+textarea,
+select {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #7D7760 !important;
+  opacity: 0.75;
+}
+
+/* When focused */
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 1px !important;
+  color: #000000 !important;
+}
+
 /* Accessibility Focus Ring */
 :focus-visible {
   outline: 2px solid var(--accent);

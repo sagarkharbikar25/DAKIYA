@@ -48,3 +48,4 @@ export const FrankingLines: React.FC<FrankingLinesProps> = ({
     </svg>
   );
 };
+

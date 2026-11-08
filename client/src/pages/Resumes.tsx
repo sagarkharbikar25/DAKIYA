@@ -244,24 +244,24 @@ export const Resumes: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-ghost block">Role Label</label>
+                <label className="text-xs font-medium text-ghost block font-sans">Role Label</label>
                 <input
                   type="text"
                   placeholder="e.g. Backend, Fullstack, AI/ML, DevOps"
                   value={roleLabel}
                   onChange={(e) => setRoleLabel(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
+                  className="w-full px-3.5 py-2.5 rounded bg-white border border-postal text-black text-xs font-mono focus:outline-none focus:ring-1 focus:ring-turmeric focus:border-turmeric placeholder:text-stone-500 shadow-sm"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-ghost block">Send As File Name (Seen by recruiter)</label>
+                <label className="text-xs font-medium text-ghost block font-sans">Send As File Name (Seen by recruiter)</label>
                 <input
                   type="text"
                   placeholder="e.g. Sagar_Kharbikar_Backend_Resume.pdf"
                   value={sendAsName}
                   onChange={(e) => setSendAsName(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
+                  className="w-full px-3.5 py-2.5 rounded bg-white border border-postal text-black text-xs font-mono focus:outline-none focus:ring-1 focus:ring-turmeric focus:border-turmeric placeholder:text-stone-500 shadow-sm"
                 />
               </div>
 

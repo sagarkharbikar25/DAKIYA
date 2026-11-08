@@ -120,7 +120,7 @@ export const StepSelect: React.FC<StepSelectProps> = ({ campaignId, onBack, onNe
               placeholder="Search name or email..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-surface-raised border border-white/10 text-xs text-ghost focus:outline-none focus:border-turmeric/60 placeholder:text-muted/40"
+              className="w-full pl-9 pr-3.5 py-2 rounded bg-white border border-postal text-xs text-black font-mono focus:outline-none focus:ring-1 focus:ring-turmeric focus:border-turmeric placeholder:text-stone-500 shadow-sm"
             />
           </div>
 

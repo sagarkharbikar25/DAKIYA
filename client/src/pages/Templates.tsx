@@ -227,26 +227,26 @@ export const Templates: React.FC = () => {
         {/* Editor Form & Live Preview (2 Panes) */}
         <div className="col-span-9 grid grid-cols-2 gap-5 min-h-0">
           {/* Left: Editor */}
-          <form onSubmit={handleSave} className="bg-malt/90 backdrop-blur-md rounded-2xl border border-white/[0.08] p-5 flex flex-col min-h-0 space-y-4 shadow-card">
+          <form onSubmit={handleSave} className="bg-surface rounded-lg border border-postal p-5 flex flex-col min-h-0 space-y-4 shadow-postal-card">
             <div className="flex items-center justify-between gap-3 shrink-0">
               <input
                 type="text"
-                placeholder="Template Name"
+                placeholder="Template Name (e.g. SDE Outreach)"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="font-display font-bold text-base text-ghost bg-malt-raised px-3.5 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-turmeric flex-1 transition-colors"
+                className="font-display font-bold text-base text-black bg-white px-3.5 py-2 rounded border border-postal focus:outline-none focus:ring-1 focus:ring-turmeric focus:border-turmeric flex-1 shadow-sm placeholder:text-stone-400"
               />
               <select
                 value={kind}
                 onChange={(e) => setKind(e.target.value as any)}
-                className="bg-malt-raised border border-turmeric/15 text-xs text-ghost px-2.5 py-1.5 rounded-lg focus:outline-none"
+                className="bg-white border border-postal text-xs font-mono text-black px-3 py-2 rounded focus:outline-none shadow-sm"
               >
                 <option value="application">Application</option>
                 <option value="follow_up">Follow-Up</option>
               </select>
             </div>
 
-            <div className="shrink-0 border-y border-turmeric/10 py-1">
+            <div className="shrink-0 border-y border-postal py-1">
               <VariableChips onInsert={handleInsertVariable} />
             </div>
 
@@ -256,7 +256,7 @@ export const Templates: React.FC = () => {
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
                 placeholder="Write your email body here..."
-                className="flex-1 w-full bg-malt-dark/50 border border-turmeric/15 rounded-lg p-3.5 text-xs text-ghost font-mono resize-none focus:outline-none focus:border-turmeric leading-relaxed"
+                className="flex-1 w-full bg-white border border-postal rounded p-3.5 text-xs text-black font-mono resize-none focus:outline-none focus:ring-1 focus:ring-turmeric focus:border-turmeric leading-relaxed shadow-sm placeholder:text-stone-400"
               />
             </div>
 

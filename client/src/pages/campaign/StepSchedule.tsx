@@ -127,7 +127,7 @@ export const StepSchedule: React.FC<StepScheduleProps> = ({ campaignId, onBack, 
               max="500"
               value={dailyCap}
               onChange={(e) => setDailyCap(e.target.value)}
-              className="w-48 px-4 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric/60"
+              className="w-48 px-3.5 py-2.5 rounded bg-white border border-postal text-black font-mono text-sm focus:outline-none focus:ring-1 focus:ring-turmeric focus:border-turmeric shadow-sm"
             />
             <span className="text-xs text-muted">
               mails per day across all campaigns. Remainder pauses and continues next day.
@@ -136,7 +136,7 @@ export const StepSchedule: React.FC<StepScheduleProps> = ({ campaignId, onBack, 
         </div>
 
         {/* 2. Sending Window */}
-        <div className="space-y-3 border-t border-white/[0.06] pt-5">
+        <div className="space-y-3 border-t border-postal pt-5">
           <label className="text-xs font-semibold text-ghost flex items-center gap-2">
             <Clock className="w-4 h-4 text-turmeric" />
             <span>Sending Window Hours (Asia/Kolkata IST)</span>
@@ -146,14 +146,14 @@ export const StepSchedule: React.FC<StepScheduleProps> = ({ campaignId, onBack, 
               type="time"
               value={windowStart}
               onChange={(e) => setWindowStart(e.target.value)}
-              className="px-4 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric/60"
+              className="px-3.5 py-2 rounded bg-white border border-postal text-black font-mono text-sm focus:outline-none focus:ring-1 focus:ring-turmeric focus:border-turmeric shadow-sm"
             />
             <span className="text-muted text-xs font-mono uppercase font-semibold">TO</span>
             <input
               type="time"
               value={windowEnd}
               onChange={(e) => setWindowEnd(e.target.value)}
-              className="px-4 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric/60"
+              className="px-3.5 py-2 rounded bg-white border border-postal text-black font-mono text-sm focus:outline-none focus:ring-1 focus:ring-turmeric focus:border-turmeric shadow-sm"
             />
           </div>
           <p className="text-[11px] text-muted">
