@@ -74,28 +74,33 @@ export const DataLists: React.FC = () => {
         </div>
         <button
           onClick={() => setIsUploadOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-turmeric text-malt-dark font-medium text-sm hover:brightness-105 transition-all shadow-sm"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-turmeric to-amber-500 text-malt-dark font-semibold text-xs hover:brightness-105 transition-all shadow-glow-sm"
         >
-          <Upload className="w-4 h-4" />
+          <Upload className="w-4 h-4 stroke-[2.5]" />
           <span>Upload Excel / CSV</span>
         </button>
       </div>
 
       {loading ? (
-        <div className="text-muted text-sm py-12 text-center">Loading contact lists...</div>
+        <div className="flex items-center justify-center py-24 text-muted text-sm gap-2">
+          <span className="w-2 h-2 rounded-full bg-turmeric animate-ping" />
+          <span>Loading contact lists...</span>
+        </div>
       ) : lists.length === 0 ? (
-        <div className="bg-malt rounded-xl border border-turmeric/15 p-12 text-center space-y-3">
-          <TableProperties className="w-10 h-10 text-turmeric/50 mx-auto" />
-          <h4 className="font-display text-base font-semibold text-ghost">No data lists uploaded yet</h4>
-          <p className="text-sm text-muted max-w-sm mx-auto">
+        <div className="bg-malt/90 backdrop-blur-md rounded-2xl border border-white/[0.08] p-12 text-center space-y-3.5 shadow-card">
+          <div className="w-12 h-12 rounded-xl bg-turmeric/10 border border-turmeric/20 flex items-center justify-center mx-auto text-turmeric shadow-glow-sm">
+            <TableProperties className="w-6 h-6 stroke-[1.8]" />
+          </div>
+          <h4 className="font-display text-base font-bold text-ghost">No data lists uploaded yet</h4>
+          <p className="text-xs text-muted max-w-sm mx-auto font-medium">
             Upload spreadsheets containing contacts. Dakiya auto-cleans typos, removes duplicates, and sorts A–Z by name.
           </p>
           <div className="pt-2">
             <button
               onClick={() => setIsUploadOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-turmeric text-malt-dark font-medium text-xs hover:brightness-105"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-turmeric to-amber-500 text-malt-dark font-semibold text-xs hover:brightness-105 shadow-glow-sm"
             >
-              <Upload className="w-3.5 h-3.5" />
+              <Upload className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>Upload Your First File</span>
             </button>
           </div>
@@ -114,7 +119,7 @@ export const DataLists: React.FC = () => {
               <div
                 key={list.id}
                 onClick={() => handleOpenList(list)}
-                className="bg-malt rounded-xl border border-turmeric/15 p-5 hover:border-turmeric/40 hover:bg-malt/90 transition-all cursor-pointer space-y-4 group relative"
+                className="bg-malt/90 backdrop-blur-md rounded-2xl border border-white/[0.08] p-5 hover:border-turmeric/40 hover:bg-malt-raised transition-all duration-200 cursor-pointer space-y-4 group relative shadow-card"
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">

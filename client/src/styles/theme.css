@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --bg: #1C190C;
-  --surface: #292411;
-  --surface-raised: #342E16;
-  --border: rgba(255, 191, 11, 0.16);
-  --accent: #FFBF0B;
-  --accent-ink: #292411;
-  --text: #F7F7FF;
-  --text-muted: #B8B29A;
-  --danger: #FB3640;
-  --success: #4ADE80;
+  --bg: #090A0E;
+  --surface: #111319;
+  --surface-raised: #171A23;
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #F59E0B;
+  --accent-ink: #090A0E;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --danger: #EF4444;
+  --success: #10B981;
 }
 
 body {
@@ -20,24 +20,40 @@ body {
   background-color: var(--bg);
   color: var(--text);
   overflow-x: hidden;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
-/* Custom postal scrollbar */
+/* Custom modern scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1C190C;
+  background: #090A0E;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #342E16;
-  border-radius: 3px;
+  background: #1E222D;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #FFBF0B;
+  background: #F59E0B;
 }
 
+/* Subtle card top glow */
+.card-glow {
+  position: relative;
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  pointer-events: none;
+}

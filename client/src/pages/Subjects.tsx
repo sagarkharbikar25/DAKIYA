@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, Bookmark, Trash2, Save, X, AlertCircle } from 'lucide-react';
+import { Plus, Bookmark, Trash2, X, Sparkles } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { VariableChips } from '../components/VariableChips';
 
@@ -102,34 +102,44 @@ export const Subjects: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
-      <div className="flex items-center justify-between">
+    <div className="space-y-7 max-w-7xl mx-auto">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 className="font-display text-xl font-bold text-ghost">Subject Lines</h3>
-          <p className="text-sm text-muted">Curate role-tailored email subject lines with variable fallbacks</p>
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-turmeric font-semibold px-2 py-0.5 rounded-full bg-turmeric/10 border border-turmeric/20">
+              Personalized Copy
+            </span>
+          </div>
+          <h3 className="font-display text-2xl font-bold tracking-tight text-ghost">Subject Lines</h3>
+          <p className="text-sm text-muted mt-0.5">Role-tailored email subject lines with dynamic fallback chips</p>
         </div>
         <button
           onClick={handleOpenModal}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-turmeric text-malt-dark font-medium text-sm hover:brightness-105 transition-all shadow-sm"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-turmeric to-amber-500 text-obsidian font-semibold text-sm hover:brightness-110 shadow-glow transition-all"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-4 h-4 stroke-[2.5]" />
           <span>New Subject</span>
         </button>
       </div>
 
       {loading ? (
-        <div className="text-muted text-sm py-12 text-center">Loading subject lines...</div>
+        <div className="text-muted text-sm py-16 text-center animate-pulse">Loading subject lines...</div>
       ) : subjects.length === 0 ? (
-        <div className="bg-malt rounded-xl border border-turmeric/15 p-12 text-center space-y-3">
-          <Bookmark className="w-10 h-10 text-turmeric/50 mx-auto" />
-          <h4 className="font-display text-base font-semibold text-ghost">No subject lines saved yet</h4>
-          <p className="text-sm text-muted max-w-sm mx-auto">
-            Add subjects such as "Application for {'{{role|Software Engineer}}'} - Sagar Kharbikar" for your outreach campaigns.
-          </p>
+        <div className="bg-surface/80 rounded-2xl border border-white/[0.08] p-12 text-center space-y-4 shadow-card backdrop-blur-md">
+          <div className="w-12 h-12 rounded-2xl bg-turmeric/10 border border-turmeric/20 flex items-center justify-center text-turmeric mx-auto shadow-glow">
+            <Bookmark className="w-6 h-6" />
+          </div>
+          <div>
+            <h4 className="font-display text-base font-semibold text-ghost">No subject lines saved yet</h4>
+            <p className="text-xs text-muted max-w-md mx-auto mt-1">
+              Add subjects such as <span className="font-mono text-turmeric">Application for {"{{role|Software Engineer}}"} — Sagar</span> to maximize recruiter open rates.
+            </p>
+          </div>
           <div className="pt-2">
             <button
               onClick={handleOpenModal}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-turmeric text-malt-dark font-medium text-xs hover:brightness-105"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-turmeric text-obsidian font-semibold text-xs hover:brightness-110 shadow-glow transition-all"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Create First Subject</span>
@@ -137,33 +147,33 @@ export const Subjects: React.FC = () => {
           </div>
         </div>
       ) : (
-        <div className="bg-malt rounded-xl border border-turmeric/15 overflow-hidden">
+        <div className="bg-surface/80 rounded-2xl border border-white/[0.08] shadow-card overflow-hidden backdrop-blur-md">
           <table className="w-full text-left border-collapse">
-            <thead className="bg-malt-raised border-b border-turmeric/15 text-[11px] text-muted uppercase font-mono tracking-wider">
+            <thead className="bg-surface-raised/80 border-b border-white/[0.06] text-[10px] text-muted uppercase font-mono tracking-wider">
               <tr>
-                <th className="py-3 px-5">Name / Identifier</th>
-                <th className="py-3 px-5">Template String</th>
-                <th className="py-3 px-5">Kind</th>
-                <th className="py-3 px-5 text-right w-20">Actions</th>
+                <th className="py-3.5 px-6">Name / Identifier</th>
+                <th className="py-3.5 px-6">Template String</th>
+                <th className="py-3.5 px-6">Kind</th>
+                <th className="py-3.5 px-6 text-right w-20">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-turmeric/10 text-xs text-ghost">
+            <tbody className="divide-y divide-white/[0.05] text-xs text-ghost">
               {subjects.map((sub) => (
-                <tr key={sub.id} className="hover:bg-malt-hover/40 transition-colors">
-                  <td className="py-3 px-5 font-semibold text-ghost">{sub.name}</td>
-                  <td className="py-3 px-5 font-mono text-[11px] text-turmeric">{sub.text}</td>
-                  <td className="py-3 px-5">
+                <tr key={sub.id} className="hover:bg-white/[0.02] transition-colors">
+                  <td className="py-4 px-6 font-semibold text-ghost">{sub.name}</td>
+                  <td className="py-4 px-6 font-mono text-[11px] text-turmeric/90">{sub.text}</td>
+                  <td className="py-4 px-6">
                     <span
-                      className={`text-[9px] font-mono uppercase px-2 py-0.5 rounded ${
+                      className={`text-[9px] font-mono uppercase px-2.5 py-1 rounded-full font-semibold border ${
                         sub.kind === 'follow_up'
-                          ? 'bg-persian/20 text-persian-light border border-persian/30'
-                          : 'bg-turmeric/10 text-turmeric border border-turmeric/20'
+                          ? 'bg-persian/15 text-persian-light border-persian/30'
+                          : 'bg-turmeric/10 text-turmeric border-turmeric/20'
                       }`}
                     >
                       {sub.kind === 'follow_up' ? 'Follow-Up' : 'Application'}
                     </span>
                   </td>
-                  <td className="py-3 px-5 text-right">
+                  <td className="py-4 px-6 text-right">
                     <button
                       onClick={() => handleDelete(sub.id)}
                       className="p-1.5 rounded-lg text-muted hover:text-imperial hover:bg-imperial/10 transition-colors"
@@ -181,18 +191,21 @@ export const Subjects: React.FC = () => {
 
       {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="bg-malt border border-turmeric/20 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
-            <div className="p-6 border-b border-turmeric/15 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-turmeric/10 border border-turmeric/30 flex items-center justify-center text-turmeric">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+          <div className="bg-surface border border-white/10 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl animate-fade-in">
+            <div className="p-6 border-b border-white/[0.08] flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-turmeric/10 border border-turmeric/25 flex items-center justify-center text-turmeric shadow-glow">
                   <Bookmark className="w-4 h-4" />
                 </div>
-                <h3 className="font-display text-lg font-bold text-ghost">New Subject Line</h3>
+                <div>
+                  <h3 className="font-display text-lg font-bold text-ghost">New Subject Line</h3>
+                  <p className="text-xs text-muted">Define placeholders with default fallback values</p>
+                </div>
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 rounded-lg text-muted hover:text-ghost hover:bg-malt-raised transition-colors"
+                className="p-1.5 rounded-lg text-muted hover:text-ghost hover:bg-white/5 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -206,7 +219,7 @@ export const Subjects: React.FC = () => {
                   placeholder="e.g. SDE Role Application"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost text-sm focus:outline-none focus:border-turmeric/60 placeholder:text-muted/50"
                 />
               </div>
 
@@ -215,7 +228,7 @@ export const Subjects: React.FC = () => {
                 <select
                   value={kind}
                   onChange={(e) => setKind(e.target.value as any)}
-                  className="w-full px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-xs focus:outline-none"
+                  className="w-full px-3 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost text-xs focus:outline-none focus:border-turmeric/60"
                 >
                   <option value="application">Application</option>
                   <option value="follow_up">Follow-Up</option>
@@ -228,32 +241,35 @@ export const Subjects: React.FC = () => {
                   type="text"
                   value={text}
                   onChange={(e) => setText(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric/60"
                 />
               </div>
 
-              <div className="border-t border-turmeric/10 pt-2">
+              <div className="border-t border-white/[0.06] pt-3">
                 <VariableChips onInsert={handleInsertVariable} />
               </div>
 
               {/* Live Preview Box */}
-              <div className="p-3 bg-malt-dark/40 rounded-lg border border-turmeric/10 space-y-1">
-                <span className="text-[10px] font-mono text-muted uppercase">Sample Rendered Preview:</span>
-                <p className="text-xs font-medium text-turmeric">{preview || '—'}</p>
+              <div className="p-3.5 bg-obsidian/70 rounded-xl border border-white/[0.08] space-y-1.5">
+                <div className="flex items-center gap-1.5 text-[10px] font-mono text-muted uppercase">
+                  <Sparkles className="w-3 h-3 text-turmeric" />
+                  <span>Sample Rendered Preview:</span>
+                </div>
+                <p className="text-xs font-medium text-turmeric break-words">{preview || '—'}</p>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-turmeric/10">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/[0.06]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-lg text-sm text-muted hover:text-ghost"
+                  className="px-4 py-2 rounded-xl text-xs font-medium text-muted hover:text-ghost transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving || !name.trim() || !text.trim()}
-                  className="px-5 py-2 rounded-lg bg-turmeric text-malt-dark font-medium text-sm hover:brightness-105 transition-all shadow-sm disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-turmeric to-amber-500 text-obsidian font-semibold text-xs hover:brightness-110 transition-all shadow-glow disabled:opacity-40"
                 >
                   {saving ? 'Saving...' : 'Save Subject'}
                 </button>

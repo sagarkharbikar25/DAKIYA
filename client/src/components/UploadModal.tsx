@@ -77,11 +77,11 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-      <div className="bg-malt border border-turmeric/20 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
-        <div className="p-6 border-b border-turmeric/15 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-turmeric/10 border border-turmeric/30 flex items-center justify-center text-turmeric">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+      <div className="bg-surface border border-white/10 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl animate-fade-in">
+        <div className="p-6 border-b border-white/[0.08] flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-turmeric/10 border border-turmeric/20 flex items-center justify-center text-turmeric shadow-glow">
               <FileSpreadsheet className="w-4 h-4" />
             </div>
             <div>
@@ -91,7 +91,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-muted hover:text-ghost hover:bg-malt-raised transition-colors"
+            className="p-1.5 rounded-lg text-muted hover:text-ghost hover:bg-white/5 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -99,8 +99,8 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
 
         <form onSubmit={handleSubmit} className="p-6 space-y-5">
           {error && (
-            <div className="p-3.5 rounded-xl bg-imperial/10 border border-imperial/30 text-imperial text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
+            <div className="p-3.5 rounded-xl bg-rose-950/40 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
               <span>{error}</span>
             </div>
           )}
@@ -110,10 +110,10 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
             onDragOver={(e) => e.preventDefault()}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-all ${
+            className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all ${
               file
                 ? 'border-turmeric bg-turmeric/5'
-                : 'border-turmeric/20 hover:border-turmeric/40 bg-malt-dark/40'
+                : 'border-white/15 hover:border-turmeric/40 bg-surface-raised/40'
             }`}
           >
             <input
@@ -123,18 +123,18 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
               accept=".xlsx,.csv"
               className="hidden"
             />
-            <div className="w-10 h-10 rounded-full bg-malt-raised border border-turmeric/20 flex items-center justify-center mx-auto text-turmeric mb-3">
+            <div className="w-11 h-11 rounded-2xl bg-surface-raised border border-white/10 flex items-center justify-center mx-auto text-turmeric mb-3 shadow-glow">
               <Upload className="w-5 h-5" />
             </div>
             {file ? (
               <div className="space-y-1">
-                <p className="text-sm font-medium text-ghost">{file.name}</p>
+                <p className="text-sm font-semibold text-ghost">{file.name}</p>
                 <p className="text-xs text-muted font-mono">{(file.size / 1024).toFixed(1)} KB</p>
-                <p className="text-[11px] text-turmeric pt-1">Click or drag another to replace</p>
+                <p className="text-[11px] text-turmeric pt-1 font-medium">Click or drag another to replace</p>
               </div>
             ) : (
               <div className="space-y-1">
-                <p className="text-sm font-medium text-ghost">Drag & drop your Excel or CSV here</p>
+                <p className="text-sm font-semibold text-ghost">Drag & drop your Excel or CSV here</p>
                 <p className="text-xs text-muted">or click to browse from your computer</p>
               </div>
             )}
@@ -147,7 +147,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
               placeholder="e.g. Bangalore AI Recruiters"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost text-sm focus:outline-none focus:border-turmeric/60 placeholder:text-muted/40"
             />
           </div>
 
@@ -155,14 +155,14 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg text-sm text-muted hover:text-ghost hover:bg-malt-raised transition-colors"
+              className="px-4 py-2 rounded-xl text-xs font-semibold text-muted hover:text-ghost transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={uploading || !file}
-              className="px-5 py-2 rounded-lg bg-turmeric text-malt-dark font-medium text-sm hover:brightness-105 transition-all shadow-sm disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-turmeric to-amber-500 text-obsidian font-semibold text-xs hover:brightness-110 transition-all shadow-glow disabled:opacity-40"
             >
               {uploading ? 'Cleaning & Sorting...' : 'Upload & Clean Data'}
             </button>
@@ -172,4 +172,3 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
     </div>
   );
 };
-

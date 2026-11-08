@@ -59,13 +59,13 @@ export const CampaignWizard: React.FC = () => {
   };
 
   if (loading) {
-    return <div className="text-muted text-sm py-12 text-center">Loading campaign wizard...</div>;
+    return <div className="text-muted text-sm py-16 text-center animate-pulse">Loading campaign wizard...</div>;
   }
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto flex flex-col h-full">
       {/* Top Stepper Navigation */}
-      <div className="bg-malt rounded-xl border border-turmeric/15 p-4 flex items-center justify-between shrink-0">
+      <div className="bg-surface/80 rounded-2xl border border-white/[0.08] p-4 flex items-center justify-between shrink-0 shadow-card backdrop-blur-md">
         <div className="flex items-center gap-2 overflow-x-auto">
           {STEPS.map((s, idx) => {
             const isCompleted = currentStep > s.num;
@@ -81,21 +81,21 @@ export const CampaignWizard: React.FC = () => {
                       goToStep(s.num);
                     }
                   }}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                  className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                     isCurrent
-                      ? 'bg-turmeric text-malt-dark font-semibold shadow-sm'
+                      ? 'bg-turmeric text-obsidian shadow-glow'
                       : isCompleted
-                      ? 'text-ghost hover:text-turmeric bg-malt-raised'
-                      : 'text-muted opacity-50 cursor-not-allowed'
+                      ? 'text-ghost hover:text-turmeric bg-surface-raised border border-white/[0.06]'
+                      : 'text-muted/60 opacity-50 cursor-not-allowed'
                   }`}
                 >
                   <span
-                    className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-mono font-bold ${
+                    className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-mono font-bold ${
                       isCurrent
-                        ? 'bg-malt-dark text-turmeric'
+                        ? 'bg-obsidian text-turmeric'
                         : isCompleted
-                        ? 'bg-emerald text-malt-dark'
-                        : 'bg-malt-hover text-muted'
+                        ? 'bg-emerald-500 text-obsidian'
+                        : 'bg-white/10 text-muted'
                     }`}
                   >
                     {isCompleted ? <Check className="w-3 h-3 stroke-[3]" /> : s.num}
@@ -103,14 +103,14 @@ export const CampaignWizard: React.FC = () => {
                   <span>{s.label}</span>
                 </button>
                 {idx < STEPS.length - 1 && (
-                  <ChevronRight className="w-4 h-4 text-muted/40 shrink-0" />
+                  <ChevronRight className="w-4 h-4 text-muted/30 shrink-0" />
                 )}
               </React.Fragment>
             );
           })}
         </div>
 
-        <div className="flex items-center gap-2 text-[11px] font-mono text-muted">
+        <div className="flex items-center gap-2 text-[11px] font-mono text-muted pl-4">
           <Clock className="w-3.5 h-3.5 text-turmeric" />
           <span>{autosaving ? 'Autosaving...' : 'Draft Saved ✓'}</span>
         </div>

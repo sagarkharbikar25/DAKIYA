@@ -182,43 +182,43 @@ export const Templates: React.FC = () => {
         </div>
         <button
           onClick={handleNew}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-turmeric text-malt-dark font-medium text-sm hover:brightness-105 transition-all shadow-sm"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-turmeric to-amber-500 text-malt-dark font-semibold text-xs hover:brightness-105 transition-all shadow-glow-sm"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-4 h-4 stroke-[2.5]" />
           <span>New Template</span>
         </button>
       </div>
 
       <div className="flex-1 grid grid-cols-12 gap-6 min-h-0">
         {/* Templates List Sidebar */}
-        <div className="col-span-3 bg-malt rounded-xl border border-turmeric/15 flex flex-col overflow-hidden">
-          <div className="p-3.5 border-b border-turmeric/10 text-xs font-mono text-muted uppercase">
+        <div className="col-span-3 bg-malt/90 backdrop-blur-md rounded-2xl border border-white/[0.08] flex flex-col overflow-hidden shadow-card">
+          <div className="p-3.5 border-b border-white/[0.08] text-xs font-mono text-muted uppercase font-semibold bg-malt-raised/40">
             Saved Templates ({templates.length})
           </div>
-          <div className="flex-1 overflow-y-auto divide-y divide-turmeric/10 p-2 space-y-1">
+          <div className="flex-1 overflow-y-auto divide-y divide-white/[0.04] p-2 space-y-1">
             {templates.map((t) => (
               <button
                 key={t.id}
                 onClick={() => selectTemplate(t)}
-                className={`w-full text-left p-3 rounded-lg transition-all ${
+                className={`w-full text-left p-3 rounded-xl transition-all ${
                   selectedId === t.id
-                    ? 'bg-malt-raised border border-turmeric/30 text-ghost shadow-sm'
-                    : 'text-muted hover:text-ghost hover:bg-malt-hover/60'
+                    ? 'bg-malt-raised border border-turmeric/35 text-ghost shadow-glow-sm'
+                    : 'text-muted hover:text-ghost hover:bg-white/[0.04] border border-transparent'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <h5 className="font-medium text-xs truncate text-ghost">{t.name}</h5>
+                  <h5 className="font-semibold text-xs truncate text-ghost">{t.name}</h5>
                   <span
-                    className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded ${
+                    className={`text-[9px] font-mono uppercase px-2 py-0.5 rounded-full font-bold ${
                       t.kind === 'follow_up'
-                        ? 'bg-persian/20 text-persian-light border border-persian/30'
-                        : 'bg-turmeric/10 text-turmeric border border-turmeric/20'
+                        ? 'bg-indigo-500/15 text-indigo-300 border border-indigo-500/30'
+                        : 'bg-turmeric/15 text-turmeric border border-turmeric/25'
                     }`}
                   >
                     {t.kind === 'follow_up' ? 'Follow-up' : 'Application'}
                   </span>
                 </div>
-                <p className="text-[11px] text-muted line-clamp-2 mt-1">{t.body}</p>
+                <p className="text-[11px] text-muted line-clamp-2 mt-1 font-medium">{t.body}</p>
               </button>
             ))}
           </div>
@@ -227,14 +227,14 @@ export const Templates: React.FC = () => {
         {/* Editor Form & Live Preview (2 Panes) */}
         <div className="col-span-9 grid grid-cols-2 gap-5 min-h-0">
           {/* Left: Editor */}
-          <form onSubmit={handleSave} className="bg-malt rounded-xl border border-turmeric/15 p-5 flex flex-col min-h-0 space-y-4">
+          <form onSubmit={handleSave} className="bg-malt/90 backdrop-blur-md rounded-2xl border border-white/[0.08] p-5 flex flex-col min-h-0 space-y-4 shadow-card">
             <div className="flex items-center justify-between gap-3 shrink-0">
               <input
                 type="text"
                 placeholder="Template Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="font-display font-bold text-base text-ghost bg-malt-raised px-3 py-1.5 rounded-lg border border-turmeric/15 focus:outline-none focus:border-turmeric flex-1"
+                className="font-display font-bold text-base text-ghost bg-malt-raised px-3.5 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-turmeric flex-1 transition-colors"
               />
               <select
                 value={kind}
@@ -305,33 +305,33 @@ export const Templates: React.FC = () => {
           </form>
 
           {/* Right: Live Preview */}
-          <div className="bg-malt rounded-xl border border-turmeric/15 p-5 flex flex-col min-h-0 space-y-3">
-            <div className="flex items-center justify-between border-b border-turmeric/10 pb-3 shrink-0">
+          <div className="bg-malt/90 backdrop-blur-md rounded-2xl border border-white/[0.08] p-5 flex flex-col min-h-0 space-y-3 shadow-card">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 shrink-0">
               <div className="flex items-center gap-2">
                 <FileText className="w-4 h-4 text-turmeric" />
                 <h4 className="font-display font-semibold text-ghost text-sm">Live Recipient Preview</h4>
               </div>
-              <span className="text-[10px] font-mono text-muted bg-malt-raised px-2 py-0.5 rounded border border-turmeric/15">
+              <span className="text-[10px] font-mono text-muted bg-malt-raised px-2.5 py-0.5 rounded-full border border-white/[0.08]">
                 Using Sample Variables
               </span>
             </div>
 
             {missingVars.length > 0 && (
-              <div className="p-2.5 rounded-lg bg-imperial/10 border border-imperial/30 text-imperial text-[11px] flex items-center gap-2 shrink-0">
-                <AlertCircle className="w-4 h-4 shrink-0" />
+              <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-[11px] flex items-center gap-2 shrink-0 font-medium">
+                <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
                 <span>
                   Missing required variables without fallbacks: <strong>{missingVars.join(', ')}</strong>
                 </span>
               </div>
             )}
 
-            <div className="flex-1 min-h-0 bg-malt-dark/40 border border-turmeric/10 rounded-lg p-4 overflow-y-auto font-sans text-xs text-ghost leading-relaxed whitespace-pre-wrap selection:bg-turmeric selection:text-malt-dark">
+            <div className="flex-1 min-h-0 bg-malt-dark/40 border border-white/[0.06] rounded-xl p-4 overflow-y-auto font-sans text-xs text-ghost leading-relaxed whitespace-pre-wrap selection:bg-turmeric selection:text-malt-dark">
               {renderedPreview || <span className="text-muted italic">Type on the left to see live preview...</span>}
             </div>
 
-            <div className="p-2.5 bg-malt-raised rounded-lg border border-turmeric/10 text-[11px] text-muted flex items-center justify-between shrink-0">
-              <span>Sample: <strong>Aditi Sharma</strong> at <strong>Google</strong></span>
-              <span className="text-turmeric font-mono">Attachment: Resume.pdf</span>
+            <div className="p-2.5 bg-malt-raised rounded-xl border border-white/[0.06] text-[11px] text-muted flex items-center justify-between shrink-0 font-medium">
+              <span>Sample: <strong className="text-ghost">Aditi Sharma</strong> at <strong className="text-ghost">Google</strong></span>
+              <span className="text-turmeric font-mono font-bold">Attachment: Resume.pdf</span>
             </div>
           </div>
         </div>

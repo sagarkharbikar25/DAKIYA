@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Search, CheckCircle2, AlertTriangle, XCircle, Clock, ArrowLeft, ArrowRight, Filter } from 'lucide-react';
+import { Search, CheckCircle2, AlertTriangle, XCircle, Clock, ArrowLeft, ArrowRight } from 'lucide-react';
 import { apiRequest } from '../../api/client';
 
 interface Candidate {
@@ -105,32 +105,34 @@ export const StepSelect: React.FC<StepSelectProps> = ({ campaignId, onBack, onNe
   };
 
   if (loading) {
-    return <div className="text-muted text-sm py-12 text-center">Loading contact candidates...</div>;
+    return <div className="text-muted text-sm py-16 text-center animate-pulse">Loading contact candidates...</div>;
   }
 
   return (
     <div className="space-y-4 max-w-5xl mx-auto h-[calc(100vh-10rem)] flex flex-col">
       {/* Top Toolbar */}
-      <div className="bg-malt rounded-xl border border-turmeric/15 p-4 flex flex-wrap items-center justify-between gap-4 shrink-0">
+      <div className="bg-surface/80 rounded-2xl border border-white/[0.08] p-4 flex flex-wrap items-center justify-between gap-4 shrink-0 shadow-card backdrop-blur-md">
         <div className="flex items-center gap-3">
           <div className="relative w-72">
-            <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search name or email..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3.5 py-1.5 rounded-lg bg-malt-raised border border-turmeric/15 text-xs text-ghost focus:outline-none focus:border-turmeric"
+              className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-surface-raised border border-white/10 text-xs text-ghost focus:outline-none focus:border-turmeric/60 placeholder:text-muted/40"
             />
           </div>
 
-          <div className="flex items-center gap-1 bg-malt-raised p-1 rounded-lg border border-turmeric/15">
+          <div className="flex items-center gap-1 bg-surface-raised p-1 rounded-xl border border-white/10">
             {(['all', 'valid', 'warnings'] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setFilter(tab)}
-                className={`px-3 py-1 rounded text-xs font-medium capitalize transition-all ${
-                  filter === tab ? 'bg-turmeric text-malt-dark font-semibold' : 'text-muted hover:text-ghost'
+                className={`px-3 py-1 rounded-lg text-xs font-semibold capitalize transition-all ${
+                  filter === tab
+                    ? 'bg-turmeric text-obsidian shadow-glow'
+                    : 'text-muted hover:text-ghost'
                 }`}
               >
                 {tab}
@@ -145,13 +147,13 @@ export const StepSelect: React.FC<StepSelectProps> = ({ campaignId, onBack, onNe
           </span>
           <button
             onClick={handleSelectAllFiltered}
-            className="px-2.5 py-1.5 rounded bg-malt-raised border border-turmeric/15 text-[11px] text-ghost hover:text-turmeric"
+            className="px-3 py-1.5 rounded-xl bg-surface-raised border border-white/10 text-xs text-ghost hover:border-turmeric/60 transition-colors"
           >
             Select Filtered ({filtered.length})
           </button>
           <button
             onClick={handleDeselectAll}
-            className="px-2.5 py-1.5 rounded bg-malt-raised border border-turmeric/15 text-[11px] text-muted hover:text-ghost"
+            className="px-3 py-1.5 rounded-xl bg-surface-raised border border-white/10 text-xs text-muted hover:text-ghost transition-colors"
           >
             Clear All
           </button>
@@ -159,12 +161,12 @@ export const StepSelect: React.FC<StepSelectProps> = ({ campaignId, onBack, onNe
       </div>
 
       {/* Table Container */}
-      <div className="flex-1 bg-malt rounded-xl border border-turmeric/15 overflow-hidden flex flex-col min-h-0">
+      <div className="flex-1 bg-surface/80 rounded-2xl border border-white/[0.08] shadow-card overflow-hidden flex flex-col min-h-0 backdrop-blur-md">
         <div className="flex-1 overflow-y-auto">
           <table className="w-full text-left border-collapse">
-            <thead className="bg-malt-raised/90 sticky top-0 border-b border-turmeric/15 text-[11px] text-muted uppercase font-mono tracking-wider z-10">
+            <thead className="bg-surface-raised/90 sticky top-0 border-b border-white/[0.06] text-[10px] text-muted uppercase font-mono tracking-wider z-10 backdrop-blur-sm">
               <tr>
-                <th className="py-2.5 px-3 w-10 text-center">
+                <th className="py-3 px-3 w-10 text-center">
                   <input
                     type="checkbox"
                     checked={filtered.length > 0 && filtered.every((c) => selectedIds.has(c.id))}
@@ -181,18 +183,18 @@ export const StepSelect: React.FC<StepSelectProps> = ({ campaignId, onBack, onNe
                     className="accent-turmeric cursor-pointer rounded"
                   />
                 </th>
-                <th className="py-2.5 px-3 w-10 text-center">#</th>
-                <th className="py-2.5 px-4">Name (A–Z)</th>
-                <th className="py-2.5 px-4">Email</th>
-                <th className="py-2.5 px-4">Company</th>
-                <th className="py-2.5 px-4">Role</th>
-                <th className="py-2.5 px-4 w-44">Eligibility / Badges</th>
+                <th className="py-3 px-3 w-10 text-center">#</th>
+                <th className="py-3 px-4">Name (A–Z)</th>
+                <th className="py-3 px-4">Email</th>
+                <th className="py-3 px-4">Company</th>
+                <th className="py-3 px-4">Role</th>
+                <th className="py-3 px-4 w-44">Eligibility / Badges</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-turmeric/10 text-xs text-ghost">
+            <tbody className="divide-y divide-white/[0.05] text-xs text-ghost">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-muted">
+                  <td colSpan={7} className="py-16 text-center text-muted">
                     No contacts matching search/filter.
                   </td>
                 </tr>
@@ -210,10 +212,10 @@ export const StepSelect: React.FC<StepSelectProps> = ({ campaignId, onBack, onNe
                       key={c.id}
                       onClick={() => toggleSelect(c.id)}
                       className={`cursor-pointer transition-colors ${
-                        isChecked ? 'bg-turmeric/5 hover:bg-turmeric/10' : 'hover:bg-malt-hover/40'
+                        isChecked ? 'bg-turmeric/[0.07] hover:bg-turmeric/10' : 'hover:bg-white/[0.02]'
                       }`}
                     >
-                      <td className="py-2 px-3 text-center" onClick={(e) => e.stopPropagation()}>
+                      <td className="py-3 px-3 text-center" onClick={(e) => e.stopPropagation()}>
                         <input
                           type="checkbox"
                           checked={isChecked}
@@ -221,16 +223,16 @@ export const StepSelect: React.FC<StepSelectProps> = ({ campaignId, onBack, onNe
                           className="accent-turmeric cursor-pointer rounded"
                         />
                       </td>
-                      <td className="py-2 px-3 text-center font-mono text-muted text-[11px]">{idx + 1}</td>
-                      <td className="py-2 px-4 font-medium">{c.name || <span className="text-muted italic">(No Name)</span>}</td>
-                      <td className="py-2 px-4 font-mono text-[11px] text-muted">{c.email}</td>
-                      <td className="py-2 px-4 text-muted">{extra.company || '—'}</td>
-                      <td className="py-2 px-4 text-muted">{extra.role || '—'}</td>
-                      <td className="py-2 px-4">
+                      <td className="py-3 px-3 text-center font-mono text-muted text-[11px]">{idx + 1}</td>
+                      <td className="py-3 px-4 font-semibold text-ghost">{c.name || <span className="text-muted italic">(No Name)</span>}</td>
+                      <td className="py-3 px-4 font-mono text-[11px] text-muted">{c.email}</td>
+                      <td className="py-3 px-4 text-muted">{extra.company || '—'}</td>
+                      <td className="py-3 px-4 text-muted">{extra.role || '—'}</td>
+                      <td className="py-3 px-4">
                         <div className="flex flex-wrap items-center gap-1.5">
                           {c.already_mailed && (
                             <span
-                              className="px-2 py-0.5 rounded text-[10px] font-mono bg-warning/15 text-warning border border-warning/30 flex items-center gap-1"
+                              className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-warning/15 text-warning border border-warning/30 flex items-center gap-1"
                               title={`Previously emailed on ${c.already_mailed_at ? new Date(c.already_mailed_at).toLocaleDateString() : ''}`}
                             >
                               <Clock className="w-3 h-3" />
@@ -239,7 +241,7 @@ export const StepSelect: React.FC<StepSelectProps> = ({ campaignId, onBack, onNe
                           )}
 
                           {c.validity === 'valid' && !c.already_mailed && (
-                            <span className="inline-flex items-center gap-1 text-[11px] text-emerald font-medium">
+                            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-semibold">
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               <span>Valid</span>
                             </span>
@@ -247,7 +249,7 @@ export const StepSelect: React.FC<StepSelectProps> = ({ campaignId, onBack, onNe
 
                           {c.validity === 'suspect' && (
                             <span
-                              className="px-2 py-0.5 rounded text-[10px] font-mono bg-warning/15 text-warning border border-warning/30 flex items-center gap-1"
+                              className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-warning/15 text-warning border border-warning/30 flex items-center gap-1 font-semibold"
                               title={c.validity_reason}
                             >
                               <AlertTriangle className="w-3 h-3" />
@@ -257,7 +259,7 @@ export const StepSelect: React.FC<StepSelectProps> = ({ campaignId, onBack, onNe
 
                           {c.validity === 'invalid' && (
                             <span
-                              className="px-2 py-0.5 rounded text-[10px] font-mono bg-imperial/15 text-imperial border border-imperial/30 flex items-center gap-1"
+                              className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-imperial/15 text-imperial border border-imperial/30 flex items-center gap-1 font-semibold"
                               title={c.validity_reason}
                             >
                               <XCircle className="w-3 h-3" />
@@ -279,7 +281,7 @@ export const StepSelect: React.FC<StepSelectProps> = ({ campaignId, onBack, onNe
       <div className="flex items-center justify-between shrink-0 pt-2">
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-xs text-ghost hover:text-turmeric transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-xs font-semibold text-ghost hover:border-turmeric/60 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Assets</span>
@@ -288,13 +290,12 @@ export const StepSelect: React.FC<StepSelectProps> = ({ campaignId, onBack, onNe
         <button
           onClick={handleNext}
           disabled={saving || selectedIds.size === 0}
-          className="inline-flex items-center gap-2 px-6 py-2 rounded-lg bg-turmeric text-malt-dark font-medium text-xs hover:brightness-105 transition-all shadow-sm disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-turmeric to-amber-500 text-obsidian font-semibold text-xs hover:brightness-110 transition-all shadow-glow disabled:opacity-40"
         >
           <span>{saving ? 'Saving...' : `Proceed to Preview (${selectedIds.size} Selected)`}</span>
-          <ArrowRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4 stroke-[2.5]" />
         </button>
       </div>
     </div>
   );
 };
-

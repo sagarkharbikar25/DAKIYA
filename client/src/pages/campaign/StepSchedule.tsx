@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Clock, ShieldCheck, Calculator, ArrowLeft, ArrowRight, Zap } from 'lucide-react';
+import { Clock, ShieldCheck, Calculator, ArrowLeft, ArrowRight } from 'lucide-react';
 import { apiRequest } from '../../api/client';
 
 interface StepScheduleProps {
@@ -76,16 +76,19 @@ export const StepSchedule: React.FC<StepScheduleProps> = ({ campaignId, onBack, 
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
-      <div className="bg-malt rounded-xl border border-turmeric/15 p-6 space-y-6">
+      <div className="bg-surface/80 rounded-2xl border border-white/[0.08] p-7 space-y-6 shadow-card backdrop-blur-md">
         <div>
-          <h4 className="font-display font-bold text-lg text-ghost">Step 4: Schedule & Daily Sending Limit</h4>
-          <p className="text-xs text-muted">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-turmeric font-semibold px-2 py-0.5 rounded-full bg-turmeric/10 border border-turmeric/20">
+            Step 4
+          </span>
+          <h4 className="font-display font-bold text-xl text-ghost mt-2">Schedule & Daily Sending Limit</h4>
+          <p className="text-xs text-muted mt-0.5">
             Configure safe sending hours and daily sending capacity to prevent Gmail spam detection.
           </p>
         </div>
 
         {/* 1. Daily Limit Customization */}
-        <div className="space-y-3 border-t border-turmeric/10 pt-4">
+        <div className="space-y-3 border-t border-white/[0.06] pt-5">
           <div className="flex items-center justify-between">
             <label className="text-xs font-semibold text-ghost flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-turmeric" />
@@ -95,10 +98,10 @@ export const StepSchedule: React.FC<StepScheduleProps> = ({ campaignId, onBack, 
               <button
                 type="button"
                 onClick={() => setDailyCap('70')}
-                className={`px-2.5 py-1 rounded text-xs font-medium transition-all ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                   dailyCap === '70'
-                    ? 'bg-turmeric text-malt-dark font-semibold'
-                    : 'bg-malt-raised border border-turmeric/20 text-turmeric hover:bg-turmeric/10'
+                    ? 'bg-turmeric text-obsidian shadow-glow'
+                    : 'bg-surface-raised border border-white/10 text-turmeric hover:border-turmeric/60'
                 }`}
               >
                 Set 70 (Normal Application Pace)
@@ -106,10 +109,10 @@ export const StepSchedule: React.FC<StepScheduleProps> = ({ campaignId, onBack, 
               <button
                 type="button"
                 onClick={() => setDailyCap('200')}
-                className={`px-2.5 py-1 rounded text-xs font-medium transition-all ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                   dailyCap === '200'
-                    ? 'bg-turmeric text-malt-dark font-semibold'
-                    : 'bg-malt-raised border border-turmeric/20 text-muted hover:text-ghost'
+                    ? 'bg-turmeric text-obsidian shadow-glow'
+                    : 'bg-surface-raised border border-white/10 text-muted hover:text-ghost'
                 }`}
               >
                 Set 200 (Max Limit)
@@ -124,7 +127,7 @@ export const StepSchedule: React.FC<StepScheduleProps> = ({ campaignId, onBack, 
               max="500"
               value={dailyCap}
               onChange={(e) => setDailyCap(e.target.value)}
-              className="w-48 px-3.5 py-2.5 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+              className="w-48 px-4 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric/60"
             />
             <span className="text-xs text-muted">
               mails per day across all campaigns. Remainder pauses and continues next day.
@@ -133,7 +136,7 @@ export const StepSchedule: React.FC<StepScheduleProps> = ({ campaignId, onBack, 
         </div>
 
         {/* 2. Sending Window */}
-        <div className="space-y-3 border-t border-turmeric/10 pt-4">
+        <div className="space-y-3 border-t border-white/[0.06] pt-5">
           <label className="text-xs font-semibold text-ghost flex items-center gap-2">
             <Clock className="w-4 h-4 text-turmeric" />
             <span>Sending Window Hours (Asia/Kolkata IST)</span>
@@ -143,14 +146,14 @@ export const StepSchedule: React.FC<StepScheduleProps> = ({ campaignId, onBack, 
               type="time"
               value={windowStart}
               onChange={(e) => setWindowStart(e.target.value)}
-              className="px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+              className="px-4 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric/60"
             />
-            <span className="text-muted text-xs font-mono">TO</span>
+            <span className="text-muted text-xs font-mono uppercase font-semibold">TO</span>
             <input
               type="time"
               value={windowEnd}
               onChange={(e) => setWindowEnd(e.target.value)}
-              className="px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+              className="px-4 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric/60"
             />
           </div>
           <p className="text-[11px] text-muted">
@@ -159,7 +162,7 @@ export const StepSchedule: React.FC<StepScheduleProps> = ({ campaignId, onBack, 
         </div>
 
         {/* 3. Runtime Calculation Box */}
-        <div className="bg-malt-dark/50 rounded-xl border border-turmeric/20 p-5 space-y-3">
+        <div className="bg-obsidian/70 rounded-2xl border border-white/[0.08] p-5 space-y-3">
           <div className="flex items-center gap-2 text-turmeric">
             <Calculator className="w-4 h-4" />
             <span className="text-xs font-mono font-semibold uppercase tracking-wider">
@@ -168,21 +171,21 @@ export const StepSchedule: React.FC<StepScheduleProps> = ({ campaignId, onBack, 
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-            <div className="bg-malt-raised p-3 rounded-lg border border-turmeric/10">
+            <div className="bg-surface-raised p-4 rounded-xl border border-white/[0.06]">
               <span className="text-muted block text-[11px]">Selected Recipients</span>
-              <strong className="text-ghost font-mono text-base">{recipientCount}</strong>
+              <strong className="text-ghost font-mono text-lg">{recipientCount}</strong>
             </div>
 
-            <div className="bg-malt-raised p-3 rounded-lg border border-turmeric/10">
+            <div className="bg-surface-raised p-4 rounded-xl border border-white/[0.06]">
               <span className="text-muted block text-[11px]">Batch Structure</span>
-              <strong className="text-ghost font-mono text-base">{batches} batches</strong>
-              <span className="text-[10px] text-muted block">10 mails per batch</span>
+              <strong className="text-ghost font-mono text-lg">{batches} batches</strong>
+              <span className="text-[10px] text-muted block mt-0.5">10 mails per batch</span>
             </div>
 
-            <div className="bg-malt-raised p-3 rounded-lg border border-turmeric/10">
+            <div className="bg-surface-raised p-4 rounded-xl border border-white/[0.06]">
               <span className="text-muted block text-[11px]">Estimated Sending Time</span>
-              <strong className="text-turmeric font-mono text-base">~{timeString}</strong>
-              <span className="text-[10px] text-muted block">Fits comfortably in 4-hr window</span>
+              <strong className="text-turmeric font-mono text-lg">~{timeString}</strong>
+              <span className="text-[10px] text-muted block mt-0.5">Fits comfortably in 4-hr window</span>
             </div>
           </div>
         </div>
@@ -192,7 +195,7 @@ export const StepSchedule: React.FC<StepScheduleProps> = ({ campaignId, onBack, 
       <div className="flex items-center justify-between pt-2">
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-xs text-ghost hover:text-turmeric transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-xs font-semibold text-ghost hover:border-turmeric/60 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Preview</span>
@@ -201,13 +204,12 @@ export const StepSchedule: React.FC<StepScheduleProps> = ({ campaignId, onBack, 
         <button
           onClick={handleNext}
           disabled={saving}
-          className="inline-flex items-center gap-2 px-6 py-2 rounded-lg bg-turmeric text-malt-dark font-medium text-xs hover:brightness-105 transition-all shadow-sm"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-turmeric to-amber-500 text-obsidian font-semibold text-xs hover:brightness-110 transition-all shadow-glow"
         >
           <span>{saving ? 'Saving...' : 'Next: Review & Confirm'}</span>
-          <ArrowRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4 stroke-[2.5]" />
         </button>
       </div>
     </div>
   );
 };
-

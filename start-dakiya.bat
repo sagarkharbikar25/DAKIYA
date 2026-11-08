@@ -19,24 +19,34 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-:: 2. Check if build artifacts exist; if not, build them
-if not exist "client\dist\index.html" (
-    echo [SETUP] Client production build not found. Compiling client SPA...
+:: 2. Check for optional rebuild flag or missing build artifacts
+if "%1"=="--build" (
+    echo [BUILD] Compiling client and server workspaces...
     call npm run build --workspace=@dakiya/client
-    if %errorlevel% neq 0 (
-        echo [ERROR] Failed to compile client. Please check the logs above.
-        pause
-        exit /b 1
-    )
-)
-
-if not exist "server\dist\index.js" (
-    echo [SETUP] Server production build not found. Compiling server TypeScript...
     call npm run build --workspace=@dakiya/server
-    if %errorlevel% neq 0 (
-        echo [ERROR] Failed to compile server. Please check the logs above.
-        pause
-        exit /b 1
+) else if "%1"=="--rebuild" (
+    echo [BUILD] Compiling client and server workspaces...
+    call npm run build --workspace=@dakiya/client
+    call npm run build --workspace=@dakiya/server
+) else (
+    if not exist "client\dist\index.html" (
+        echo [SETUP] Client production build not found. Compiling client SPA...
+        call npm run build --workspace=@dakiya/client
+        if %errorlevel% neq 0 (
+            echo [ERROR] Failed to compile client. Please check the logs above.
+            pause
+            exit /b 1
+        )
+    )
+
+    if not exist "server\dist\index.js" (
+        echo [SETUP] Server production build not found. Compiling server TypeScript...
+        call npm run build --workspace=@dakiya/server
+        if %errorlevel% neq 0 (
+            echo [ERROR] Failed to compile server. Please check the logs above.
+            pause
+            exit /b 1
+        )
     )
 )
 

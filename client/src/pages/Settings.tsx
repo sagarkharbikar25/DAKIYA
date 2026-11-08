@@ -199,20 +199,20 @@ export const Settings: React.FC = () => {
   };
 
   if (loading) {
-    return <div className="text-muted text-sm">Loading settings from database...</div>;
+    return <div className="text-muted text-sm py-16 text-center animate-pulse">Loading settings from database...</div>;
   }
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto">
+    <div className="space-y-7 max-w-4xl mx-auto">
       {notice && (
         <div
-          className={`p-4 rounded-xl border flex items-center justify-between ${
+          className={`p-4 rounded-2xl border flex items-center justify-between backdrop-blur-md animate-fade-in ${
             notice.type === 'success'
               ? 'bg-emerald-950/40 border-emerald-500/30 text-emerald-300'
               : 'bg-rose-950/40 border-rose-500/30 text-rose-300'
           }`}
         >
-          <div className="flex items-center gap-2 text-sm font-medium">
+          <div className="flex items-center gap-2.5 text-sm font-medium">
             {notice.type === 'success' ? (
               <CheckCircle className="w-5 h-5 text-emerald-400" />
             ) : (
@@ -227,17 +227,22 @@ export const Settings: React.FC = () => {
       )}
 
       {/* Gmail Account & Dispatch Mode */}
-      <div className="bg-malt rounded-xl border border-turmeric/15 p-6 space-y-5">
-        <div className="flex items-center justify-between border-b border-turmeric/10 pb-3">
-          <div className="flex items-center gap-2 text-turmeric">
-            <Mail className="w-5 h-5" />
-            <h4 className="font-display font-semibold text-ghost text-base">Gmail Account & Dispatch Mode</h4>
+      <div className="bg-surface/80 rounded-2xl border border-white/[0.08] p-6 space-y-6 shadow-card backdrop-blur-md">
+        <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-turmeric/10 border border-turmeric/20 flex items-center justify-center text-turmeric shadow-glow">
+              <Mail className="w-4 h-4" />
+            </div>
+            <div>
+              <h4 className="font-display font-semibold text-ghost text-base">Gmail Account & Dispatch Mode</h4>
+              <p className="text-xs text-muted">Direct high-speed delivery using your personal Gmail credentials</p>
+            </div>
           </div>
           <span
-            className={`px-2.5 py-0.5 rounded-full text-xs font-medium uppercase tracking-wider ${
+            className={`px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider font-semibold border ${
               authStatus?.connected
-                ? 'bg-emerald-900/60 text-emerald-300 border border-emerald-500/30'
-                : 'bg-turmeric/10 text-turmeric border border-turmeric/20'
+                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                : 'bg-turmeric/10 text-turmeric border-turmeric/20'
             }`}
           >
             {authStatus?.connected
@@ -249,12 +254,12 @@ export const Settings: React.FC = () => {
         </div>
 
         {authStatus?.connected ? (
-          <div className="flex items-center justify-between bg-malt-raised p-4 rounded-lg border border-turmeric/10">
+          <div className="flex items-center justify-between bg-surface-raised/80 p-4 rounded-xl border border-white/[0.06]">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-emerald-400" />
-                <span className="text-sm font-medium text-ghost">{authStatus.email}</span>
-                <span className="text-[10px] font-mono uppercase bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">
+                <span className="text-sm font-semibold text-ghost">{authStatus.email}</span>
+                <span className="text-[10px] font-mono uppercase bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-semibold border border-emerald-500/30">
                   {authStatus.is_smtp ? 'App Password' : 'OAuth 2.0'}
                 </span>
               </div>
@@ -264,7 +269,7 @@ export const Settings: React.FC = () => {
             </div>
             <button
               onClick={handleDisconnect}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-500/30 bg-rose-950/30 text-rose-300 text-xs hover:bg-rose-900/50 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-500/30 bg-rose-950/30 text-rose-300 text-xs hover:bg-rose-900/50 transition-colors"
             >
               <LogOut className="w-3.5 h-3.5" />
               Disconnect
@@ -272,25 +277,25 @@ export const Settings: React.FC = () => {
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="flex items-center gap-2 border-b border-turmeric/10 pb-2">
+            <div className="flex items-center gap-2 border-b border-white/[0.06] pb-3">
               <button
                 type="button"
                 onClick={() => setAuthMethod('app_pass')}
-                className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-colors ${
+                className={`text-xs font-semibold px-4 py-2 rounded-xl transition-all ${
                   authMethod === 'app_pass'
-                    ? 'bg-turmeric text-malt-dark font-semibold'
-                    : 'text-muted hover:text-ghost'
+                    ? 'bg-turmeric text-obsidian shadow-glow'
+                    : 'text-muted hover:text-ghost bg-surface-raised/50 border border-white/[0.05]'
                 }`}
               >
-                1. Gmail App Password (Fastest)
+                1. Gmail App Password (Recommended)
               </button>
               <button
                 type="button"
                 onClick={() => setAuthMethod('oauth')}
-                className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-colors ${
+                className={`text-xs font-semibold px-4 py-2 rounded-xl transition-all ${
                   authMethod === 'oauth'
-                    ? 'bg-turmeric text-malt-dark font-semibold'
-                    : 'text-muted hover:text-ghost'
+                    ? 'bg-turmeric text-obsidian shadow-glow'
+                    : 'text-muted hover:text-ghost bg-surface-raised/50 border border-white/[0.05]'
                 }`}
               >
                 2. Google OAuth 2.0
@@ -299,7 +304,7 @@ export const Settings: React.FC = () => {
 
             {authMethod === 'app_pass' ? (
               <div className="space-y-4">
-                <div className="bg-malt-raised p-4 rounded-lg border border-turmeric/10 text-xs text-muted space-y-1">
+                <div className="bg-surface-raised/70 p-4 rounded-xl border border-white/[0.06] text-xs text-muted space-y-1">
                   <p className="text-ghost font-medium">Connect using your 16-character Google App Password.</p>
                   <p>
                     Generate an App Password at <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noreferrer" className="text-turmeric hover:underline">Google Account ➔ Security ➔ App Passwords</a>. Password is encrypted locally via AES-256-GCM.
@@ -307,25 +312,25 @@ export const Settings: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <label className="text-xs text-ghost font-medium">Your Gmail Address</label>
                     <input
                       type="email"
                       placeholder="yourname@gmail.com"
                       value={smtpUser}
                       onChange={(e) => setSmtpUser(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric/60 placeholder:text-muted/40"
                     />
                   </div>
 
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <label className="text-xs text-ghost font-medium">16-Character App Password</label>
                     <input
                       type="password"
                       placeholder="abcd efgh ijkl mnop"
                       value={smtpPass}
                       onChange={(e) => setSmtpPass(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric/60 placeholder:text-muted/40"
                     />
                   </div>
                 </div>
@@ -335,7 +340,7 @@ export const Settings: React.FC = () => {
                     type="button"
                     onClick={handleConnectSmtp}
                     disabled={connectingSmtp || !smtpUser || !smtpPass}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-turmeric text-malt-dark font-medium text-xs hover:brightness-105 transition-all shadow-sm disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-turmeric to-amber-500 text-obsidian font-semibold text-xs hover:brightness-110 transition-all shadow-glow disabled:opacity-40"
                   >
                     <Lock className="w-3.5 h-3.5" />
                     <span>{connectingSmtp ? 'Verifying with Gmail...' : 'Connect Gmail Account'}</span>
@@ -344,7 +349,7 @@ export const Settings: React.FC = () => {
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="bg-malt-raised p-4 rounded-lg border border-turmeric/10 text-xs text-muted space-y-1">
+                <div className="bg-surface-raised/70 p-4 rounded-xl border border-white/[0.06] text-xs text-muted space-y-1">
                   <p className="text-ghost font-medium">Connect using Google Cloud OAuth 2.0 Web Application credentials.</p>
                   <p>
                     Set redirect URI to <code className="text-turmeric font-mono">http://127.0.0.1:4747/api/auth/google/callback</code>.
@@ -352,25 +357,25 @@ export const Settings: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <label className="text-xs text-ghost font-medium">Google Client ID</label>
                     <input
                       type="text"
                       placeholder="xxxx.apps.googleusercontent.com"
                       value={clientIdInput}
                       onChange={(e) => setClientIdInput(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric/60 placeholder:text-muted/40"
                     />
                   </div>
 
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <label className="text-xs text-ghost font-medium">Google Client Secret</label>
                     <input
                       type="password"
                       placeholder={authStatus?.has_client_secret ? '••••••••••••••••' : 'Client secret'}
                       value={clientSecretInput}
                       onChange={(e) => setClientSecretInput(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost text-xs font-mono focus:outline-none focus:border-turmeric/60 placeholder:text-muted/40"
                     />
                   </div>
                 </div>
@@ -380,7 +385,7 @@ export const Settings: React.FC = () => {
                     type="button"
                     onClick={handleSaveOAuthCredentials}
                     disabled={savingCreds || !clientIdInput}
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/20 text-ghost hover:border-turmeric text-xs font-medium transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost hover:border-turmeric/60 text-xs font-semibold transition-colors disabled:opacity-40"
                   >
                     <Key className="w-3.5 h-3.5 text-turmeric" />
                     <span>{savingCreds ? 'Saving...' : 'Save Credentials'}</span>
@@ -390,7 +395,7 @@ export const Settings: React.FC = () => {
                     type="button"
                     onClick={handleConnectGoogle}
                     disabled={!authStatus?.has_client_id && !clientIdInput}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-turmeric text-malt-dark font-medium text-xs hover:brightness-105 transition-all shadow-sm disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-turmeric to-amber-500 text-obsidian font-semibold text-xs hover:brightness-110 transition-all shadow-glow disabled:opacity-40"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>Connect with Google</span>
@@ -405,17 +410,17 @@ export const Settings: React.FC = () => {
       <form onSubmit={handleSave} className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="font-display text-xl font-bold text-ghost">App Settings</h3>
-            <p className="text-sm text-muted">Configure daily caps, safe sending paces, and sender profile variables</p>
+            <h3 className="font-display text-2xl font-bold tracking-tight text-ghost">App Settings</h3>
+            <p className="text-sm text-muted mt-0.5">Configure daily caps, safe sending paces, and sender profile variables</p>
           </div>
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-turmeric text-malt-dark font-medium text-sm hover:brightness-105 transition-all shadow-sm disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-turmeric to-amber-500 text-obsidian font-semibold text-sm hover:brightness-110 transition-all shadow-glow disabled:opacity-40"
           >
             {savedSuccess ? (
               <>
-                <Check className="w-4 h-4 text-malt-dark stroke-[3]" />
+                <Check className="w-4 h-4 text-obsidian stroke-[3]" />
                 <span>Saved!</span>
               </>
             ) : (
@@ -428,10 +433,15 @@ export const Settings: React.FC = () => {
         </div>
 
         {/* Sending Limits & Controls */}
-        <div className="bg-malt rounded-xl border border-turmeric/15 p-6 space-y-5">
-          <div className="flex items-center gap-2 text-turmeric border-b border-turmeric/10 pb-3">
-            <ShieldCheck className="w-5 h-5" />
-            <h4 className="font-display font-semibold text-ghost text-base">Daily Sending Quota & Safe Window</h4>
+        <div className="bg-surface/80 rounded-2xl border border-white/[0.08] p-6 space-y-5 shadow-card backdrop-blur-md">
+          <div className="flex items-center gap-3 border-b border-white/[0.06] pb-3">
+            <div className="w-8 h-8 rounded-lg bg-turmeric/10 border border-turmeric/20 flex items-center justify-center text-turmeric">
+              <ShieldCheck className="w-4 h-4" />
+            </div>
+            <div>
+              <h4 className="font-display font-semibold text-ghost text-base">Daily Sending Quota & Safe Window</h4>
+              <p className="text-xs text-muted">Protect sender reputation with human-like jitter delays</p>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -444,19 +454,19 @@ export const Settings: React.FC = () => {
                   max="500"
                   value={settings.daily_cap || '70'}
                   onChange={(e) => handleChange('daily_cap', e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric/60"
                 />
                 <button
                   type="button"
                   onClick={() => handleChange('daily_cap', '70')}
-                  className="px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/20 text-turmeric text-xs font-medium hover:border-turmeric transition-colors whitespace-nowrap"
+                  className="px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-turmeric text-xs font-semibold hover:border-turmeric/60 transition-colors whitespace-nowrap"
                 >
                   Set 70
                 </button>
                 <button
                   type="button"
                   onClick={() => handleChange('daily_cap', '200')}
-                  className="px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/20 text-ghost text-xs font-medium hover:border-turmeric transition-colors whitespace-nowrap"
+                  className="px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-muted hover:text-ghost text-xs font-semibold hover:border-white/20 transition-colors whitespace-nowrap"
                 >
                   Def 200
                 </button>
@@ -472,7 +482,7 @@ export const Settings: React.FC = () => {
                 max="50"
                 value={settings.batch_size || '10'}
                 onChange={(e) => handleChange('batch_size', e.target.value)}
-                className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric/60"
               />
               <p className="text-[11px] text-muted">Default 10 emails sent before taking a resting break</p>
             </div>
@@ -485,7 +495,7 @@ export const Settings: React.FC = () => {
                   placeholder="19:00"
                   value={settings.window_start || '19:00'}
                   onChange={(e) => handleChange('window_start', e.target.value)}
-                  className="w-1/2 px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                  className="w-1/2 px-3 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric/60"
                 />
                 <span className="text-muted text-xs">to</span>
                 <input
@@ -493,7 +503,7 @@ export const Settings: React.FC = () => {
                   placeholder="23:00"
                   value={settings.window_end || '23:00'}
                   onChange={(e) => handleChange('window_end', e.target.value)}
-                  className="w-1/2 px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                  className="w-1/2 px-3 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric/60"
                 />
               </div>
               <p className="text-[11px] text-muted">Default 19:00–23:00 (7 PM to 11 PM IST)</p>
@@ -507,7 +517,7 @@ export const Settings: React.FC = () => {
                   min="5"
                   value={settings.delay_min_s || '25'}
                   onChange={(e) => handleChange('delay_min_s', e.target.value)}
-                  className="w-1/2 px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                  className="w-1/2 px-3 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric/60"
                 />
                 <span className="text-muted text-xs">to</span>
                 <input
@@ -515,7 +525,7 @@ export const Settings: React.FC = () => {
                   min="5"
                   value={settings.delay_max_s || '50'}
                   onChange={(e) => handleChange('delay_max_s', e.target.value)}
-                  className="w-1/2 px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                  className="w-1/2 px-3 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric/60"
                 />
               </div>
               <p className="text-[11px] text-muted">Random delay between successive emails (25–50s)</p>
@@ -529,7 +539,7 @@ export const Settings: React.FC = () => {
                   min="30"
                   value={settings.break_min_s || '180'}
                   onChange={(e) => handleChange('break_min_s', e.target.value)}
-                  className="w-1/2 px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                  className="w-1/2 px-3 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric/60"
                 />
                 <span className="text-muted text-xs">to</span>
                 <input
@@ -537,7 +547,7 @@ export const Settings: React.FC = () => {
                   min="30"
                   value={settings.break_max_s || '300'}
                   onChange={(e) => handleChange('break_max_s', e.target.value)}
-                  className="w-1/2 px-3 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric"
+                  className="w-1/2 px-3 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost font-mono text-sm focus:outline-none focus:border-turmeric/60"
                 />
               </div>
               <p className="text-[11px] text-muted">Random rest between 10-email batches (180–300s / 3–5 mins)</p>
@@ -546,68 +556,70 @@ export const Settings: React.FC = () => {
         </div>
 
         {/* Sender Profile */}
-        <div className="bg-malt rounded-xl border border-turmeric/15 p-6 space-y-4">
-          <div className="flex items-center gap-2 text-turmeric border-b border-turmeric/10 pb-3">
-            <Sparkles className="w-5 h-5" />
-            <h4 className="font-display font-semibold text-ghost text-base">Sender Profile Variables</h4>
+        <div className="bg-surface/80 rounded-2xl border border-white/[0.08] p-6 space-y-4 shadow-card backdrop-blur-md">
+          <div className="flex items-center gap-3 border-b border-white/[0.06] pb-3">
+            <div className="w-8 h-8 rounded-lg bg-turmeric/10 border border-turmeric/20 flex items-center justify-center text-turmeric">
+              <Sparkles className="w-4 h-4" />
+            </div>
+            <div>
+              <h4 className="font-display font-semibold text-ghost text-base">Sender Profile Variables</h4>
+              <p className="text-xs text-muted">Values entered here will be available in all templates as dynamic variables</p>
+            </div>
           </div>
-          <p className="text-xs text-muted">
-            Values entered here will be available in all templates as dynamic variables.
-          </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <label className="text-xs text-ghost font-medium">Your Full Name {'{{my_name}}'}</label>
               <input
                 type="text"
                 placeholder="Sagar Kharbikar"
                 value={settings.sender_name || ''}
                 onChange={(e) => handleChange('sender_name', e.target.value)}
-                className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost text-sm focus:outline-none focus:border-turmeric/60 placeholder:text-muted/40"
               />
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <label className="text-xs text-ghost font-medium">Phone Number {'{{my_phone}}'}</label>
               <input
                 type="text"
                 placeholder="+91 9876543210"
                 value={settings.sender_phone || ''}
                 onChange={(e) => handleChange('sender_phone', e.target.value)}
-                className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost text-sm focus:outline-none focus:border-turmeric/60 placeholder:text-muted/40"
               />
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <label className="text-xs text-ghost font-medium">GitHub Profile {'{{my_github}}'}</label>
               <input
                 type="text"
                 placeholder="https://github.com/sagarkharbikar-bit"
                 value={settings.sender_github || ''}
                 onChange={(e) => handleChange('sender_github', e.target.value)}
-                className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost text-sm focus:outline-none focus:border-turmeric/60 placeholder:text-muted/40"
               />
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <label className="text-xs text-ghost font-medium">LinkedIn Profile {'{{my_linkedin}}'}</label>
               <input
                 type="text"
                 placeholder="https://linkedin.com/in/sagarkharbikar"
                 value={settings.sender_linkedin || ''}
                 onChange={(e) => handleChange('sender_linkedin', e.target.value)}
-                className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost text-sm focus:outline-none focus:border-turmeric/60 placeholder:text-muted/40"
               />
             </div>
 
-            <div className="space-y-1 md:col-span-2">
+            <div className="space-y-1.5 md:col-span-2">
               <label className="text-xs text-ghost font-medium">Portfolio / Website {'{{my_portfolio}}'}</label>
               <input
                 type="text"
                 placeholder="https://sagarkharbikar.dev"
                 value={settings.sender_portfolio || ''}
                 onChange={(e) => handleChange('sender_portfolio', e.target.value)}
-                className="w-full px-3.5 py-2 rounded-lg bg-malt-raised border border-turmeric/15 text-ghost text-sm focus:outline-none focus:border-turmeric"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-surface-raised border border-white/10 text-ghost text-sm focus:outline-none focus:border-turmeric/60 placeholder:text-muted/40"
               />
             </div>
           </div>

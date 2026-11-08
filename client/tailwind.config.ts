@@ -5,38 +5,56 @@ export default {
   theme: {
     extend: {
       colors: {
-        turmeric: '#FFBF0B',
+        turmeric: {
+          DEFAULT: '#F59E0B', // Radiant warm saffron gold
+          50: '#FFFBEB',
+          100: '#FEF3C7',
+          200: '#FDE68A',
+          300: '#FCD34D',
+          400: '#FBBF24',
+          500: '#F59E0B',
+          600: '#D97706',
+          700: '#B45309',
+        },
         malt: {
-          DEFAULT: '#292411',
-          dark: '#1C190C',
-          raised: '#342E16',
-          hover: '#3D361B',
+          DEFAULT: '#111319', // Sleek card / container surface
+          dark: '#090A0E',    // Deep obsidian background canvas
+          raised: '#171A23',  // Elevated surface (inputs, rows, pills)
+          hover: '#202330',   // Hover state
+          border: 'rgba(255, 255, 255, 0.08)',
         },
-        ghost: '#F7F7FF',
-        muted: '#B8B29A',
-        imperial: '#FB3640',
-        emerald: '#4ADE80',
+        ghost: '#F8FAFC',     // Crisp, high-contrast white text
+        muted: '#94A3B8',     // Modern neutral slate
+        subtle: '#64748B',    // Dimmer captions and hint text
+        imperial: '#EF4444',  // Clean modern rose/red
+        emerald: {
+          DEFAULT: '#10B981',
+          dark: '#064E3B',
+          light: '#34D399',
+        },
         persian: {
-          DEFAULT: '#27187E',
-          light: '#C9C2FF',
+          DEFAULT: '#6366F1',
+          light: '#C7D2FE',
         },
-        warning: '#FF9F43',
-        night: '#000F08',
+        warning: '#F59E0B',
+        night: '#050608',
       },
       fontFamily: {
         display: ['Fraunces', 'serif'],
-        sans: ['Inter', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       borderColor: {
-        turmeric: 'rgba(255, 191, 11, 0.16)',
-        'turmeric-strong': 'rgba(255, 191, 11, 0.35)',
+        turmeric: 'rgba(245, 158, 11, 0.25)',
+        'turmeric-strong': 'rgba(245, 158, 11, 0.55)',
       },
       boxShadow: {
-        postal: '0 4px 20px -2px rgba(0, 15, 8, 0.5)',
+        postal: '0 8px 32px -4px rgba(0, 0, 0, 0.7)',
+        glow: '0 0 25px -5px rgba(245, 158, 11, 0.25)',
+        'glow-sm': '0 0 15px -3px rgba(245, 158, 11, 0.2)',
+        card: '0 4px 20px -2px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.05)',
       },
     },
   },
   plugins: [],
 } satisfies Config;
-

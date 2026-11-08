@@ -20,7 +20,7 @@ const CHIPS = [
 export const VariableChips: React.FC<VariableChipsProps> = ({ onInsert }) => {
   return (
     <div className="flex flex-wrap items-center gap-1.5 py-1.5">
-      <div className="flex items-center gap-1 text-[11px] text-muted mr-1 font-mono uppercase">
+      <div className="flex items-center gap-1.5 text-[10px] text-muted mr-1 font-mono uppercase font-semibold">
         <Tag className="w-3 h-3 text-turmeric" />
         <span>Insert Variable:</span>
       </div>
@@ -29,7 +29,7 @@ export const VariableChips: React.FC<VariableChipsProps> = ({ onInsert }) => {
           key={c.val}
           type="button"
           onClick={() => onInsert(c.val)}
-          className="px-2.5 py-1 rounded-md bg-malt-raised border border-turmeric/15 text-[11px] font-mono text-ghost hover:text-turmeric hover:border-turmeric/40 hover:bg-malt-hover transition-all cursor-pointer"
+          className="px-2.5 py-1 rounded-lg bg-surface-raised border border-white/10 text-[11px] font-mono text-ghost/90 hover:text-turmeric hover:border-turmeric/40 hover:bg-turmeric/[0.05] transition-all cursor-pointer shadow-sm"
           title={`Insert ${c.val}`}
         >
           {c.label}
@@ -38,4 +38,3 @@ export const VariableChips: React.FC<VariableChipsProps> = ({ onInsert }) => {
     </div>
   );
 };
-
