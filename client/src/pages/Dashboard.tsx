@@ -1,24 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import {
   Send,
-  CheckCircle2,
-  XCircle,
-  MessageSquareQuote,
-  ArrowUpRight,
-  Plus,
   Play,
   FileSpreadsheet,
   FileText,
   Sliders,
   Calendar,
-  Sparkles,
-  TrendingUp,
-  Clock,
-  Shield,
+  Bookmark,
   Layers,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiRequest } from '../api/client';
+import { StampCard } from '../components/ui/StampCard';
+import { PostmarkBadge } from '../components/ui/PostmarkBadge';
+import { EnvelopeEmpty } from '../components/ui/EnvelopeEmpty';
 
 interface DashboardData {
   total_sent: number;
@@ -63,245 +58,253 @@ export const Dashboard: React.FC = () => {
 
   if (loading || !data) {
     return (
-      <div className="flex items-center justify-center py-24 text-muted text-sm gap-2">
-        <span className="w-2 h-2 rounded-full bg-turmeric animate-ping" />
-        <span>Loading dispatch analytics...</span>
+      <div className="flex items-center justify-center py-24 text-muted text-xs font-mono gap-2">
+        <span className="w-1.5 h-1.5 rounded-full bg-turmeric animate-ping" />
+        <span>READING POSTAL DISPATCH LEDGER...</span>
       </div>
     );
   }
 
   const maxHistoryCount = Math.max(10, ...data.history_14d.map((d) => d.count));
-  const todayProgressPct = Math.min(100, Math.round((data.today_sent / (data.daily_cap || 70)) * 100));
+  const remainingToday = Math.max(0, data.daily_cap - data.today_sent);
+  const quotaPct = Math.min(100, Math.round((data.today_sent / (data.daily_cap || 70)) * 100));
 
   return (
-    <div className="space-y-7 max-w-7xl mx-auto">
-      {/* Metric Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Card 1: All-Time Sent */}
-        <div className="bg-malt/90 backdrop-blur-md rounded-2xl border border-white/[0.08] p-5 shadow-card hover:border-turmeric/30 transition-all duration-200 relative overflow-hidden group">
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono tracking-wider text-muted uppercase font-medium">
-              Sent (All Time)
-            </span>
-            <div className="w-8 h-8 rounded-lg bg-turmeric/10 border border-turmeric/20 flex items-center justify-center text-turmeric group-hover:scale-110 transition-transform">
-              <Send className="w-4 h-4" />
+    <div className="space-y-6 max-w-7xl mx-auto">
+      {/* Top Grid: Level 1 (Hero Stamp Card) + Level 2 (Ledger Row) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* LEVEL 1: HERO STAMP CARD (The one number that matters) */}
+        <div className="lg:col-span-5">
+          <StampCard
+            className="h-full bg-surface"
+            innerClassName="flex flex-col justify-between h-full min-h-[190px]"
+          >
+            {/* Watermark in corner */}
+            <div className="absolute right-2 top-2 pointer-events-none">
+              <PostmarkBadge variant="watermark" label="POSTAGE" date="IST 19:00" className="w-20 h-20" />
             </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="font-display text-3xl font-bold text-ghost tracking-tight">
-              {data.total_sent.toLocaleString()}
-            </span>
-            <span className="text-xs text-muted font-medium">emails</span>
-          </div>
-          <div className="mt-3 flex items-center gap-1.5 text-[11px] text-emerald-400 font-medium">
-            <TrendingUp className="w-3.5 h-3.5" />
-            <span>Clean Deliverability</span>
-          </div>
+
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-faint font-semibold">
+                  TODAY'S POSTAL DISPATCH
+                </span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-surface border border-postal text-turmeric font-semibold">
+                  CAP: {data.daily_cap}
+                </span>
+              </div>
+
+              {/* Big Display Number in Fraunces */}
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="font-display text-5xl font-bold text-ghost tracking-tight tabular-nums">
+                  {data.today_sent}
+                </span>
+                <span className="font-mono text-sm text-muted">
+                  / {data.daily_cap} letters sent
+                </span>
+              </div>
+
+              <p className="text-xs text-muted font-sans mt-2">
+                {remainingToday > 0
+                  ? `${remainingToday} slots remaining for tonight's window (19:00–23:00 IST).`
+                  : 'Daily quota completed. Subsequent mail safely queued for tomorrow.'}
+              </p>
+            </div>
+
+            {/* Progress bar */}
+            <div className="mt-4 pt-3 border-t border-postal/60">
+              <div className="flex items-center justify-between text-[10px] font-mono text-faint mb-1.5">
+                <span>DAILY PACING</span>
+                <span className="text-turmeric">{quotaPct}%</span>
+              </div>
+              <div className="w-full bg-surface-2 rounded-full h-2 overflow-hidden border border-postal/40">
+                <div
+                  className="bg-turmeric h-full rounded-full transition-all duration-300"
+                  style={{ width: `${Math.max(3, quotaPct)}%` }}
+                />
+              </div>
+            </div>
+          </StampCard>
         </div>
 
-        {/* Card 2: Today's Quota */}
-        <div className="bg-malt/90 backdrop-blur-md rounded-2xl border border-white/[0.08] p-5 shadow-card hover:border-turmeric/30 transition-all duration-200 relative overflow-hidden group">
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-turmeric/20 to-transparent" />
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono tracking-wider text-muted uppercase font-medium">
-              Today's Quota
+        {/* LEVEL 2: COHESIVE DISPATCH LEDGER (Mono numbers, tiny labels, hairline dividers) */}
+        <div className="lg:col-span-7 bg-surface rounded-lg border border-postal shadow-postal-card p-6 flex flex-col justify-between">
+          <div className="flex items-center justify-between border-b border-postal pb-3">
+            <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-faint font-semibold">
+              DISPATCH LEDGER (ALL-TIME AUDIT)
             </span>
-            <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-turmeric/10 text-turmeric border border-turmeric/20">
-              Cap: {data.daily_cap}
+            <span className="text-[10px] font-mono text-faint">
+              VERIFIED RECORD
             </span>
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="font-display text-3xl font-bold text-ghost tracking-tight">{data.today_sent}</span>
-            <span className="text-xs text-muted font-medium">/ {data.daily_cap} sent</span>
-          </div>
-          <div className="mt-3 w-full bg-malt-raised rounded-full h-1.5 overflow-hidden">
-            <div
-              className="bg-gradient-to-r from-amber-500 to-turmeric h-full rounded-full transition-all duration-500 shadow-glow-sm"
-              style={{ width: `${Math.max(4, todayProgressPct)}%` }}
-            />
-          </div>
-        </div>
 
-        {/* Card 3: Success Rate */}
-        <div className="bg-malt/90 backdrop-blur-md rounded-2xl border border-white/[0.08] p-5 shadow-card hover:border-emerald-500/30 transition-all duration-200 relative overflow-hidden group">
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono tracking-wider text-muted uppercase font-medium">
-              Success Rate
-            </span>
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
-              <CheckCircle2 className="w-4 h-4" />
+          <div className="grid grid-cols-3 divide-x divide-postal py-6">
+            {/* Ledger Col 1 */}
+            <div className="px-5 first:pl-0">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-faint block">
+                DELIVERED
+              </span>
+              <div className="mt-2 flex items-baseline gap-1.5">
+                <span className="font-mono text-3xl font-semibold text-ghost tabular-nums">
+                  {data.total_sent.toLocaleString()}
+                </span>
+              </div>
+              <span className="text-[11px] font-sans text-muted block mt-1">
+                Outbound letters
+              </span>
+            </div>
+
+            {/* Ledger Col 2 */}
+            <div className="px-5">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-faint block">
+                DELIVERABILITY
+              </span>
+              <div className="mt-2 flex items-baseline gap-1.5">
+                <span className="font-mono text-3xl font-semibold text-success tabular-nums">
+                  {data.success_rate}%
+                </span>
+              </div>
+              <span className="text-[11px] font-mono text-faint block mt-1">
+                {data.total_failed === 0 ? (
+                  <span className="text-success">0 failed</span>
+                ) : (
+                  <span className="text-danger font-semibold">{data.total_failed} bounced</span>
+                )}
+              </span>
+            </div>
+
+            {/* Ledger Col 3 */}
+            <div className="px-5 last:pr-0">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-faint block">
+                REPLIES LOGGED
+              </span>
+              <div className="mt-2 flex items-baseline gap-1.5">
+                <span className="font-mono text-3xl font-semibold text-ghost tabular-nums">
+                  {data.total_replied}
+                </span>
+              </div>
+              <span className="text-[11px] font-sans text-muted block mt-1">
+                Interviews & answers
+              </span>
             </div>
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="font-display text-3xl font-bold text-ghost tracking-tight">{data.success_rate}%</span>
-            <span className="text-xs text-emerald-400 font-medium">
-              {data.total_failed === 0 ? '0 failed' : `${data.total_failed} failed`}
-            </span>
-          </div>
-          <div className="mt-3 flex items-center gap-1.5 text-[11px] text-muted font-mono">
-            <span>High-reputation Gmail API</span>
-          </div>
-        </div>
 
-        {/* Card 4: Replies Tracked */}
-        <div className="bg-malt/90 backdrop-blur-md rounded-2xl border border-white/[0.08] p-5 shadow-card hover:border-indigo-500/30 transition-all duration-200 relative overflow-hidden group">
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-indigo-500/20 to-transparent" />
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono tracking-wider text-muted uppercase font-medium">
-              Replies Tracked
-            </span>
-            <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
-              <MessageSquareQuote className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="font-display text-3xl font-bold text-ghost tracking-tight">{data.total_replied}</span>
-            <span className="text-xs text-muted font-medium">interviews / replies</span>
-          </div>
-          <div className="mt-3 flex items-center gap-1.5 text-[11px] text-indigo-300 font-medium">
-            <span>Threaded Follow-ups ready</span>
+          <div className="border-t border-postal pt-3 flex items-center justify-between text-xs text-faint font-mono">
+            <span>Direct SMTP / OAuth 2.0 Engine</span>
+            <Link to="/history" className="text-turmeric hover:underline font-sans text-xs">
+              View Audit History →
+            </Link>
           </div>
         </div>
       </div>
 
-      {/* Active Campaign Status or Command Center Banner */}
+      {/* Middle Section: Active Queue or Clean Envelope Empty State */}
       {data.active_campaign ? (
-        <div className="bg-gradient-to-r from-malt/95 via-malt/90 to-malt-raised rounded-2xl border border-turmeric/35 p-6 shadow-glow flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-turmeric to-amber-600" />
-          <div className="space-y-2 flex-1 w-full pl-2">
-            <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-turmeric animate-ping" />
-              <span className="text-xs font-mono uppercase tracking-wider text-turmeric font-semibold">
-                Active Sending Queue
-              </span>
-            </div>
-            <h3 className="font-display text-xl font-bold text-ghost">{data.active_campaign.name}</h3>
-            <p className="text-xs text-muted font-medium">
-              Dispatched <strong className="text-turmeric font-mono font-bold">{data.active_campaign.sent}</strong> of{' '}
-              <strong className="text-ghost font-mono">{data.active_campaign.total}</strong> recipients
-              {data.active_campaign.pending > 0 && ` (${data.active_campaign.pending} remaining)`}
-            </p>
-            <div className="w-full bg-malt-raised rounded-full h-2 overflow-hidden max-w-lg border border-white/[0.06]">
-              <div
-                className="bg-gradient-to-r from-amber-500 to-turmeric h-full rounded-full transition-all duration-500"
-                style={{
-                  width: `${
-                    data.active_campaign.total > 0
-                      ? Math.round((data.active_campaign.sent / data.active_campaign.total) * 100)
-                      : 0
-                  }%`,
-                }}
-              />
-            </div>
-          </div>
-          <Link
-            to="/queue"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-turmeric to-amber-500 text-malt-dark font-semibold text-xs hover:brightness-105 transition-all shadow-glow-sm whitespace-nowrap"
-          >
-            <Play className="w-4 h-4 fill-current" />
-            <span>Open Live Queue Control</span>
-          </Link>
-        </div>
-      ) : (
-        <div className="bg-gradient-to-b from-malt/90 to-malt/60 backdrop-blur-md rounded-2xl border border-white/[0.08] p-7 shadow-card flex flex-col sm:flex-row items-center justify-between gap-6 relative overflow-hidden">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-turmeric/10 border border-turmeric/20 flex items-center justify-center text-turmeric shrink-0 shadow-glow-sm">
-              <Send className="w-6 h-6 stroke-[1.8]" />
-            </div>
-            <div className="space-y-1">
+        <div className="bg-surface rounded-lg border border-postal-strong p-6 shadow-postal-card relative overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1.5">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                <h4 className="font-display text-base font-bold text-ghost">Queue is Ready & Idle</h4>
+                <span className="w-2 h-2 rounded-full bg-turmeric animate-sending" />
+                <span className="text-[10px] font-mono uppercase tracking-widest text-turmeric font-semibold">
+                  DISPATCH IN FLIGHT
+                </span>
               </div>
-              <p className="text-xs text-muted max-w-md font-medium">
-                No active campaign in flight. Your safe pacing window is set to{' '}
-                <strong className="text-ghost font-mono">19:00–23:00 IST</strong> with batches of 10.
+              <h3 className="font-display text-xl font-bold text-ghost">{data.active_campaign.name}</h3>
+              <p className="text-xs text-muted font-mono">
+                Dispatched <strong className="text-turmeric">{data.active_campaign.sent}</strong> / {data.active_campaign.total} recipients
+                {data.active_campaign.pending > 0 && ` (${data.active_campaign.pending} remaining)`}
               </p>
             </div>
-          </div>
 
-          <div className="flex items-center gap-3 shrink-0">
             <Link
-              to="/lists"
-              className="px-4 py-2 rounded-xl bg-malt-raised border border-white/[0.08] text-xs font-medium text-muted hover:text-ghost hover:border-white/20 transition-colors"
+              to="/queue"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-turmeric text-accent-ink font-semibold text-xs tracking-wide shadow-btn-pressed hover:-translate-y-0.5 active:translate-y-0 transition-all self-start sm:self-auto"
             >
-              Upload Contacts
+              <Play className="w-3.5 h-3.5 fill-current" />
+              <span>Open Queue Controls</span>
             </Link>
-            <button
-              onClick={() => {
-                apiRequest<any>('/api/campaigns', { method: 'POST', body: JSON.stringify({}) })
-                  .then((res) => navigate(`/campaigns/${res.campaign.id}`))
-                  .catch(() => navigate('/campaigns'));
-              }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-turmeric to-amber-500 text-malt-dark font-semibold text-xs hover:brightness-105 transition-all shadow-glow-sm"
-            >
-              <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-              <span>Launch Campaign Wizard</span>
-            </button>
           </div>
         </div>
+      ) : (
+        <EnvelopeEmpty
+          headline="Queue is Ready & Idle"
+          subline="No outreach campaign is currently running. Start a targeted job application campaign or inspect your uploaded contacts."
+          actionLabel="Launch Campaign Wizard"
+          onAction={() => {
+            apiRequest<any>('/api/campaigns', { method: 'POST', body: JSON.stringify({}) })
+              .then((res) => navigate(`/campaigns/${res.campaign.id}`))
+              .catch(() => navigate('/campaigns'));
+          }}
+        />
       )}
 
-      {/* 14-Day Delivery History Chart */}
-      <div className="bg-malt/90 backdrop-blur-md rounded-2xl border border-white/[0.08] p-6 shadow-card space-y-4 relative">
-        <div className="flex items-center justify-between border-b border-white/[0.06] pb-3.5">
+      {/* 14-Day Delivery History Chart (Level 2: Normal card with Turmeric bars & dotted grid) */}
+      <div className="bg-surface rounded-lg border border-postal p-6 shadow-postal-card relative">
+        {/* Subtle Postmark Watermark in Header */}
+        <div className="absolute right-6 top-4 pointer-events-none">
+          <PostmarkBadge variant="watermark" label="RMS OUTBOUND" date="PAID 14D" className="w-24 h-24" />
+        </div>
+
+        <div className="flex items-center justify-between border-b border-postal pb-3 relative z-10">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-turmeric/10 border border-turmeric/20 flex items-center justify-center text-turmeric">
-              <Calendar className="w-4 h-4" />
-            </div>
+            <Calendar className="w-4 h-4 text-turmeric" />
             <div>
-              <h4 className="font-display font-semibold text-ghost text-sm">14-Day Delivery Activity</h4>
-              <p className="text-[11px] text-muted font-medium">Daily dispatched email volume and deliverability</p>
+              <h4 className="font-display font-semibold text-ghost text-base">14-Day Outbound Record</h4>
+              <p className="text-[11px] text-muted">Daily dispatched email volume over the last fortnight</p>
             </div>
           </div>
-          <span className="text-xs font-mono text-muted bg-malt-raised px-2.5 py-1 rounded-lg border border-white/[0.06]">
+          <span className="text-xs font-mono text-muted bg-surface-2 px-2.5 py-1 rounded border border-postal">
             {hoveredBar ? (
               <>
                 <strong className="text-turmeric">{hoveredBar.count} sent</strong> on {hoveredBar.label}
               </>
             ) : (
-              'Hover bars to inspect'
+              'Hover bars for count'
             )}
           </span>
         </div>
 
-        {/* Bar chart container */}
-        <div className="pt-4 pb-2">
-          <div className="h-44 flex items-end justify-between gap-1.5 sm:gap-2.5 px-2">
+        {/* Bar chart container with thin axes and faint dotted grid */}
+        <div className="pt-6 pb-2 relative z-10">
+          <div
+            className="h-44 flex items-end justify-between gap-2 px-3 border-b border-postal relative"
+            style={{
+              backgroundImage: 'radial-gradient(rgba(255, 191, 11, 0.1) 1px, transparent 1px)',
+              backgroundSize: '16px 16px',
+            }}
+          >
             {data.history_14d.map((item, idx) => {
-              const heightPct = Math.max(8, Math.round((item.count / maxHistoryCount) * 100));
+              const heightPct = Math.max(6, Math.round((item.count / maxHistoryCount) * 100));
               const isToday = idx === data.history_14d.length - 1;
 
               return (
                 <div
                   key={item.date}
-                  className="flex-1 flex flex-col items-center gap-2.5 group relative h-full justify-end cursor-pointer"
+                  className="flex-1 flex flex-col items-center gap-2 group relative h-full justify-end cursor-pointer"
                   onMouseEnter={() => setHoveredBar({ label: item.label, count: item.count, date: item.date })}
                   onMouseLeave={() => setHoveredBar(null)}
                 >
                   {/* Floating tooltip */}
-                  <div className="opacity-0 group-hover:opacity-100 transition-all duration-150 absolute -top-9 bg-malt-raised border border-white/20 text-ghost text-[10px] px-2 py-1 rounded-md shadow-xl pointer-events-none whitespace-nowrap z-20 font-mono">
-                    <strong>{item.count}</strong> mails sent
+                  <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-surface-3 border border-postal-strong text-ghost text-[10px] px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap z-20 font-mono">
+                    <strong>{item.count}</strong> sent
                   </div>
 
-                  {/* Bar */}
+                  {/* Solid Turmeric Bar (No gradients) */}
                   <div
-                    className={`w-full max-w-[28px] rounded-t-md transition-all duration-300 relative ${
+                    className={`w-full max-w-[22px] rounded-t transition-all ${
                       item.count > 0
                         ? isToday
-                          ? 'bg-gradient-to-t from-amber-600 to-turmeric shadow-[0_0_12px_rgba(245,158,11,0.4)]'
-                          : 'bg-gradient-to-t from-amber-600/40 to-turmeric/80 hover:to-turmeric'
-                        : 'bg-malt-raised/60 hover:bg-malt-raised border-t border-white/[0.05]'
+                          ? 'bg-turmeric'
+                          : 'bg-turmeric/80 hover:bg-turmeric'
+                        : 'bg-surface-2/70 hover:bg-surface-2'
                     }`}
                     style={{ height: `${heightPct}%` }}
                   />
 
                   {/* Date label */}
                   <span
-                    className={`text-[10px] font-mono whitespace-nowrap truncate w-full text-center transition-colors ${
-                      isToday ? 'text-turmeric font-bold' : 'text-subtle group-hover:text-muted'
+                    className={`text-[10px] font-mono whitespace-nowrap truncate w-full text-center ${
+                      isToday ? 'text-turmeric font-bold' : 'text-faint'
                     }`}
                   >
                     {item.label.split(' ')[1] || item.label}
@@ -313,70 +316,66 @@ export const Dashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* Quick Action Dock */}
+      {/* LEVEL 3: QUIET BLOCKS (No border, only background --surface-2) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Link
           to="/campaigns"
-          className="bg-malt/90 backdrop-blur-md p-4 rounded-2xl border border-white/[0.08] hover:border-turmeric/40 hover:bg-malt-raised transition-all duration-200 flex items-center gap-3.5 group shadow-card"
+          className="bg-surface-2 p-4 rounded-lg hover:bg-surface-3 transition-colors flex items-center gap-3.5 group select-none"
         >
-          <div className="w-10 h-10 rounded-xl bg-turmeric/10 border border-turmeric/20 flex items-center justify-center text-turmeric group-hover:scale-105 transition-transform">
-            <Plus className="w-5 h-5 stroke-[2.2]" />
+          <div className="w-9 h-9 rounded bg-surface flex items-center justify-center text-turmeric shrink-0">
+            <Send className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h5 className="text-xs font-bold text-ghost group-hover:text-turmeric transition-colors truncate">
-              New Campaign
+            <h5 className="text-xs font-semibold text-ghost group-hover:text-turmeric transition-colors truncate">
+              Outreach Campaigns
             </h5>
-            <p className="text-[11px] text-muted truncate">Draft & schedule outreach</p>
+            <p className="text-[11px] text-muted truncate">Draft, schedule & send</p>
           </div>
-          <ArrowUpRight className="w-4 h-4 ml-auto text-subtle group-hover:text-turmeric transition-colors" />
         </Link>
 
         <Link
           to="/lists"
-          className="bg-malt/90 backdrop-blur-md p-4 rounded-2xl border border-white/[0.08] hover:border-turmeric/40 hover:bg-malt-raised transition-all duration-200 flex items-center gap-3.5 group shadow-card"
+          className="bg-surface-2 p-4 rounded-lg hover:bg-surface-3 transition-colors flex items-center gap-3.5 group select-none"
         >
-          <div className="w-10 h-10 rounded-xl bg-turmeric/10 border border-turmeric/20 flex items-center justify-center text-turmeric group-hover:scale-105 transition-transform">
-            <FileSpreadsheet className="w-5 h-5 stroke-[2.2]" />
+          <div className="w-9 h-9 rounded bg-surface flex items-center justify-center text-turmeric shrink-0">
+            <FileSpreadsheet className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h5 className="text-xs font-bold text-ghost group-hover:text-turmeric transition-colors truncate">
-              Import Contacts
+            <h5 className="text-xs font-semibold text-ghost group-hover:text-turmeric transition-colors truncate">
+              Contact Lists
             </h5>
             <p className="text-[11px] text-muted truncate">Clean Excel & CSV data</p>
           </div>
-          <ArrowUpRight className="w-4 h-4 ml-auto text-subtle group-hover:text-turmeric transition-colors" />
         </Link>
 
         <Link
           to="/resumes"
-          className="bg-malt/90 backdrop-blur-md p-4 rounded-2xl border border-white/[0.08] hover:border-turmeric/40 hover:bg-malt-raised transition-all duration-200 flex items-center gap-3.5 group shadow-card"
+          className="bg-surface-2 p-4 rounded-lg hover:bg-surface-3 transition-colors flex items-center gap-3.5 group select-none"
         >
-          <div className="w-10 h-10 rounded-xl bg-turmeric/10 border border-turmeric/20 flex items-center justify-center text-turmeric group-hover:scale-105 transition-transform">
-            <FileText className="w-5 h-5 stroke-[2.2]" />
+          <div className="w-9 h-9 rounded bg-surface flex items-center justify-center text-turmeric shrink-0">
+            <FileText className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h5 className="text-xs font-bold text-ghost group-hover:text-turmeric transition-colors truncate">
+            <h5 className="text-xs font-semibold text-ghost group-hover:text-turmeric transition-colors truncate">
               PDF Resumes
             </h5>
-            <p className="text-[11px] text-muted truncate">Role-tagged & custom named</p>
+            <p className="text-[11px] text-muted truncate">Role-tagged attachments</p>
           </div>
-          <ArrowUpRight className="w-4 h-4 ml-auto text-subtle group-hover:text-turmeric transition-colors" />
         </Link>
 
         <Link
           to="/settings"
-          className="bg-malt/90 backdrop-blur-md p-4 rounded-2xl border border-white/[0.08] hover:border-turmeric/40 hover:bg-malt-raised transition-all duration-200 flex items-center gap-3.5 group shadow-card"
+          className="bg-surface-2 p-4 rounded-lg hover:bg-surface-3 transition-colors flex items-center gap-3.5 group select-none"
         >
-          <div className="w-10 h-10 rounded-xl bg-turmeric/10 border border-turmeric/20 flex items-center justify-center text-turmeric group-hover:scale-105 transition-transform">
-            <Sliders className="w-5 h-5 stroke-[2.2]" />
+          <div className="w-9 h-9 rounded bg-surface flex items-center justify-center text-turmeric shrink-0">
+            <Sliders className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h5 className="text-xs font-bold text-ghost group-hover:text-turmeric transition-colors truncate">
+            <h5 className="text-xs font-semibold text-ghost group-hover:text-turmeric transition-colors truncate">
               Quota & Limits
             </h5>
-            <p className="text-[11px] text-muted truncate">70/day cap & IST hours</p>
+            <p className="text-[11px] text-muted truncate">Daily cap & IST hours</p>
           </div>
-          <ArrowUpRight className="w-4 h-4 ml-auto text-subtle group-hover:text-turmeric transition-colors" />
         </Link>
       </div>
     </div>

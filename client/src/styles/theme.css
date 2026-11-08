@@ -3,57 +3,126 @@
 @tailwind utilities;
 
 :root {
-  --bg: #090A0E;
-  --surface: #111319;
-  --surface-raised: #171A23;
-  --border: rgba(255, 255, 255, 0.08);
-  --accent: #F59E0B;
-  --accent-ink: #090A0E;
-  --text: #F8FAFC;
-  --text-muted: #94A3B8;
-  --danger: #EF4444;
-  --success: #10B981;
+  --bg: #1C190C;
+  --surface: #292411;
+  --surface-2: #342E16;
+  --surface-3: #403819;
+  --border: rgba(255, 191, 11, 0.14);
+  --border-strong: rgba(255, 191, 11, 0.32);
+  --accent: #FFBF0B;
+  --accent-ink: #292411;
+  --text: #F7F7FF;
+  --text-muted: #B8B29A;
+  --text-faint: #7D7760;
+  --danger: #FB3640;
+  --success: #4ADE80;
+  --warning: #FF9F43;
+  --info-bg: #27187E;
+  --info-text: #C9C2FF;
 }
 
 body {
   margin: 0;
   background-color: var(--bg);
+  /* Faint warm radial light at top-left only + subtle paper noise */
+  background-image: 
+    radial-gradient(circle at 8% 0%, rgba(255, 191, 11, 0.045), transparent 45%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
   color: var(--text);
   overflow-x: hidden;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'tnum';
 }
 
-/* Custom modern scrollbar */
+/* Accessibility Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Postal Scrollbar */
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #090A0E;
+  background: #16140A;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E222D;
-  border-radius: 4px;
+  background: #342E16;
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #F59E0B;
+  background: var(--accent);
 }
 
-/* Subtle card top glow */
-.card-glow {
-  position: relative;
+/* Diagonal Hazard Stripes for Mock Mode Warning */
+.hazard-stripes {
+  background: repeating-linear-gradient(
+    45deg,
+    #FF9F43,
+    #FF9F43 7px,
+    #1C190C 7px,
+    #1C190C 14px
+  );
 }
 
-.card-glow::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
-  pointer-events: none;
+/* Page Change Motion: 8px Fade-Up */
+@keyframes pageFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: pageFadeUp 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Stamp Down Action Animation */
+@keyframes stampDown {
+  0% {
+    transform: scale(1.15) rotate(-3deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-stamp-down {
+  animation: stampDown 180ms ease-out forwards;
+}
+
+/* Subtle sending pulse */
+@keyframes sendingPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.animate-sending {
+  animation: sendingPulse 1.4s ease-in-out infinite;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

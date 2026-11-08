@@ -11,7 +11,6 @@ import {
   History,
   Settings as SettingsIcon,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 
 const NAV_ITEMS = [
@@ -28,28 +27,49 @@ const NAV_ITEMS = [
 
 export const Sidebar: React.FC = () => {
   return (
-    <aside className="w-64 bg-malt border-r border-white/[0.08] flex flex-col h-screen select-none shrink-0 relative z-20">
-      {/* Brand Header */}
-      <div className="p-5 border-b border-white/[0.08] flex items-center gap-3.5 bg-gradient-to-b from-white/[0.02] to-transparent">
-        <div className="w-10 h-10 rounded-xl overflow-hidden border border-turmeric/30 shadow-glow-sm bg-malt-raised flex items-center justify-center shrink-0">
-          <img src="/logo.svg" alt="Dakiya Logo" className="w-8 h-8 object-contain" />
+    <aside className="w-64 bg-[#16140A] border-r border-postal flex flex-col h-screen select-none shrink-0 relative z-20">
+      {/* Brand Header: Devanagari डाकिया as hero */}
+      <div className="p-5 border-b border-postal flex items-center gap-3.5 bg-surface/30">
+        {/* Scalloped stamp edge icon tile */}
+        <div className="w-10 h-10 rounded bg-surface-2 border border-postal-strong flex items-center justify-center shrink-0 relative overflow-hidden shadow-sm">
+          {/* Perforations top & bottom */}
+          <div className="absolute inset-x-0 top-0 h-1 flex justify-around pointer-events-none opacity-50">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#16140A] -translate-y-1" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#16140A] -translate-y-1" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#16140A] -translate-y-1" />
+          </div>
+          <div className="absolute inset-x-0 bottom-0 h-1 flex justify-around pointer-events-none opacity-50">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#16140A] translate-y-1" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#16140A] translate-y-1" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#16140A] translate-y-1" />
+          </div>
+
+          <span className="font-display font-black text-turmeric text-lg tracking-tight select-none">
+            डा
+          </span>
         </div>
+
         <div className="min-w-0">
-          <div className="flex items-center gap-1.5">
-            <h1 className="font-display text-xl font-bold tracking-tight text-ghost truncate">डाकिया</h1>
-            <span className="text-[10px] font-mono tracking-widest uppercase font-bold text-turmeric bg-turmeric/10 px-1.5 py-0.5 rounded border border-turmeric/20">
+          <div className="flex items-baseline gap-1.5">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-ghost leading-none">
+              डाकिया
+            </h1>
+            <span className="text-[9px] font-mono uppercase tracking-widest text-turmeric font-semibold">
               DAKIYA
             </span>
           </div>
-          <p className="text-[11px] text-muted truncate mt-0.5 font-medium">Personal Mail Postman</p>
+          <p className="text-[10px] text-faint tracking-wider uppercase font-mono mt-1 truncate">
+            Postal Outreach Engine
+          </p>
         </div>
       </div>
 
       {/* Navigation List */}
-      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-        <div className="px-3 pb-2 text-[10px] font-mono tracking-wider uppercase text-subtle font-semibold">
-          Dispatch Command
+      <nav className="flex-1 py-4 space-y-1 overflow-y-auto">
+        <div className="px-5 pb-2 text-[10px] font-mono tracking-[0.14em] uppercase text-faint font-semibold">
+          SORTING ROOM
         </div>
+
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           return (
@@ -57,24 +77,21 @@ export const Sidebar: React.FC = () => {
               key={item.path}
               to={item.path}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all duration-150 relative group ${
+                `flex items-center gap-3 px-4 py-2.5 text-xs font-medium transition-colors relative group border-l-[3px] ${
                   isActive
-                    ? 'bg-gradient-to-r from-turmeric/15 to-turmeric/5 text-turmeric font-semibold border border-turmeric/30 shadow-glow-sm'
-                    : 'text-muted hover:text-ghost hover:bg-white/[0.04] border border-transparent'
+                    ? 'border-turmeric bg-turmeric/[0.08] text-turmeric font-semibold'
+                    : 'border-transparent text-muted hover:text-ghost hover:bg-surface/50'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
                   <Icon
-                    className={`w-4 h-4 transition-transform group-hover:scale-110 ${
-                      isActive ? 'text-turmeric' : 'text-subtle group-hover:text-ghost'
+                    className={`w-4 h-4 shrink-0 transition-colors ${
+                      isActive ? 'text-turmeric' : 'text-faint group-hover:text-muted'
                     }`}
                   />
-                  <span>{item.label}</span>
-                  {isActive && (
-                    <span className="ml-auto w-1.5 h-1.5 rounded-full bg-turmeric shadow-[0_0_8px_#F59E0B]" />
-                  )}
+                  <span className="font-sans">{item.label}</span>
                 </>
               )}
             </NavLink>
@@ -82,25 +99,22 @@ export const Sidebar: React.FC = () => {
         })}
       </nav>
 
-      {/* Engine Status & Privacy Badge */}
-      <div className="p-3.5 border-t border-white/[0.08] bg-malt-dark/60 space-y-2">
-        <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-malt-raised border border-white/[0.06] shadow-sm">
+      {/* Engine Status & Privacy: Quiet Postal Footnote */}
+      <div className="p-3.5 border-t border-postal bg-surface/20 space-y-2">
+        <div className="flex items-center justify-between px-3 py-1.5 rounded border border-postal/70 bg-surface/50 text-xs">
           <div className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span className="text-[11px] font-medium text-ghost">Engine Online</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-success ring-2 ring-success/20" />
+            <span className="text-[11px] font-mono font-medium text-ghost">Local Node</span>
           </div>
-          <span className="text-[10px] font-mono text-muted uppercase tracking-wider">127.0.0.1:4747</span>
+          <span className="text-[10px] font-mono text-faint">127.0.0.1:4747</span>
         </div>
 
-        <div className="flex items-center justify-between px-2 text-[10px] text-subtle font-mono">
+        <div className="flex items-center justify-between px-1 text-[10px] text-faint font-mono">
           <span className="flex items-center gap-1">
-            <ShieldCheck className="w-3 h-3 text-emerald-400" />
-            100% Local Privacy
+            <ShieldCheck className="w-3 h-3 text-faint" />
+            <span>SQLite Offline Vault</span>
           </span>
-          <span>v1.0</span>
+          <span className="text-turmeric/70">v1.0</span>
         </div>
       </div>
     </aside>
