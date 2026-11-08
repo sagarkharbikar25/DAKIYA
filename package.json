@@ -2,15 +2,49 @@
   "name": "dakiya",
   "version": "1.0.0",
   "private": true,
+  "main": "electron/main.cjs",
+  "description": "Dakiya (डाकिया) - Postal Outreach Engine",
   "workspaces": [
     "client",
     "server"
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
+    "build:client": "npm run build --workspace=@dakiya/client",
+    "build:server": "npm run build --workspace=@dakiya/server",
     "dev:server": "npm run dev --workspace=server",
     "dev": "npm run dev --workspace=server",
-    "start": "npm run start --workspace=server"
+    "start": "npm run start --workspace=server",
+    "electron:dev": "npm run build && electron .",
+    "electron:build": "npm run build && electron-builder --win nsis portable",
+    "electron:portable": "npm run build && electron-builder --win portable",
+    "electron:installer": "npm run build && electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.dakiya.outreach",
+    "productName": "Dakiya",
+    "copyright": "Copyright © 2026 Dakiya",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/**/*",
+      "client/dist/**/*",
+      "server/dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "electron/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Dakiya"
+    }
   }
 }
-

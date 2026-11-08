@@ -53,7 +53,7 @@ app.use('/api/history', historyRouter);
 app.use('/api/followups', followupsRouter);
 
 // Serve built client assets in production if available
-const clientDistPath = path.resolve(__dirname, '../../client/dist');
+const clientDistPath = process.env.CLIENT_DIST_PATH || path.resolve(__dirname, '../../client/dist');
 if (fs.existsSync(clientDistPath)) {
   app.use(express.static(clientDistPath));
   app.get('*', (_req, res) => {

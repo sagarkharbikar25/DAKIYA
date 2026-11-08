@@ -6,7 +6,7 @@ export const HOST = '127.0.0.1';
 
 // Base root directory (parent of server/ when running in monorepo, or cwd)
 const ROOT_DIR = path.resolve(process.cwd());
-export const DATA_DIR = path.join(ROOT_DIR, 'data');
+export const DATA_DIR = process.env.DAKIYA_DATA_DIR || path.join(ROOT_DIR, 'data');
 export const DB_PATH = path.join(DATA_DIR, 'dakiya.db');
 export const RESUMES_DIR = path.join(DATA_DIR, 'resumes');
 export const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
