@@ -12,6 +12,7 @@ import {
   Settings as SettingsIcon,
   ShieldCheck,
 } from 'lucide-react';
+import { DakiyaLogo } from './ui/DakiyaLogo';
 
 const NAV_ITEMS = [
   { path: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -30,24 +31,8 @@ export const Sidebar: React.FC = () => {
     <aside className="w-64 bg-[#16140A] border-r border-postal flex flex-col h-screen select-none shrink-0 relative z-20">
       {/* Brand Header: Devanagari डाकिया as hero */}
       <div className="p-5 border-b border-postal flex items-center gap-3.5 bg-surface/30">
-        {/* Scalloped stamp edge icon tile */}
-        <div className="w-10 h-10 rounded bg-surface-2 border border-postal-strong flex items-center justify-center shrink-0 relative overflow-hidden shadow-sm">
-          {/* Perforations top & bottom */}
-          <div className="absolute inset-x-0 top-0 h-1 flex justify-around pointer-events-none opacity-50">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#16140A] -translate-y-1" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#16140A] -translate-y-1" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#16140A] -translate-y-1" />
-          </div>
-          <div className="absolute inset-x-0 bottom-0 h-1 flex justify-around pointer-events-none opacity-50">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#16140A] translate-y-1" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#16140A] translate-y-1" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#16140A] translate-y-1" />
-          </div>
-
-          <span className="font-display font-black text-turmeric text-lg tracking-tight select-none">
-            डा
-          </span>
-        </div>
+        {/* Professional Postal Swift Stamp Logo */}
+        <DakiyaLogo size={42} showTile={true} />
 
         <div className="min-w-0">
           <div className="flex items-baseline gap-1.5">

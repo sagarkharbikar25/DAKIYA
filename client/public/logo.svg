@@ -1,33 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
   <defs>
-    <linearGradient id="dakiyaGold" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FDE68A" />
-      <stop offset="40%" stop-color="#F59E0B" />
-      <stop offset="100%" stop-color="#D97706" />
+    <linearGradient id="dakiyaGold" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2A3" />
+      <stop offset="45%" stop-color="#FFBF0B" />
+      <stop offset="100%" stop-color="#D98E00" />
     </linearGradient>
     <linearGradient id="dakiyaDark" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1A1D27" />
-      <stop offset="100%" stop-color="#0B0D12" />
+      <stop offset="0%" stop-color="#342E16" />
+      <stop offset="100%" stop-color="#1C190C" />
     </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#F59E0B" flood-opacity="0.35"/>
-    </filter>
   </defs>
 
-  <!-- Squircle Base -->
-  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#dakiyaDark)" stroke="rgba(245, 158, 11, 0.25)" stroke-width="1.5" />
+  <!-- Scalloped Stamp Outer Tile -->
+  <rect x="2" y="2" width="44" height="44" rx="8" fill="url(#dakiyaDark)" stroke="rgba(255, 191, 11, 0.4)" stroke-width="1.2" />
 
-  <!-- Carrier Swift Origami Bird & Postal Fold -->
-  <g filter="url(#glow)">
-    <!-- Main Swift Wing / Envelope Flap -->
-    <path d="M12 28L24 12L36 28L24 23L12 28Z" fill="url(#dakiyaGold)" />
-    <!-- Origami Facet Shadow -->
-    <path d="M24 12L36 28L24 23V12Z" fill="#D97706" opacity="0.4" />
-    <!-- Ascending Dart Glider Tail -->
-    <path d="M24 23L24 35L20 30L24 23Z" fill="url(#dakiyaGold)" opacity="0.85" />
-    <path d="M24 23L24 35L28 30L24 23Z" fill="#B45309" opacity="0.85" />
-    <!-- Radiant Core Dot -->
-    <circle cx="24" cy="18" r="1.5" fill="#FFFBEB" />
+  <!-- Postage Stamp Edge Perforations -->
+  <circle cx="12" cy="2" r="1.5" fill="#16140A" />
+  <circle cx="24" cy="2" r="1.5" fill="#16140A" />
+  <circle cx="36" cy="2" r="1.5" fill="#16140A" />
+
+  <circle cx="12" cy="46" r="1.5" fill="#16140A" />
+  <circle cx="24" cy="46" r="1.5" fill="#16140A" />
+  <circle cx="36" cy="46" r="1.5" fill="#16140A" />
+
+  <circle cx="2" cy="14" r="1.5" fill="#16140A" />
+  <circle cx="2" cy="24" r="1.5" fill="#16140A" />
+  <circle cx="2" cy="34" r="1.5" fill="#16140A" />
+
+  <circle cx="46" cy="14" r="1.5" fill="#16140A" />
+  <circle cx="46" cy="24" r="1.5" fill="#16140A" />
+  <circle cx="46" cy="34" r="1.5" fill="#16140A" />
+
+  <!-- Inner dashed stamp box -->
+  <rect x="6" y="6" width="36" height="36" rx="4" fill="none" stroke="rgba(255, 191, 11, 0.22)" stroke-width="0.8" stroke-dasharray="2.5 1.5" />
+
+  <!-- Origami Courier Swift / Postal Dart in Flight -->
+  <g id="courier-swift">
+    <!-- Left Wing Facet -->
+    <path d="M13 28L24 10L24 23L13 28Z" fill="url(#dakiyaGold)" />
+    <!-- Right Wing Shaded Facet -->
+    <path d="M35 28L24 10L24 23L35 28Z" fill="#D98E00" />
+    <!-- Keel Glider -->
+    <path d="M24 10L24 37L20 31L24 23Z" fill="#FFF2A3" opacity="0.9" />
+    <path d="M24 10L24 37L28 31L24 23Z" fill="#9E6700" opacity="0.9" />
+    <!-- Apex Beacon -->
+    <circle cx="24" cy="14" r="1.2" fill="#FFFFFF" />
   </g>
 </svg>
-

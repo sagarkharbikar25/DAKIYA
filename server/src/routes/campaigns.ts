@@ -271,6 +271,13 @@ campaignsRouter.post('/:id/confirm', (req: Request, res: Response) => {
       id
     );
 
+    // Automatically set queue state to running so dispatch begins within window
+    db.prepare(`
+      UPDATE queue_state
+      SET status = 'running', paused_reason = NULL, next_send_at = NULL
+      WHERE id = 1
+    `).run();
+
     const updated = db.prepare('SELECT * FROM campaigns WHERE id = ?').get(id);
     res.json({ success: true, campaign: updated });
   } catch (err: any) {
