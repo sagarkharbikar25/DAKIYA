@@ -337,124 +337,360 @@
   <!-- ============================================================== -->
   <section id="theme-paravion" class="min-h-screen bg-[#16171B] text-[#FFFFFF] flex hidden transition-all">
     <!-- Sidebar -->
-    <aside class="w-64 bg-[#111215] border-r border-white/10 flex flex-col justify-between p-4 shrink-0">
-      <div class="space-y-6">
+    <aside class="w-68 bg-[#111215] border-r border-white/10 flex flex-col justify-between p-4 shrink-0" style="width: 270px;">
+      <div class="space-y-5">
         <!-- Airmail Badge Header -->
-        <div class="border border-white/20 bg-[#1A1B20] p-3 rounded-none relative">
+        <div class="border border-white/20 bg-[#1A1B20] p-3 relative shadow-sm">
           <div class="airmail-chevron absolute top-0 left-0 right-0"></div>
           <div class="flex items-center gap-3 pt-2">
-            <img src="/dakiya-bird-logo.jpg" class="w-10 h-10 object-cover border border-white/30" alt="Dakiya">
-            <div>
-              <h2 class="font-bold text-xl tracking-tight text-white uppercase font-sans">DAKIYA // 01</h2>
-              <p class="text-[9px] font-mono uppercase text-gray-400 tracking-widest">AIRMAIL COURIER ENGINE</p>
+            <div class="w-11 h-11 rounded-lg overflow-hidden border border-white/30 bg-[#14120A] p-0.5 shadow-sm shrink-0">
+              <img src="/dakiya-bird-logo.jpg" class="w-full h-full object-cover rounded" alt="Dakiya">
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-baseline gap-1.5">
+                <h2 class="font-serif text-2xl font-bold tracking-tight text-white leading-none" style="font-family: 'Fraunces', serif;">डाकिया</h2>
+                <span class="text-[9px] font-mono text-[#E63946] font-bold tracking-wider">DAKIYA</span>
+              </div>
+              <p class="text-[9px] font-mono uppercase text-gray-400 tracking-widest mt-1 truncate">PAR AVION DISPATCH ENGINE</p>
             </div>
           </div>
         </div>
 
-        <nav class="space-y-1 text-xs font-mono uppercase">
-          <div class="px-2 pb-2 text-[10px] text-gray-500 font-bold">DISPATCH MANIFEST</div>
-          <a href="#" class="block px-3 py-2.5 bg-white text-black font-bold">01 / DASHBOARD</a>
-          <a href="#" class="block px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5">02 / CAMPAIGNS</a>
-          <a href="#" class="block px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5">03 / LETTER TEMPLATES</a>
-          <a href="#" class="block px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5">04 / SUBJECT ROTATION</a>
-          <a href="#" class="block px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5">05 / RESUMES (ATTACHMENTS)</a>
-          <a href="#" class="block px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5">06 / RECIPIENT LISTS</a>
-          <a href="#" class="block px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5">07 / LIVE QUEUE TRACKER</a>
+        <!-- Navigation Menu -->
+        <nav class="space-y-1 text-xs font-mono">
+          <div class="px-2 pb-2 text-[10px] text-gray-500 font-bold uppercase tracking-widest flex items-center justify-between">
+            <span>SORTING ROOM</span>
+            <span class="text-[9px] text-[#E63946]">V2.0</span>
+          </div>
+
+          <!-- Active Dashboard Item -->
+          <a href="#" class="flex items-center justify-between px-3 py-2.5 bg-[#1F2128] text-white font-bold border-l-4 border-[#E63946] shadow-sm">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-[#E63946]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              <span>01 / DASHBOARD</span>
+            </div>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E63946] animate-pulse"></span>
+          </a>
+
+          <a href="#" class="flex items-center justify-between px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5 transition-colors">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              <span>02 / CAMPAIGNS</span>
+            </div>
+          </a>
+
+          <a href="#" class="flex items-center justify-between px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5 transition-colors">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>03 / TEMPLATES</span>
+            </div>
+          </a>
+
+          <a href="#" class="flex items-center justify-between px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5 transition-colors">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+              <span>04 / SUBJECTS</span>
+            </div>
+          </a>
+
+          <a href="#" class="flex items-center justify-between px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5 transition-colors">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>05 / RESUME VAULT</span>
+            </div>
+            <span class="text-[9px] px-1.5 py-0.2 bg-white/10 text-gray-300 rounded font-bold">1 ACTIVE</span>
+          </a>
+
+          <a href="#" class="flex items-center justify-between px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5 transition-colors">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span>06 / DATA LISTS</span>
+            </div>
+            <span class="text-[9px] px-1.5 py-0.2 bg-white/10 text-gray-300 rounded font-bold">4 LISTS</span>
+          </a>
+
+          <a href="#" class="flex items-center justify-between px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5 transition-colors">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>07 / LIVE QUEUE</span>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          </a>
+
+          <a href="#" class="flex items-center justify-between px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5 transition-colors">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>08 / HISTORY LOGS</span>
+            </div>
+          </a>
+
+          <a href="#" class="flex items-center justify-between px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5 transition-colors">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>09 / SETTINGS</span>
+            </div>
+          </a>
         </nav>
       </div>
 
-      <div class="p-3 border border-white/20 bg-[#16171B] font-mono text-[10px] space-y-1">
-        <div class="flex justify-between text-white font-bold">
-          <span>HOST: 127.0.0.1</span>
-          <span class="text-emerald-400">ACTIVE</span>
+      <!-- Enhanced Airmail Local Node Footer -->
+      <div class="border border-white/20 bg-[#16171B] p-3 space-y-2 font-mono">
+        <div class="flex items-center justify-between text-xs">
+          <div class="flex items-center gap-2">
+            <span class="relative flex h-2 w-2 shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span class="font-bold text-white tracking-wider">LOCAL NODE</span>
+          </div>
+          <span class="text-xs text-gray-300 font-semibold">127.0.0.1:4747</span>
         </div>
-        <div class="text-gray-500">CLIENT PROTOCOL // V2.0</div>
+        <div class="flex items-center justify-between text-[10px] text-gray-500 pt-1 border-t border-white/10">
+          <span>SQLITE OFF-GRID VAULT</span>
+          <span class="text-[#E63946] font-bold">V2.0 PRO</span>
+        </div>
       </div>
     </aside>
 
-    <!-- Main -->
+    <!-- Main Content Area -->
     <main class="flex-1 p-8 space-y-6 overflow-y-auto">
-      <div class="flex items-center justify-between border-b-2 border-white pb-4">
+      <!-- Top Bar Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-white/20 pb-5">
         <div>
-          <div class="text-[10px] font-mono uppercase text-[#E63946] font-bold tracking-widest">PAR AVION // AIRMAIL SPECIFICATION</div>
-          <h1 class="text-4xl font-extrabold tracking-tighter uppercase font-sans">DISPATCH TERMINAL</h1>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="border border-white/30 px-3 py-1.5 font-mono text-xs text-white">
-            WINDOW: 19:00 - 23:00 IST
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-mono uppercase bg-[#E63946] text-white px-2 py-0.5 font-bold tracking-widest">PAR AVION</span>
+            <span class="text-xs font-mono text-gray-400 tracking-wider">AIRMAIL SPECIFICATION // BOMBAY DISPATCH</span>
           </div>
-          <button class="bg-[#E63946] hover:bg-red-700 text-white font-bold text-xs uppercase px-5 py-2.5 tracking-wider transition">
-            + CREATE DISPATCH
+          <h1 class="text-4xl font-extrabold tracking-tighter uppercase font-sans mt-1">DISPATCH TERMINAL</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Postal Window Status Strip -->
+          <div class="flex items-center h-10 px-4 border border-white/25 bg-[#1B1D23] shadow-sm gap-3 font-mono text-xs">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-emerald-400 font-bold">OPEN</span>
+              <span class="text-white font-bold">19:00–23:00</span>
+              <span class="text-gray-500 text-[10px]">IST</span>
+            </div>
+            <span class="h-4 w-px bg-white/20"></span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-gray-400 text-[10px] uppercase">SENT TODAY:</span>
+              <span class="text-[#E63946] font-bold">06 / 70</span>
+            </div>
+          </div>
+
+          <!-- Verified Gmail Badge -->
+          <div class="flex items-center h-10 px-3.5 border border-emerald-500/40 bg-emerald-950/70 text-emerald-300 font-mono text-xs font-bold gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>GMAIL (APP PW)</span>
+            <span class="text-emerald-400">✓</span>
+          </div>
+
+          <!-- Primary CTA -->
+          <button class="h-10 bg-[#E63946] hover:bg-red-700 active:scale-[0.98] text-white font-bold text-xs uppercase px-5 tracking-wider transition shadow-md flex items-center gap-2">
+            <span class="text-base leading-none">+</span>
+            <span>CREATE DISPATCH</span>
           </button>
         </div>
       </div>
 
-      <!-- Airmail Letter Styled Cards -->
+      <!-- 3 Key Metric Fields (Enhanced Cards) -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Letter 1 -->
+        <!-- Field 1: Quota Pacing -->
         <div class="border border-white/20 bg-[#1C1E24] p-5 relative shadow-md">
           <div class="airmail-chevron absolute top-0 left-0 right-0"></div>
-          <div class="flex justify-between items-start pt-2">
-            <span class="font-mono text-[10px] text-gray-400 uppercase">PRIORITY LEVEL A</span>
-            <span class="text-xs font-mono font-bold text-[#E63946]">TODAY 06/70</span>
+          <div class="flex justify-between items-start pt-2 font-mono">
+            <span class="text-[10px] text-gray-400 uppercase tracking-wider font-bold">DISPATCH PACING // TIER A</span>
+            <span class="px-1.5 py-0.5 bg-[#E63946]/20 border border-[#E63946]/40 text-[#E63946] text-[10px] font-bold">8.5% USED</span>
           </div>
-          <div class="text-4xl font-mono font-black mt-3">006</div>
-          <div class="text-xs text-gray-400 font-mono mt-1 uppercase">LETTERS ACCEPTED BY GMAIL</div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span class="text-5xl font-mono font-black text-white">006</span>
+            <span class="text-xl font-mono text-gray-500">/ 070 DAILY</span>
+          </div>
+          <div class="w-full bg-black/60 h-2 mt-3 border border-white/10">
+            <div class="bg-[#E63946] h-full w-[8.5%]"></div>
+          </div>
+          <div class="text-[11px] text-gray-400 font-mono mt-2 flex justify-between">
+            <span>64 emails buffer remaining</span>
+            <span class="text-emerald-400">SAFE PACING</span>
+          </div>
         </div>
 
-        <!-- Letter 2 with simulated paperclip -->
+        <!-- Field 2: Attached Resume (with Paperclip) -->
         <div class="border border-white/20 bg-[#1C1E24] p-5 relative shadow-md">
           <div class="airmail-chevron absolute top-0 left-0 right-0"></div>
-          <div class="flex justify-between items-start pt-2">
-            <span class="font-mono text-[10px] text-gray-400 uppercase">ATTACHED RESUME</span>
-            <span class="text-xs font-mono text-emerald-400">PDF ATTACHED</span>
+          <!-- Real SVG Trombone Paperclip Decorator -->
+          <div class="absolute -top-3 right-8 w-6 h-10 pointer-events-none z-20">
+            <svg viewBox="0 0 24 48" fill="none" stroke="#D1D5DB" stroke-width="2.5" class="drop-shadow">
+              <path d="M7 16v18a5 5 0 0010 0V10a7 7 0 00-14 0v24a9 9 0 0018 0V16" />
+            </svg>
           </div>
-          <div class="text-lg font-bold mt-2 truncate">Sagar_Kharbikar_Resume.pdf</div>
-          <div class="text-xs text-gray-400 font-mono mt-1">Role target: Fullstack Developer</div>
+
+          <div class="flex justify-between items-start pt-2 font-mono">
+            <span class="text-[10px] text-gray-400 uppercase tracking-wider font-bold">ATTACHED RESUME</span>
+            <span class="text-xs text-emerald-400 font-bold">PDF READY</span>
+          </div>
+          <div class="text-lg font-bold mt-2 truncate text-white font-mono">Sagar_Resume.pdf</div>
+          <div class="text-xs text-gray-400 font-mono mt-0.5">Role target: Fullstack Developer & AI</div>
+          <div class="flex items-center gap-2 mt-3 pt-2 border-t border-white/10 text-[10px] font-mono text-gray-400">
+            <span class="px-2 py-0.5 bg-white/10 text-white font-bold">266 KB</span>
+            <span>Auto-attached to every outbound mail</span>
+          </div>
         </div>
 
-        <!-- Letter 3 -->
+        <!-- Field 3: Relay Connection Status -->
         <div class="border border-white/20 bg-[#1C1E24] p-5 relative shadow-md">
           <div class="airmail-chevron absolute top-0 left-0 right-0"></div>
-          <div class="flex justify-between items-start pt-2">
-            <span class="font-mono text-[10px] text-gray-400 uppercase">GMAIL STATUS</span>
-            <span class="text-xs font-mono text-emerald-400">VERIFIED</span>
+          <div class="flex justify-between items-start pt-2 font-mono">
+            <span class="text-[10px] text-gray-400 uppercase tracking-wider font-bold">GMAIL SMTP PROTOCOL</span>
+            <span class="text-xs text-emerald-400 font-bold">TLS 1.3 SECURE</span>
           </div>
-          <div class="text-2xl font-mono font-bold mt-3 text-white">APP PASSWORD</div>
-          <div class="text-xs text-gray-400 font-mono mt-1">Direct high-speed relay</div>
+          <div class="text-2xl font-mono font-bold mt-2 text-white">APP PASSWORD</div>
+          <div class="text-xs text-gray-400 font-mono mt-0.5">sagarkharbikar25@gmail.com</div>
+          <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10 text-[10px] font-mono">
+            <span class="text-gray-400">NEXT BATCH IN: <strong class="text-white">03:42 MINS</strong></span>
+            <span class="text-emerald-400 font-bold">LATENCY: 42MS</span>
+          </div>
         </div>
       </div>
 
-      <!-- Recipient Batch Manifest Table -->
-      <div class="border border-white/20 bg-[#16171B]">
-        <div class="p-3 bg-white/5 border-b border-white/20 flex justify-between items-center font-mono text-xs">
-          <span class="font-bold tracking-wider uppercase">OUTBOUND MANIFEST // CURRENT BATCH</span>
-          <span class="text-gray-400">4 CONTACTS PENDING</span>
+      <!-- Live 10-Batch Progress Envelope Strip -->
+      <div class="border border-white/20 bg-[#18191E] p-4 font-mono space-y-2.5">
+        <div class="flex items-center justify-between text-xs">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] uppercase font-bold text-[#E63946]">ACTIVE BATCH // 10 SLOTS</span>
+            <span class="text-gray-400">Campaign on 4/11/2026</span>
+          </div>
+          <span class="text-emerald-400 text-[11px] font-bold">Progress: 6 of 10 dispatches</span>
         </div>
+
+        <!-- 10 Envelope Slots -->
+        <div class="grid grid-cols-10 gap-2">
+          <!-- Slots 1-6: Sent (Emerald) -->
+          <div class="border border-emerald-500/50 bg-emerald-950/40 p-2 text-center text-emerald-400 text-xs rounded-none">
+            <div class="text-[10px] font-bold">01</div>
+            <div>✉ ✓</div>
+          </div>
+          <div class="border border-emerald-500/50 bg-emerald-950/40 p-2 text-center text-emerald-400 text-xs rounded-none">
+            <div class="text-[10px] font-bold">02</div>
+            <div>✉ ✓</div>
+          </div>
+          <div class="border border-emerald-500/50 bg-emerald-950/40 p-2 text-center text-emerald-400 text-xs rounded-none">
+            <div class="text-[10px] font-bold">03</div>
+            <div>✉ ✓</div>
+          </div>
+          <div class="border border-emerald-500/50 bg-emerald-950/40 p-2 text-center text-emerald-400 text-xs rounded-none">
+            <div class="text-[10px] font-bold">04</div>
+            <div>✉ ✓</div>
+          </div>
+          <div class="border border-emerald-500/50 bg-emerald-950/40 p-2 text-center text-emerald-400 text-xs rounded-none">
+            <div class="text-[10px] font-bold">05</div>
+            <div>✉ ✓</div>
+          </div>
+          <div class="border border-emerald-500/50 bg-emerald-950/40 p-2 text-center text-emerald-400 text-xs rounded-none">
+            <div class="text-[10px] font-bold">06</div>
+            <div>✉ ✓</div>
+          </div>
+          <!-- Slot 7: Sending now (Pulsing Crimson) -->
+          <div class="border-2 border-[#E63946] bg-[#E63946]/20 p-2 text-center text-white text-xs animate-pulse">
+            <div class="text-[10px] font-bold text-[#E63946]">07</div>
+            <div>✉ ⏳</div>
+          </div>
+          <!-- Slots 8-10: Pending (Dashed outline) -->
+          <div class="border border-dashed border-white/20 bg-white/5 p-2 text-center text-gray-500 text-xs">
+            <div class="text-[10px]">08</div>
+            <div>✉</div>
+          </div>
+          <div class="border border-dashed border-white/20 bg-white/5 p-2 text-center text-gray-500 text-xs">
+            <div class="text-[10px]">09</div>
+            <div>✉</div>
+          </div>
+          <div class="border border-dashed border-white/20 bg-white/5 p-2 text-center text-gray-500 text-xs">
+            <div class="text-[10px]">10</div>
+            <div>✉</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipient Batch Manifest Table with Search & Filter Fields -->
+      <div class="border border-white/20 bg-[#16171B]">
+        <!-- Table Search & Filters Field Bar -->
+        <div class="p-3 bg-white/5 border-b border-white/20 flex flex-wrap justify-between items-center gap-3 font-mono text-xs">
+          <div class="flex items-center gap-3">
+            <span class="font-bold tracking-wider uppercase text-white">OUTBOUND MANIFEST</span>
+            <div class="flex items-center bg-black/60 border border-white/20 px-2.5 py-1">
+              <span class="text-gray-500 mr-2">🔍</span>
+              <input type="text" placeholder="Search candidate or company..." class="bg-transparent text-white text-xs focus:outline-none w-56 font-mono" />
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button class="px-2.5 py-1 bg-white text-black font-bold text-[10px] uppercase">ALL (4)</button>
+            <button class="px-2.5 py-1 bg-white/10 hover:bg-white/20 text-gray-300 text-[10px] uppercase">SENT (2)</button>
+            <button class="px-2.5 py-1 bg-white/10 hover:bg-white/20 text-gray-300 text-[10px] uppercase">QUEUED (2)</button>
+          </div>
+        </div>
+
         <table class="w-full text-left font-mono text-xs divide-y divide-white/10">
-          <thead class="bg-black/40 text-gray-400 text-[10px] uppercase">
+          <thead class="bg-black/40 text-gray-400 text-[10px] uppercase tracking-wider">
             <tr>
-              <th class="p-3">INDEX</th>
-              <th class="p-3">NAME</th>
+              <th class="p-3 w-12">#</th>
+              <th class="p-3">CANDIDATE NAME</th>
               <th class="p-3">RECIPIENT EMAIL</th>
               <th class="p-3">COMPANY</th>
-              <th class="p-3">STATUS</th>
+              <th class="p-3">ROLE TARGET</th>
+              <th class="p-3">STATUS & DISPATCH</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-white/5">
-            <tr class="hover:bg-white/5">
+            <tr class="hover:bg-white/5 transition-colors">
               <td class="p-3 text-gray-500">01</td>
               <td class="p-3 font-bold text-white">Aman Sharma</td>
               <td class="p-3 text-gray-300">aman.sharma@razorpay.com</td>
-              <td class="p-3">Razorpay</td>
-              <td class="p-3 text-emerald-400 font-bold">SENT [19:32]</td>
+              <td class="p-3 text-gray-200">Razorpay</td>
+              <td class="p-3 text-gray-400">Senior Recruiter</td>
+              <td class="p-3">
+                <span class="px-2 py-0.5 bg-emerald-950/60 border border-emerald-500/40 text-emerald-400 font-bold text-[10px]">
+                  ✓ SENT [19:32 IST]
+                </span>
+              </td>
             </tr>
-            <tr class="hover:bg-white/5">
+            <tr class="hover:bg-white/5 transition-colors">
               <td class="p-3 text-gray-500">02</td>
+              <td class="p-3 font-bold text-white">Dr. Rajesh Kumar</td>
+              <td class="p-3 text-gray-300">rajesh.kumar@jdcoem.ac.in</td>
+              <td class="p-3 text-gray-200">JD College of Engg</td>
+              <td class="p-3 text-gray-400">Dean Placements</td>
+              <td class="p-3">
+                <span class="px-2 py-0.5 bg-emerald-950/60 border border-emerald-500/40 text-emerald-400 font-bold text-[10px]">
+                  ✓ SENT [19:33 IST]
+                </span>
+              </td>
+            </tr>
+            <tr class="hover:bg-white/5 transition-colors">
+              <td class="p-3 text-gray-500">03</td>
               <td class="p-3 font-bold text-white">Priya Patel</td>
               <td class="p-3 text-gray-300">priya.patel@microsoft.com</td>
-              <td class="p-3">Microsoft</td>
-              <td class="p-3 text-amber-400 font-bold">QUEUED</td>
+              <td class="p-3 text-gray-200">Microsoft</td>
+              <td class="p-3 text-gray-400">Talent Partner</td>
+              <td class="p-3">
+                <span class="px-2 py-0.5 bg-[#E63946]/20 border border-[#E63946]/50 text-[#E63946] font-bold text-[10px] animate-pulse">
+                  ⏳ DISPATCHING...
+                </span>
+              </td>
+            </tr>
+            <tr class="hover:bg-white/5 transition-colors">
+              <td class="p-3 text-gray-500">04</td>
+              <td class="p-3 font-bold text-white">Sagar Kharbikar</td>
+              <td class="p-3 text-gray-300">kharbikarsagar17@gmail.com</td>
+              <td class="p-3 text-gray-200">Self Test</td>
+              <td class="p-3 text-gray-400">Fullstack Engineer</td>
+              <td class="p-3">
+                <span class="px-2 py-0.5 bg-amber-500/15 border border-amber-500/30 text-amber-400 font-bold text-[10px]">
+                  QUEUED [NEXT]
+                </span>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -580,3 +816,4 @@
   </script>
 </body>
 </html>
+
