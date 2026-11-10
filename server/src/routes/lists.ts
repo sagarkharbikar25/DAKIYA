@@ -24,13 +24,14 @@ const storage = multer.diskStorage({
 
 const upload = multer({
   storage,
-  limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB max
+  limits: { fileSize: 15 * 1024 * 1024 }, // 15 MB max
   fileFilter: (_req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
-    if (ext === '.xlsx' || ext === '.csv') {
+    const allowed = ['.xlsx', '.csv', '.docx', '.pdf', '.txt'];
+    if (allowed.includes(ext)) {
       cb(null, true);
     } else {
-      cb(new Error('Only .xlsx and .csv files are supported'));
+      cb(new Error(`Unsupported file type: ${ext}. Supported formats: .xlsx, .csv, .docx, .pdf, .txt`));
     }
   },
 });

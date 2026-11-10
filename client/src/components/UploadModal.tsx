@@ -33,14 +33,15 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       const dropped = e.dataTransfer.files[0];
       const ext = dropped.name.split('.').pop()?.toLowerCase();
-      if (ext === 'xlsx' || ext === 'csv') {
+      const allowed = ['xlsx', 'csv', 'docx', 'pdf', 'txt'];
+      if (ext && allowed.includes(ext)) {
         setFile(dropped);
         if (!name) {
           setName(dropped.name.replace(/\.[^/.]+$/, ''));
         }
         setError(null);
       } else {
-        setError('Only .xlsx and .csv files are supported');
+        setError('Supported files: .xlsx, .csv, .docx, .pdf, .txt');
       }
     }
   };
@@ -86,7 +87,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
             </div>
             <div>
               <h3 className="font-display text-lg font-bold text-ghost">Upload Contacts List</h3>
-              <p className="text-xs text-muted">Supports Excel (.xlsx) and CSV files up to 5 MB</p>
+              <p className="text-xs text-muted">Supports Excel (.xlsx), CSV, Word (.docx), PDF, and TXT files</p>
             </div>
           </div>
           <button
@@ -120,7 +121,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
               type="file"
               ref={fileInputRef}
               onChange={handleFileChange}
-              accept=".xlsx,.csv"
+              accept=".xlsx,.csv,.docx,.pdf,.txt"
               className="hidden"
             />
             <div className="w-11 h-11 rounded-2xl bg-surface-raised border border-white/10 flex items-center justify-center mx-auto text-turmeric mb-3 shadow-glow">

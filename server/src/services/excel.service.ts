@@ -1,7 +1,9 @@
 import ExcelJS from 'exceljs';
 import Papa from 'papaparse';
 import fs from 'fs';
+import path from 'path';
 import { validateEmail, normalizeEmail } from './validate-email';
+import { extractTextFromFile, extractContactsFromText } from './converter.service';
 
 export interface CleanedContact {
   rowNo: number;
@@ -51,11 +53,21 @@ export function sanitizeKey(header: string): string {
 }
 
 export async function parseFile(filePath: string, originalName: string): Promise<ParseResult> {
-  const isCsv = originalName.toLowerCase().endsWith('.csv');
+  const ext = path.extname(originalName).toLowerCase();
   let rawRows: Record<string, any>[] = [];
   let headers: string[] = [];
 
-  if (isCsv) {
+  if (ext === '.docx' || ext === '.pdf' || ext === '.txt') {
+    const rawText = await extractTextFromFile(filePath, originalName);
+    const extracted = extractContactsFromText(rawText);
+    headers = ['name', 'email', 'company', 'role'];
+    rawRows = extracted.contacts.map((c) => ({
+      name: c.name,
+      email: c.email,
+      company: c.company,
+      role: c.role,
+    }));
+  } else if (ext === '.csv') {
     const fileContent = fs.readFileSync(filePath, 'utf-8');
     const parsed = Papa.parse<Record<string, any>>(fileContent, {
       header: true,
