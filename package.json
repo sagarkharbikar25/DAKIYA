@@ -58,5 +58,9 @@
       "allowToChangeInstallationDirectory": true,
       "shortcutName": "Dakiya"
     }
+  },
+  "devDependencies": {
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0"
   }
 }

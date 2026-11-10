@@ -17,6 +17,7 @@ import { authRouter } from './routes/auth';
 import { dashboardRouter } from './routes/dashboard';
 import { historyRouter } from './routes/history';
 import { followupsRouter } from './routes/followups';
+import { convertRouter } from './routes/convert';
 import { startQueueWorker } from './queue/worker';
 import { recoverInFlightEmails } from './queue/recovery';
 
@@ -51,6 +52,7 @@ app.use('/api/auth', authRouter);
 app.use('/api/dashboard', dashboardRouter);
 app.use('/api/history', historyRouter);
 app.use('/api/followups', followupsRouter);
+app.use('/api/convert', convertRouter);
 
 // Serve built client assets in production if available
 const clientDistPath = process.env.CLIENT_DIST_PATH || path.resolve(__dirname, '../../client/dist');

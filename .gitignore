@@ -8,6 +8,7 @@ dist/
 build/
 client/dist/
 server/dist/
+dist-electron/
 
 # Local data & secrets
 data/

@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Upload, TableProperties, Trash2, Eye, FileSpreadsheet, Calendar, Users } from 'lucide-react';
+import { Upload, TableProperties, Trash2, Eye, FileSpreadsheet, Calendar, Users, Sparkles } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { UploadModal } from '../components/UploadModal';
+import { SmartConvertModal } from '../components/SmartConvertModal';
 import { ContactTable } from '../components/ContactTable';
 
 interface DataList {
@@ -17,6 +18,7 @@ export const DataLists: React.FC = () => {
   const [lists, setLists] = useState<DataList[]>([]);
   const [loading, setLoading] = useState(true);
   const [isUploadOpen, setIsUploadOpen] = useState(false);
+  const [isConvertOpen, setIsConvertOpen] = useState(false);
   const [selectedList, setSelectedList] = useState<{ id: number; name: string } | null>(null);
   const [contacts, setContacts] = useState<any[]>([]);
   const [loadingContacts, setLoadingContacts] = useState(false);
@@ -67,18 +69,27 @@ export const DataLists: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h3 className="font-display text-xl font-bold text-ghost">Data Lists</h3>
-          <p className="text-sm text-muted">Upload and manage Excel (.xlsx) and CSV contact lists</p>
+          <p className="text-sm text-muted">Upload spreadsheets or convert PDF/Word documents into outreach contact lists</p>
         </div>
-        <button
-          onClick={() => setIsUploadOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-turmeric to-amber-500 text-malt-dark font-semibold text-xs hover:brightness-105 transition-all shadow-glow-sm"
-        >
-          <Upload className="w-4 h-4 stroke-[2.5]" />
-          <span>Upload Excel / CSV</span>
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => setIsConvertOpen(true)}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-turmeric text-accent-ink font-bold text-xs hover:brightness-105 active:scale-[0.98] transition-all shadow-sm"
+          >
+            <Sparkles className="w-4 h-4 stroke-[2.5]" />
+            <span>Convert PDF / Docs to Excel</span>
+          </button>
+          <button
+            onClick={() => setIsUploadOpen(true)}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-postal hover:bg-surface-2 text-muted hover:text-ghost text-xs font-semibold transition-all"
+          >
+            <Upload className="w-4 h-4" />
+            <span>Upload .xlsx / .csv</span>
+          </button>
+        </div>
       </div>
 
       {loading ? (
@@ -87,21 +98,28 @@ export const DataLists: React.FC = () => {
           <span>Loading contact lists...</span>
         </div>
       ) : lists.length === 0 ? (
-        <div className="bg-malt/90 backdrop-blur-md rounded-2xl border border-white/[0.08] p-12 text-center space-y-3.5 shadow-card">
-          <div className="w-12 h-12 rounded-xl bg-turmeric/10 border border-turmeric/20 flex items-center justify-center mx-auto text-turmeric shadow-glow-sm">
-            <TableProperties className="w-6 h-6 stroke-[1.8]" />
+        <div className="bg-surface rounded-2xl border border-postal p-12 text-center space-y-4 shadow-sm">
+          <div className="w-14 h-14 rounded-2xl bg-turmeric/10 border border-turmeric/20 flex items-center justify-center mx-auto text-turmeric shadow-sm">
+            <TableProperties className="w-7 h-7 stroke-[1.8]" />
           </div>
           <h4 className="font-display text-base font-bold text-ghost">No data lists uploaded yet</h4>
-          <p className="text-xs text-muted max-w-sm mx-auto font-medium">
-            Upload spreadsheets containing contacts. Dakiya auto-cleans typos, removes duplicates, and sorts A–Z by name.
+          <p className="text-xs text-muted max-w-md mx-auto font-medium">
+            Upload spreadsheets or drop a PDF/DOCX file. Dakiya extracts names and emails, cleans duplicates, and prepares your mailing list.
           </p>
-          <div className="pt-2">
+          <div className="flex items-center justify-center gap-3 pt-2">
+            <button
+              onClick={() => setIsConvertOpen(true)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-turmeric text-accent-ink font-bold text-xs hover:brightness-105 active:scale-[0.98] transition-all shadow-sm"
+            >
+              <Sparkles className="w-4 h-4 stroke-[2.5]" />
+              <span>Convert PDF / Docs to Excel</span>
+            </button>
             <button
               onClick={() => setIsUploadOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-turmeric to-amber-500 text-malt-dark font-semibold text-xs hover:brightness-105 shadow-glow-sm"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-postal hover:bg-surface-2 text-muted hover:text-ghost text-xs font-semibold transition-all"
             >
-              <Upload className="w-3.5 h-3.5 stroke-[2.5]" />
-              <span>Upload Your First File</span>
+              <Upload className="w-3.5 h-3.5" />
+              <span>Upload Spreadsheets</span>
             </button>
           </div>
         </div>
@@ -178,6 +196,13 @@ export const DataLists: React.FC = () => {
       <UploadModal
         isOpen={isUploadOpen}
         onClose={() => setIsUploadOpen(false)}
+        onSuccess={fetchLists}
+      />
+
+      {/* Smart Document-to-Excel Converter & Importer Modal */}
+      <SmartConvertModal
+        isOpen={isConvertOpen}
+        onClose={() => setIsConvertOpen(false)}
         onSuccess={fetchLists}
       />
 
