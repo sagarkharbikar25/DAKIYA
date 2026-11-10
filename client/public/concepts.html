@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dakiya v2 — Interactive Concept Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* CSS Perforated Postage Stamp Edge Effect */
+    .stamp-edge-postmaster {
+      background: #231F10;
+      position: relative;
+      border: 1px solid rgba(255, 191, 11, 0.35);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .stamp-holes-left, .stamp-holes-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .stamp-holes-left { left: -7px; }
+    .stamp-holes-right { right: -7px; }
+    .stamp-hole {
+      width: 14px;
+      height: 14px;
+      background: #15130A;
+      border-radius: 50%;
+      box-shadow: inset 0 0 2px rgba(0,0,0,0.8);
+    }
+
+    /* Par Avion Chevron Border */
+    .airmail-chevron {
+      background: repeating-linear-gradient(
+        -45deg,
+        #E63946,
+        #E63946 14px,
+        #FFFFFF 14px,
+        #FFFFFF 28px,
+        #1D3557 28px,
+        #1D3557 42px,
+        #FFFFFF 42px,
+        #FFFFFF 56px
+      );
+      height: 6px;
+      width: 100%;
+    }
+
+    /* Subtle Cathode Grid for Telegraph */
+    .crt-grid {
+      background-size: 20px 20px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 176, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 176, 0, 0.05) 1px, transparent 1px);
+    }
+    .amber-glow {
+      text-shadow: 0 0 10px rgba(255, 176, 0, 0.6), 0 0 20px rgba(255, 176, 0, 0.3);
+    }
+    .green-glow {
+      text-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+    }
+
+    /* Franking Wave Divider */
+    .franking-waves {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='12' viewBox='0 0 60 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 6C7.5 1 12.5 1 20 6C27.5 11 32.5 11 40 6C47.5 1 52.5 1 60 6' stroke='%23FFBF0B' stroke-opacity='0.4' stroke-width='1.5'/%3E%3Cpath d='M0 9C7.5 4 12.5 4 20 9C27.5 14 32.5 14 40 9C47.5 4 52.5 4 60 9' stroke='%23FFBF0B' stroke-opacity='0.25' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      height: 12px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="bg-black text-gray-100 font-sans antialiased selection:bg-amber-400 selection:text-black">
+
+  <!-- THEME SWITCHER BAR (Sticky top controller) -->
+  <header class="sticky top-0 z-50 bg-[#101010]/95 backdrop-blur-md border-b border-white/10 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 shadow-2xl">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg overflow-hidden border border-amber-400/50 bg-[#14120A] p-0.5 shadow-sm">
+        <img src="/dakiya-bird-logo.jpg" alt="Logo" class="w-full h-full object-cover rounded">
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-white tracking-tight">Dakiya v2</span>
+          <span class="text-[10px] font-mono uppercase bg-amber-400/20 text-amber-400 px-1.5 py-0.5 rounded font-bold">Interactive Lab</span>
+        </div>
+        <p class="text-[11px] text-gray-400">Click a concept to test real layout, typography & tactile feel</p>
+      </div>
+    </div>
+
+    <!-- 3 Theme Tabs -->
+    <div class="flex items-center p-1 bg-neutral-900 border border-white/10 rounded-xl gap-1">
+      <button onclick="switchTheme('postmaster')" id="btn-postmaster" class="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-amber-400 text-black shadow-sm">
+        <span>👑</span>
+        <span>The Royal Postmaster</span>
+      </button>
+
+      <button onclick="switchTheme('paravion')" id="btn-paravion" class="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all text-gray-400 hover:text-white">
+        <span>✈️</span>
+        <span>Par Avion (Swiss Airmail)</span>
+      </button>
+
+      <button onclick="switchTheme('telegraph')" id="btn-telegraph" class="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all text-gray-400 hover:text-white">
+        <span>📟</span>
+        <span>The Telegraph Wire</span>
+      </button>
+    </div>
+
+    <div class="text-xs text-gray-400 font-mono hidden md:block">
+      100% Offline • Local Client
+    </div>
+  </header>
+
+  <!-- ============================================================== -->
+  <!-- CONCEPT 1: THE ROYAL POSTMASTER (Warm Malt, Brass, Stamps, Ledger) -->
+  <!-- ============================================================== -->
+  <section id="theme-postmaster" class="min-h-screen bg-[#15130A] text-[#F7F7FF] flex transition-all">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#110F07] border-r border-[#FFBF0B]/15 flex flex-col justify-between p-4 shrink-0">
+      <div class="space-y-6">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-3 p-2 bg-[#1A170B] rounded-xl border border-[#FFBF0B]/20">
+          <img src="/dakiya-bird-logo.jpg" class="w-10 h-10 rounded-lg object-cover border border-[#FFBF0B]/40 shadow-sm" alt="Dakiya">
+          <div>
+            <div class="flex items-baseline gap-1.5">
+              <h2 class="font-serif text-2xl font-bold tracking-tight text-[#F7F7FF] leading-none" style="font-family: 'Fraunces', serif;">डाकिया</h2>
+              <span class="text-[9px] font-mono text-[#FFBF0B] font-bold">DAKIYA</span>
+            </div>
+            <p class="text-[10px] font-mono uppercase text-[#7D7760] tracking-wider mt-0.5">Postmaster Console</p>
+          </div>
+        </div>
+
+        <!-- Nav -->
+        <nav class="space-y-1 text-xs font-medium">
+          <div class="px-3 pb-1.5 text-[10px] font-mono uppercase text-[#7D7760] tracking-widest font-semibold">SORTING ROOM</div>
+          <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#FFBF0B]/15 text-[#FFBF0B] font-semibold border-l-4 border-[#FFBF0B]">
+            <span>Dashboard</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#FFBF0B]"></span>
+          </a>
+          <a href="#" class="flex items-center px-3 py-2 rounded-lg text-[#B8B29A] hover:bg-[#201D0F] hover:text-white transition">Campaigns</a>
+          <a href="#" class="flex items-center px-3 py-2 rounded-lg text-[#B8B29A] hover:bg-[#201D0F] hover:text-white transition">Templates & Letters</a>
+          <a href="#" class="flex items-center px-3 py-2 rounded-lg text-[#B8B29A] hover:bg-[#201D0F] hover:text-white transition">Subjects</a>
+          <a href="#" class="flex items-center px-3 py-2 rounded-lg text-[#B8B29A] hover:bg-[#201D0F] hover:text-white transition">Resumes (Wax Vault)</a>
+          <a href="#" class="flex items-center px-3 py-2 rounded-lg text-[#B8B29A] hover:bg-[#201D0F] hover:text-white transition">Data Lists</a>
+          <a href="#" class="flex items-center px-3 py-2 rounded-lg text-[#B8B29A] hover:bg-[#201D0F] hover:text-white transition">Live Dispatch Queue</a>
+          <a href="#" class="flex items-center px-3 py-2 rounded-lg text-[#B8B29A] hover:bg-[#201D0F] hover:text-white transition">History & Log Ledger</a>
+        </nav>
+      </div>
+
+      <!-- Node Footer -->
+      <div class="p-3 bg-[#1D1A0D] border border-[#FFBF0B]/25 rounded-xl space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="font-bold text-white">Local Node</span>
+          </div>
+          <span class="text-[#FFBF0B] text-[11px]">127.0.0.1:4747</span>
+        </div>
+        <div class="text-[10px] font-mono text-[#7D7760] flex items-center justify-between">
+          <span>SQLite Vault</span>
+          <span class="text-[#FFBF0B]/70 font-bold">v2.0</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 space-y-6 overflow-y-auto">
+      <!-- Top Status Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#FFBF0B]/15 pb-5">
+        <div>
+          <div class="flex items-center gap-3">
+            <h1 class="text-3xl font-bold font-serif text-[#F7F7FF]" style="font-family: 'Fraunces', serif;">Dispatch Overview</h1>
+            <div class="franking-waves w-28"></div>
+          </div>
+          <p class="text-xs text-[#B8B29A] mt-1 font-mono">Daily quota pacing • Safe 10-batch jitter delays • Gmail verified</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Postal Window Pill -->
+          <div class="flex items-center h-10 px-4 rounded-xl bg-[#231F10] border border-[#FFBF0B]/30 shadow-sm gap-3">
+            <span class="flex items-center gap-1.5 text-xs font-mono">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[10px] font-bold">OPEN</span>
+              <span class="font-bold text-white">19:00–23:00</span>
+              <span class="text-[#7D7760]">IST</span>
+            </span>
+            <span class="h-4 w-px bg-[#FFBF0B]/20"></span>
+            <span class="text-xs font-mono text-[#B8B29A]">TODAY: <strong class="text-[#FFBF0B] font-bold">6 / 70</strong></span>
+          </div>
+
+          <!-- Verified Gmail Badge -->
+          <div class="flex items-center h-10 px-4 rounded-xl bg-[#122B1E] border border-emerald-500/50 text-emerald-300 text-xs font-mono font-bold gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>GMAIL (APP PW)</span>
+            <span>✓</span>
+          </div>
+
+          <!-- Launch CTA -->
+          <button class="h-10 px-5 rounded-xl bg-[#FFBF0B] hover:bg-[#E5A910] text-[#1F1B09] font-bold text-xs transition shadow-md flex items-center gap-2">
+            <span>+</span>
+            <span>New Campaign</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Row: The Perforated Postage Stamp Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- REAL PERFORATED STAMP CARD -->
+        <div class="stamp-edge-postmaster p-6 relative col-span-1 shadow-lg">
+          <div class="stamp-holes-left">
+            <div class="stamp-hole"></div><div class="stamp-hole"></div><div class="stamp-hole"></div>
+            <div class="stamp-hole"></div><div class="stamp-hole"></div><div class="stamp-hole"></div>
+          </div>
+          <div class="stamp-holes-right">
+            <div class="stamp-hole"></div><div class="stamp-hole"></div><div class="stamp-hole"></div>
+            <div class="stamp-hole"></div><div class="stamp-hole"></div><div class="stamp-hole"></div>
+          </div>
+
+          <!-- Circular Postmark Watermark -->
+          <div class="absolute right-4 bottom-3 opacity-15 pointer-events-none select-none text-[#FFBF0B] font-mono text-[9px] uppercase border-2 border-dashed border-[#FFBF0B] rounded-full w-24 h-24 flex flex-col items-center justify-center -rotate-12">
+            <span>★ POSTAGE ★</span>
+            <span class="font-bold text-[10px]">BOMBAY G.P.O.</span>
+            <span>19:30 IST</span>
+          </div>
+
+          <div class="space-y-3 relative z-10 pl-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono uppercase tracking-widest text-[#B8B29A] font-bold">AIRMAIL STAMP // DAILY CAP</span>
+              <span class="px-2 py-0.5 rounded bg-[#FFBF0B]/20 text-[#FFBF0B] text-[10px] font-mono font-bold">SAFE TIER</span>
+            </div>
+            <div>
+              <div class="text-5xl font-serif font-black text-[#FFBF0B]" style="font-family: 'Fraunces', serif;">06 <span class="text-2xl text-[#7D7760] font-sans font-normal">/ 70</span></div>
+              <p class="text-xs text-[#B8B29A] mt-1 font-mono">64 dispatches remaining before tomorrow's safe reset</p>
+            </div>
+            <div class="w-full bg-[#15130A] h-2 rounded-full overflow-hidden border border-[#FFBF0B]/20">
+              <div class="bg-[#FFBF0B] h-full w-[8.5%] rounded-full"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Telegram Vintage Ledger Row -->
+        <div class="col-span-2 bg-[#201C0D] border border-[#FFBF0B]/20 rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+          <div class="flex items-center justify-between border-b border-[#FFBF0B]/15 pb-3">
+            <div class="text-xs font-mono uppercase text-[#B8B29A] font-bold tracking-wider">OFFICIAL DISPATCH LEDGER (ALL-TIME)</div>
+            <div class="text-[10px] font-mono text-[#7D7760]">AUTO-SYNCED TO SQLITE</div>
+          </div>
+
+          <div class="grid grid-cols-4 divide-x divide-[#FFBF0B]/15 py-4">
+            <div class="px-4">
+              <span class="text-[10px] font-mono text-[#7D7760] uppercase block">TOTAL DISPATCHED</span>
+              <span class="text-3xl font-mono font-bold text-white">142</span>
+              <span class="text-[10px] text-emerald-400 block mt-1">✓ 100% Delivered</span>
+            </div>
+            <div class="px-4">
+              <span class="text-[10px] font-mono text-[#7D7760] uppercase block">SUCCESS RATE</span>
+              <span class="text-3xl font-mono font-bold text-emerald-400">98.6%</span>
+              <span class="text-[10px] text-[#B8B29A] block mt-1">2 bounces filtered</span>
+            </div>
+            <div class="px-4">
+              <span class="text-[10px] font-mono text-[#7D7760] uppercase block">HR REPLIES</span>
+              <span class="text-3xl font-mono font-bold text-[#FFBF0B]">18</span>
+              <span class="text-[10px] text-[#B8B29A] block mt-1">12.6% response rate</span>
+            </div>
+            <div class="px-4">
+              <span class="text-[10px] font-mono text-[#7D7760] uppercase block">ACTIVE LISTS</span>
+              <span class="text-3xl font-mono font-bold text-white">04</span>
+              <span class="text-[10px] text-[#B8B29A] block mt-1">IIT / BTech Leads</span>
+            </div>
+          </div>
+
+          <!-- Bottom Ledger Status -->
+          <div class="flex items-center justify-between text-xs font-mono text-[#7D7760] pt-2 border-t border-[#FFBF0B]/10">
+            <span>Next queue batch in 03:42 mins</span>
+            <span class="text-emerald-400 font-bold">Queue state: RUNNING (Jitter 18s)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 14-Day Dispatch Chart in Turmeric Bars -->
+      <div class="bg-[#1C190C] border border-[#FFBF0B]/20 rounded-2xl p-6 space-y-4 shadow-lg">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <h3 class="font-serif font-bold text-lg text-[#F7F7FF]" style="font-family: 'Fraunces', serif;">14-Day Dispatch Rhythm</h3>
+            <span class="text-xs font-mono text-[#7D7760]">(IST Windows)</span>
+          </div>
+          <span class="text-xs font-mono text-[#FFBF0B]">Pacing target: ~50-70 / day</span>
+        </div>
+
+        <!-- Simulated Bar Chart -->
+        <div class="h-36 flex items-end justify-between gap-3 pt-6 border-b border-[#FFBF0B]/20 pb-2">
+          <div class="w-full flex flex-col items-center gap-1 group">
+            <div class="w-full bg-[#FFBF0B]/20 hover:bg-[#FFBF0B] h-12 rounded-t transition" title="24 emails"></div>
+            <span class="text-[9px] font-mono text-[#7D7760]">01 Nov</span>
+          </div>
+          <div class="w-full flex flex-col items-center gap-1 group">
+            <div class="w-full bg-[#FFBF0B]/20 hover:bg-[#FFBF0B] h-20 rounded-t transition" title="45 emails"></div>
+            <span class="text-[9px] font-mono text-[#7D7760]">02 Nov</span>
+          </div>
+          <div class="w-full flex flex-col items-center gap-1 group">
+            <div class="w-full bg-[#FFBF0B]/30 hover:bg-[#FFBF0B] h-28 rounded-t transition" title="68 emails"></div>
+            <span class="text-[9px] font-mono text-[#7D7760]">03 Nov</span>
+          </div>
+          <div class="w-full flex flex-col items-center gap-1 group">
+            <div class="w-full bg-[#FFBF0B] h-32 rounded-t shadow-glow-sm" title="70 emails (Hit Cap)"></div>
+            <span class="text-[9px] font-mono text-[#FFBF0B] font-bold">04 Nov</span>
+          </div>
+          <div class="w-full flex flex-col items-center gap-1 group">
+            <div class="w-full bg-[#FFBF0B]/30 hover:bg-[#FFBF0B] h-24 rounded-t transition" title="55 emails"></div>
+            <span class="text-[9px] font-mono text-[#7D7760]">05 Nov</span>
+          </div>
+          <div class="w-full flex flex-col items-center gap-1 group">
+            <div class="w-full bg-[#FFBF0B]/20 hover:bg-[#FFBF0B] h-16 rounded-t transition" title="30 emails"></div>
+            <span class="text-[9px] font-mono text-[#7D7760]">06 Nov</span>
+          </div>
+          <div class="w-full flex flex-col items-center gap-1 group">
+            <div class="w-full bg-[#FFBF0B]/40 hover:bg-[#FFBF0B] h-32 rounded-t transition" title="70 emails"></div>
+            <span class="text-[9px] font-mono text-[#7D7760]">07 Nov</span>
+          </div>
+          <div class="w-full flex flex-col items-center gap-1 group">
+            <div class="w-full bg-[#FFBF0B]/20 hover:bg-[#FFBF0B] h-10 rounded-t transition" title="6 emails (Today)"></div>
+            <span class="text-[9px] font-mono text-emerald-400 font-bold">Today</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ============================================================== -->
+  <!-- CONCEPT 2: PAR AVION / SWISS AIRMAIL (Sharp, Chevron, Editorial) -->
+  <!-- ============================================================== -->
+  <section id="theme-paravion" class="min-h-screen bg-[#16171B] text-[#FFFFFF] flex hidden transition-all">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#111215] border-r border-white/10 flex flex-col justify-between p-4 shrink-0">
+      <div class="space-y-6">
+        <!-- Airmail Badge Header -->
+        <div class="border border-white/20 bg-[#1A1B20] p-3 rounded-none relative">
+          <div class="airmail-chevron absolute top-0 left-0 right-0"></div>
+          <div class="flex items-center gap-3 pt-2">
+            <img src="/dakiya-bird-logo.jpg" class="w-10 h-10 object-cover border border-white/30" alt="Dakiya">
+            <div>
+              <h2 class="font-bold text-xl tracking-tight text-white uppercase font-sans">DAKIYA // 01</h2>
+              <p class="text-[9px] font-mono uppercase text-gray-400 tracking-widest">AIRMAIL COURIER ENGINE</p>
+            </div>
+          </div>
+        </div>
+
+        <nav class="space-y-1 text-xs font-mono uppercase">
+          <div class="px-2 pb-2 text-[10px] text-gray-500 font-bold">DISPATCH MANIFEST</div>
+          <a href="#" class="block px-3 py-2.5 bg-white text-black font-bold">01 / DASHBOARD</a>
+          <a href="#" class="block px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5">02 / CAMPAIGNS</a>
+          <a href="#" class="block px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5">03 / LETTER TEMPLATES</a>
+          <a href="#" class="block px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5">04 / SUBJECT ROTATION</a>
+          <a href="#" class="block px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5">05 / RESUMES (ATTACHMENTS)</a>
+          <a href="#" class="block px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5">06 / RECIPIENT LISTS</a>
+          <a href="#" class="block px-3 py-2 text-gray-400 hover:text-white hover:bg-white/5">07 / LIVE QUEUE TRACKER</a>
+        </nav>
+      </div>
+
+      <div class="p-3 border border-white/20 bg-[#16171B] font-mono text-[10px] space-y-1">
+        <div class="flex justify-between text-white font-bold">
+          <span>HOST: 127.0.0.1</span>
+          <span class="text-emerald-400">ACTIVE</span>
+        </div>
+        <div class="text-gray-500">CLIENT PROTOCOL // V2.0</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 p-8 space-y-6 overflow-y-auto">
+      <div class="flex items-center justify-between border-b-2 border-white pb-4">
+        <div>
+          <div class="text-[10px] font-mono uppercase text-[#E63946] font-bold tracking-widest">PAR AVION // AIRMAIL SPECIFICATION</div>
+          <h1 class="text-4xl font-extrabold tracking-tighter uppercase font-sans">DISPATCH TERMINAL</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="border border-white/30 px-3 py-1.5 font-mono text-xs text-white">
+            WINDOW: 19:00 - 23:00 IST
+          </div>
+          <button class="bg-[#E63946] hover:bg-red-700 text-white font-bold text-xs uppercase px-5 py-2.5 tracking-wider transition">
+            + CREATE DISPATCH
+          </button>
+        </div>
+      </div>
+
+      <!-- Airmail Letter Styled Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Letter 1 -->
+        <div class="border border-white/20 bg-[#1C1E24] p-5 relative shadow-md">
+          <div class="airmail-chevron absolute top-0 left-0 right-0"></div>
+          <div class="flex justify-between items-start pt-2">
+            <span class="font-mono text-[10px] text-gray-400 uppercase">PRIORITY LEVEL A</span>
+            <span class="text-xs font-mono font-bold text-[#E63946]">TODAY 06/70</span>
+          </div>
+          <div class="text-4xl font-mono font-black mt-3">006</div>
+          <div class="text-xs text-gray-400 font-mono mt-1 uppercase">LETTERS ACCEPTED BY GMAIL</div>
+        </div>
+
+        <!-- Letter 2 with simulated paperclip -->
+        <div class="border border-white/20 bg-[#1C1E24] p-5 relative shadow-md">
+          <div class="airmail-chevron absolute top-0 left-0 right-0"></div>
+          <div class="flex justify-between items-start pt-2">
+            <span class="font-mono text-[10px] text-gray-400 uppercase">ATTACHED RESUME</span>
+            <span class="text-xs font-mono text-emerald-400">PDF ATTACHED</span>
+          </div>
+          <div class="text-lg font-bold mt-2 truncate">Sagar_Kharbikar_Resume.pdf</div>
+          <div class="text-xs text-gray-400 font-mono mt-1">Role target: Fullstack Developer</div>
+        </div>
+
+        <!-- Letter 3 -->
+        <div class="border border-white/20 bg-[#1C1E24] p-5 relative shadow-md">
+          <div class="airmail-chevron absolute top-0 left-0 right-0"></div>
+          <div class="flex justify-between items-start pt-2">
+            <span class="font-mono text-[10px] text-gray-400 uppercase">GMAIL STATUS</span>
+            <span class="text-xs font-mono text-emerald-400">VERIFIED</span>
+          </div>
+          <div class="text-2xl font-mono font-bold mt-3 text-white">APP PASSWORD</div>
+          <div class="text-xs text-gray-400 font-mono mt-1">Direct high-speed relay</div>
+        </div>
+      </div>
+
+      <!-- Recipient Batch Manifest Table -->
+      <div class="border border-white/20 bg-[#16171B]">
+        <div class="p-3 bg-white/5 border-b border-white/20 flex justify-between items-center font-mono text-xs">
+          <span class="font-bold tracking-wider uppercase">OUTBOUND MANIFEST // CURRENT BATCH</span>
+          <span class="text-gray-400">4 CONTACTS PENDING</span>
+        </div>
+        <table class="w-full text-left font-mono text-xs divide-y divide-white/10">
+          <thead class="bg-black/40 text-gray-400 text-[10px] uppercase">
+            <tr>
+              <th class="p-3">INDEX</th>
+              <th class="p-3">NAME</th>
+              <th class="p-3">RECIPIENT EMAIL</th>
+              <th class="p-3">COMPANY</th>
+              <th class="p-3">STATUS</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            <tr class="hover:bg-white/5">
+              <td class="p-3 text-gray-500">01</td>
+              <td class="p-3 font-bold text-white">Aman Sharma</td>
+              <td class="p-3 text-gray-300">aman.sharma@razorpay.com</td>
+              <td class="p-3">Razorpay</td>
+              <td class="p-3 text-emerald-400 font-bold">SENT [19:32]</td>
+            </tr>
+            <tr class="hover:bg-white/5">
+              <td class="p-3 text-gray-500">02</td>
+              <td class="p-3 font-bold text-white">Priya Patel</td>
+              <td class="p-3 text-gray-300">priya.patel@microsoft.com</td>
+              <td class="p-3">Microsoft</td>
+              <td class="p-3 text-amber-400 font-bold">QUEUED</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </section>
+
+  <!-- ============================================================== -->
+  <!-- CONCEPT 3: THE TELEGRAPH WIRE (Phosphor Amber CRT Terminal) -->
+  <!-- ============================================================== -->
+  <section id="theme-telegraph" class="min-h-screen bg-[#070809] crt-grid text-[#FFB000] flex hidden transition-all font-mono">
+    <!-- Sidebar Console -->
+    <aside class="w-64 bg-[#0A0C0E] border-r border-[#FFB000]/30 flex flex-col justify-between p-4 shrink-0">
+      <div class="space-y-6">
+        <!-- Terminal Header -->
+        <div class="border border-[#FFB000]/50 p-2.5 bg-black/60 shadow-[0_0_15px_rgba(255,176,0,0.15)]">
+          <div class="text-[9px] uppercase tracking-widest text-[#FFB000]/60">// MORSE TELEGRAPH UNIT</div>
+          <div class="text-xl font-bold tracking-widest amber-glow">DAKIYA::TERMINAL</div>
+          <div class="text-[10px] text-emerald-400 mt-1">SYS.ONLINE // 4747</div>
+        </div>
+
+        <nav class="space-y-1 text-xs uppercase">
+          <div class="text-[10px] text-[#FFB000]/40 pb-1 font-bold">DIRECTORIES:</div>
+          <a href="#" class="block p-2 bg-[#FFB000] text-black font-bold">>> 01. DASHBOARD</a>
+          <a href="#" class="block p-2 hover:bg-[#FFB000]/10 text-[#FFB000] transition">>> 02. CAMPAIGNS</a>
+          <a href="#" class="block p-2 hover:bg-[#FFB000]/10 text-[#FFB000] transition">>> 03. TELEGRAM_TXT</a>
+          <a href="#" class="block p-2 hover:bg-[#FFB000]/10 text-[#FFB000] transition">>> 04. SUBJECT_LINES</a>
+          <a href="#" class="block p-2 hover:bg-[#FFB000]/10 text-[#FFB000] transition">>> 05. RESUME_VAULT</a>
+          <a href="#" class="block p-2 hover:bg-[#FFB000]/10 text-[#FFB000] transition">>> 06. CONTACT_DATA</a>
+          <a href="#" class="block p-2 hover:bg-[#FFB000]/10 text-[#FFB000] transition">>> 07. TICKER_LOGS</a>
+        </nav>
+      </div>
+
+      <div class="border border-[#FFB000]/40 p-2 text-[10px] bg-black/80">
+        <div>CIPHER: AES-256-GCM</div>
+        <div class="text-emerald-400">HARDWARE LOCK: TRUE</div>
+      </div>
+    </aside>
+
+    <!-- Main Terminal Console -->
+    <main class="flex-1 p-8 space-y-6 overflow-y-auto">
+      <div class="border-b border-[#FFB000]/40 pb-4 flex justify-between items-end">
+        <div>
+          <div class="text-xs text-[#FFB000]/70">// OUTBOUND TELEGRAPH DISPATCH MATRIX</div>
+          <h1 class="text-3xl font-bold tracking-widest amber-glow">SYS_COMMAND_ROOM</h1>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-emerald-400 green-glow">DISPATCH PROTOCOL OPEN</div>
+          <div class="text-xs text-[#FFB000]/70">WINDOW: 19:00 - 23:00 IST</div>
+        </div>
+      </div>
+
+      <!-- Monospace LED Telemetry -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="border border-[#FFB000]/40 bg-black/80 p-4 space-y-1 shadow-[0_0_10px_rgba(255,176,0,0.1)]">
+          <div class="text-[10px] text-[#FFB000]/60">[METRIC::TODAY_CAP]</div>
+          <div class="text-3xl font-bold amber-glow">006/070</div>
+          <div class="text-[10px] text-emerald-400">STATUS: SAFE_PACING</div>
+        </div>
+        <div class="border border-[#FFB000]/40 bg-black/80 p-4 space-y-1">
+          <div class="text-[10px] text-[#FFB000]/60">[METRIC::SENT_TOTAL]</div>
+          <div class="text-3xl font-bold">000142</div>
+          <div class="text-[10px] text-[#FFB000]/60">DELIVERED: 100%</div>
+        </div>
+        <div class="border border-[#FFB000]/40 bg-black/80 p-4 space-y-1">
+          <div class="text-[10px] text-[#FFB000]/60">[METRIC::REPLIES]</div>
+          <div class="text-3xl font-bold text-emerald-400 green-glow">000018</div>
+          <div class="text-[10px] text-emerald-400">RATE: 12.6%</div>
+        </div>
+        <div class="border border-[#FFB000]/40 bg-black/80 p-4 space-y-1">
+          <div class="text-[10px] text-[#FFB000]/60">[METRIC::JITTER_DELAY]</div>
+          <div class="text-3xl font-bold">18.4s</div>
+          <div class="text-[10px] text-[#FFB000]/60">RANDOM HUMAN DELAY</div>
+        </div>
+      </div>
+
+      <!-- Real-time Terminal Dispatch Log Feed -->
+      <div class="border border-[#FFB000]/40 bg-black/90 p-5 space-y-2">
+        <div class="flex justify-between items-center border-b border-[#FFB000]/20 pb-2 text-xs">
+          <span>// REAL-TIME DISPATCH TELEMETRY STREAM</span>
+          <span class="text-emerald-400 animate-pulse">● LIVE TICKER</span>
+        </div>
+        <div class="space-y-1.5 text-xs text-[#FFB000]/90 font-mono">
+          <div>[19:30:02] INITIALIZING OUTBOUND RELAY VIA 127.0.0.1:4747 ... [OK]</div>
+          <div>[19:30:05] VERIFIED GMAIL SMTP CREDENTIALS WITH AES-256-GCM ... [OK]</div>
+          <div>[19:31:14] PACKET #01 DISPATCHED TO: aman.sharma@razorpay.com [ACCEPTED 250]</div>
+          <div>[19:31:32] JITTER PAUSE (18s) TO PROTECT SENDER REPUTATION ...</div>
+          <div>[19:31:50] PACKET #02 DISPATCHED TO: priya.patel@microsoft.com [ACCEPTED 250]</div>
+          <div class="text-emerald-400">[19:32:00] BATCH 01 COMPLETED // RESTING QUEUE WORKER</div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- Interactive Switcher Script -->
+  <script>
+    function switchTheme(theme) {
+      // Hide all
+      document.getElementById('theme-postmaster').classList.add('hidden');
+      document.getElementById('theme-paravion').classList.add('hidden');
+      document.getElementById('theme-telegraph').classList.add('hidden');
+
+      // Reset buttons
+      const btnPost = document.getElementById('btn-postmaster');
+      const btnPar = document.getElementById('btn-paravion');
+      const btnTel = document.getElementById('btn-telegraph');
+
+      [btnPost, btnPar, btnTel].forEach(btn => {
+        btn.className = "flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all text-gray-400 hover:text-white";
+      });
+
+      if (theme === 'postmaster') {
+        document.getElementById('theme-postmaster').classList.remove('hidden');
+        btnPost.className = "flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-amber-400 text-black shadow-sm font-bold";
+      } else if (theme === 'paravion') {
+        document.getElementById('theme-paravion').classList.remove('hidden');
+        btnPar.className = "flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-[#E63946] text-white shadow-sm font-bold";
+      } else if (theme === 'telegraph') {
+        document.getElementById('theme-telegraph').classList.remove('hidden');
+        btnTel.className = "flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-black shadow-sm font-bold";
+      }
+    }
+  </script>
+</body>
+</html>
