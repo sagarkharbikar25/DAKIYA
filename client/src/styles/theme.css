@@ -3,17 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --bg: #1C190C;
-  --surface: #292411;
-  --surface-2: #342E16;
-  --surface-3: #403819;
-  --border: rgba(255, 191, 11, 0.14);
-  --border-strong: rgba(255, 191, 11, 0.32);
+  --bg: #0F0E0B;
+  --surface: #181712;
+  --surface-2: #211F18;
+  --surface-3: #2C2920;
+  --border: rgba(255, 191, 11, 0.18);
+  --border-strong: rgba(255, 191, 11, 0.35);
   --accent: #FFBF0B;
-  --accent-ink: #292411;
+  --accent-ink: #181712;
   --text: #F7F7FF;
-  --text-muted: #B8B29A;
-  --text-faint: #7D7760;
+  --text-muted: #A8A28E;
+  --text-faint: #6B6654;
   --danger: #FB3640;
   --success: #4ADE80;
   --warning: #FF9F43;
@@ -137,6 +137,41 @@ select:focus {
 
 .animate-sending {
   animation: sendingPulse 1.4s ease-in-out infinite;
+}
+
+/* Postal Stamp Scalloped Edge Effect */
+.stamp-card-perforated {
+  position: relative;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+}
+.stamp-notch-left, .stamp-notch-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 10;
+}
+.stamp-notch-left { left: -8px; }
+.stamp-notch-right { right: -8px; }
+.stamp-notch-hole {
+  width: 14px;
+  height: 14px;
+  background-color: var(--bg);
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+}
+
+.shadow-glow-turmeric {
+  box-shadow: 0 0 16px rgba(255, 191, 11, 0.28);
+}
+.shadow-glow-subtle {
+  box-shadow: 0 0 12px rgba(255, 191, 11, 0.12);
 }
 
 /* Respect Reduced Motion */

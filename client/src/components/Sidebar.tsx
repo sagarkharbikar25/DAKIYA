@@ -28,9 +28,9 @@ const NAV_ITEMS = [
 
 export const Sidebar: React.FC = () => {
   return (
-    <aside className="w-64 bg-[#16140A] border-r border-postal flex flex-col h-screen select-none shrink-0 relative z-20">
-      {/* Brand Header: Devanagari डाकिया as hero */}
-      <div className="p-5 border-b border-postal flex items-center gap-3.5 bg-surface/30">
+    <aside className="w-64 bg-surface border-r border-postal flex flex-col h-screen select-none shrink-0 relative z-20">
+      {/* Brand Header: Golden 3D Origami Falcon & Devanagari डाकिया */}
+      <div className="p-4 border-b border-postal flex items-center gap-3.5 bg-surface/50">
         {/* Professional Postal Swift Stamp Logo */}
         <DakiyaLogo size={42} showTile={true} />
 
@@ -39,7 +39,7 @@ export const Sidebar: React.FC = () => {
             <h1 className="font-display text-2xl font-bold tracking-tight text-ghost leading-none">
               डाकिया
             </h1>
-            <span className="text-[9px] font-mono uppercase tracking-widest text-turmeric font-semibold">
+            <span className="text-[9px] font-mono uppercase tracking-widest text-turmeric font-bold">
               DAKIYA
             </span>
           </div>
@@ -62,22 +62,22 @@ export const Sidebar: React.FC = () => {
               key={item.path}
               to={item.path}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-2.5 text-xs font-medium transition-colors relative group border-l-[3px] ${
+                `flex items-center justify-between px-4 py-2.5 text-xs font-medium transition-all relative group ${
                   isActive
-                    ? 'border-turmeric bg-turmeric/[0.08] text-turmeric font-semibold'
-                    : 'border-transparent text-muted hover:text-ghost hover:bg-surface/50'
+                    ? 'bg-[#242014] text-turmeric font-semibold border-r-4 border-turmeric shadow-[0_0_14px_rgba(255,191,11,0.25)]'
+                    : 'border-r-4 border-transparent text-muted hover:text-ghost hover:bg-surface-2/50'
                 }`
               }
             >
               {({ isActive }) => (
-                <>
+                <div className="flex items-center gap-3 w-full">
                   <Icon
                     className={`w-4 h-4 shrink-0 transition-colors ${
                       isActive ? 'text-turmeric' : 'text-faint group-hover:text-muted'
                     }`}
                   />
                   <span className="font-sans">{item.label}</span>
-                </>
+                </div>
               )}
             </NavLink>
           );

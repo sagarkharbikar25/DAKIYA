@@ -2,17 +2,15 @@ import React, { useEffect, useState } from 'react';
 import {
   Send,
   Play,
-  FileSpreadsheet,
-  FileText,
-  Sliders,
   Calendar,
-  Bookmark,
   Layers,
+  CheckCircle2,
+  Clock,
+  MessageSquare,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiRequest } from '../api/client';
 import { StampCard } from '../components/ui/StampCard';
-import { PostmarkBadge } from '../components/ui/PostmarkBadge';
 import { EnvelopeEmpty } from '../components/ui/EnvelopeEmpty';
 
 interface DashboardData {
@@ -68,143 +66,204 @@ export const Dashboard: React.FC = () => {
   const maxHistoryCount = Math.max(10, ...data.history_14d.map((d) => d.count));
   const remainingToday = Math.max(0, data.daily_cap - data.today_sent);
   const quotaPct = Math.min(100, Math.round((data.today_sent / (data.daily_cap || 70)) * 100));
+  const deliveredCount = Math.max(0, data.total_sent - data.total_failed);
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
-      {/* Top Grid: Level 1 (Hero Stamp Card) + Level 2 (Ledger Row) */}
+    <div className="space-y-5 max-w-7xl mx-auto select-none">
+      {/* Top Grid: Hero Postage Stamp Card + Dispatch Activity Chart */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* LEVEL 1: HERO STAMP CARD (The one number that matters) */}
+        
+        {/* LEVEL 1: HERO POSTAGE STAMP CARD */}
         <div className="lg:col-span-5">
           <StampCard
             className="h-full bg-surface"
-            innerClassName="flex flex-col justify-between h-full min-h-[190px]"
+            innerClassName="flex flex-col justify-between h-full min-h-[220px] relative overflow-hidden"
           >
-            {/* Watermark in corner */}
-            <div className="absolute right-2 top-2 pointer-events-none">
-              <PostmarkBadge variant="watermark" label="POSTAGE" date="IST 19:00" className="w-20 h-20" />
+            {/* Concentric Postmark Arcs Watermark */}
+            <div className="absolute right-3 top-3 pointer-events-none opacity-20">
+              <svg width="110" height="110" viewBox="0 0 120 120" fill="none" className="-rotate-12">
+                <circle cx="60" cy="60" r="54" stroke="#FFBF0B" strokeWidth="2.5" strokeDasharray="6 4" />
+                <circle cx="60" cy="60" r="42" stroke="#FFBF0B" strokeWidth="1.5" />
+                <circle cx="60" cy="60" r="30" stroke="#FFBF0B" strokeWidth="2" strokeDasharray="3 3" />
+                <path d="M60 20 C70 40 70 80 60 100" stroke="#FFBF0B" strokeWidth="2" />
+                <path d="M20 60 C40 70 80 70 100 60" stroke="#FFBF0B" strokeWidth="2" />
+              </svg>
             </div>
 
-            <div>
+            <div className="space-y-3 relative z-10">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-faint font-semibold">
-                  TODAY'S POSTAL DISPATCH
+                <span className="text-xs font-mono text-muted tracking-wide">
+                  Sent Today:
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-surface border border-postal text-turmeric font-semibold">
                   CAP: {data.daily_cap}
                 </span>
               </div>
 
-              {/* Big Display Number in Fraunces */}
-              <div className="mt-3 flex items-baseline gap-2">
-                <span className="font-display text-5xl font-bold text-ghost tracking-tight tabular-nums">
+              {/* Big Display Number matching reference */}
+              <div className="flex items-baseline gap-2">
+                <span className="font-display text-5xl sm:text-6xl font-bold text-ghost tracking-tight tabular-nums">
                   {data.today_sent}
                 </span>
-                <span className="font-mono text-sm text-muted">
-                  / {data.daily_cap} letters sent
+                <span className="text-3xl sm:text-4xl font-mono text-muted/60 font-light">
+                  / {data.daily_cap}
                 </span>
               </div>
 
-              <p className="text-xs text-muted font-sans mt-2">
+              <p className="text-xs text-muted font-sans pt-1">
                 {remainingToday > 0
-                  ? `${remainingToday} slots remaining for tonight's window (19:00–23:00 IST).`
+                  ? `${remainingToday} dispatches remaining for tonight's window (19:00–23:00 IST).`
                   : 'Daily quota completed. Subsequent mail safely queued for tomorrow.'}
               </p>
             </div>
 
-            {/* Progress bar */}
-            <div className="mt-4 pt-3 border-t border-postal/60">
+            {/* Pacing progress rail */}
+            <div className="pt-3 border-t border-postal/50 relative z-10">
               <div className="flex items-center justify-between text-[10px] font-mono text-faint mb-1.5">
-                <span>DAILY PACING</span>
-                <span className="text-turmeric">{quotaPct}%</span>
+                <span>DAILY PACING BUFFER</span>
+                <span className="text-turmeric font-bold">{quotaPct}%</span>
               </div>
-              <div className="w-full bg-surface-2 rounded-full h-2 overflow-hidden border border-postal/40">
+              <div className="w-full bg-surface-2 rounded-full h-1.5 overflow-hidden border border-postal/30">
                 <div
                   className="bg-turmeric h-full rounded-full transition-all duration-300"
-                  style={{ width: `${Math.max(3, quotaPct)}%` }}
+                  style={{ width: `${Math.max(4, quotaPct)}%` }}
                 />
               </div>
             </div>
           </StampCard>
         </div>
 
-        {/* LEVEL 2: COHESIVE DISPATCH LEDGER (Mono numbers, tiny labels, hairline dividers) */}
-        <div className="lg:col-span-7 bg-surface rounded-lg border border-postal shadow-postal-card p-6 flex flex-col justify-between">
-          <div className="flex items-center justify-between border-b border-postal pb-3">
-            <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-faint font-semibold">
-              DISPATCH LEDGER (ALL-TIME AUDIT)
-            </span>
-            <span className="text-[10px] font-mono text-faint">
-              VERIFIED RECORD
+        {/* TOP RIGHT: DISPATCH ACTIVITY CHART */}
+        <div className="lg:col-span-7 bg-surface rounded-xl border border-postal p-6 shadow-sm flex flex-col justify-between relative overflow-hidden">
+          <div className="flex items-center justify-between border-b border-postal pb-3 relative z-10">
+            <div className="flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-turmeric" />
+              <h4 className="font-display font-semibold text-ghost text-base">Dispatch Activity Chart</h4>
+            </div>
+            <span className="text-xs font-mono text-muted bg-surface-2 px-2.5 py-0.5 rounded border border-postal">
+              {hoveredBar ? (
+                <>
+                  <strong className="text-turmeric">{hoveredBar.count} sent</strong> ({hoveredBar.label})
+                </>
+              ) : (
+                'Last 14 Days'
+              )}
             </span>
           </div>
 
-          <div className="grid grid-cols-3 divide-x divide-postal py-6">
-            {/* Ledger Col 1 */}
-            <div className="px-5 first:pl-0">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-faint block">
-                DELIVERED
-              </span>
-              <div className="mt-2 flex items-baseline gap-1.5">
-                <span className="font-mono text-3xl font-semibold text-ghost tabular-nums">
-                  {data.total_sent.toLocaleString()}
-                </span>
-              </div>
-              <span className="text-[11px] font-sans text-muted block mt-1">
-                Outbound letters
-              </span>
-            </div>
+          {/* Golden Bar Chart with dotted grid */}
+          <div className="pt-5 pb-1 relative z-10">
+            <div
+              className="h-36 flex items-end justify-between gap-2 px-2 border-b border-postal relative"
+              style={{
+                backgroundImage: 'radial-gradient(rgba(255, 191, 11, 0.12) 1px, transparent 1px)',
+                backgroundSize: '14px 14px',
+              }}
+            >
+              {data.history_14d.map((item, idx) => {
+                const heightPct = Math.max(6, Math.round((item.count / maxHistoryCount) * 100));
+                const isToday = idx === data.history_14d.length - 1;
 
-            {/* Ledger Col 2 */}
-            <div className="px-5">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-faint block">
-                DELIVERABILITY
-              </span>
-              <div className="mt-2 flex items-baseline gap-1.5">
-                <span className="font-mono text-3xl font-semibold text-success tabular-nums">
-                  {data.success_rate}%
-                </span>
-              </div>
-              <span className="text-[11px] font-mono text-faint block mt-1">
-                {data.total_failed === 0 ? (
-                  <span className="text-success">0 failed</span>
-                ) : (
-                  <span className="text-danger font-semibold">{data.total_failed} bounced</span>
-                )}
-              </span>
-            </div>
+                return (
+                  <div
+                    key={item.date}
+                    className="flex-1 flex flex-col items-center gap-1.5 group relative h-full justify-end cursor-pointer"
+                    onMouseEnter={() => setHoveredBar({ label: item.label, count: item.count, date: item.date })}
+                    onMouseLeave={() => setHoveredBar(null)}
+                  >
+                    {/* Tooltip */}
+                    <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-surface-3 border border-postal-strong text-ghost text-[10px] px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap z-20 font-mono">
+                      <strong>{item.count}</strong> sent
+                    </div>
 
-            {/* Ledger Col 3 */}
-            <div className="px-5 last:pr-0">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-faint block">
-                REPLIES LOGGED
-              </span>
-              <div className="mt-2 flex items-baseline gap-1.5">
-                <span className="font-mono text-3xl font-semibold text-ghost tabular-nums">
-                  {data.total_replied}
-                </span>
-              </div>
-              <span className="text-[11px] font-sans text-muted block mt-1">
-                Interviews & answers
-              </span>
+                    {/* Warm Gold Bar matching reference */}
+                    <div
+                      className={`w-full max-w-[20px] rounded-t transition-all ${
+                        item.count > 0
+                          ? isToday
+                            ? 'bg-turmeric shadow-[0_0_8px_rgba(255,191,11,0.5)]'
+                            : 'bg-turmeric/85 hover:bg-turmeric'
+                          : 'bg-surface-2/80 hover:bg-surface-2'
+                      }`}
+                      style={{ height: `${heightPct}%` }}
+                    />
+                    <span
+                      className={`text-[9px] font-mono leading-none ${
+                        isToday ? 'text-turmeric font-bold' : 'text-faint'
+                      }`}
+                    >
+                      {item.label.slice(0, 3)}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
-          </div>
-
-          <div className="border-t border-postal pt-3 flex items-center justify-between text-xs text-faint font-mono">
-            <span>Direct SMTP / OAuth 2.0 Engine</span>
-            <Link to="/history" className="text-turmeric hover:underline font-sans text-xs">
-              View Audit History →
-            </Link>
           </div>
         </div>
       </div>
 
-      {/* Middle Section: Active Queue or Clean Envelope Empty State */}
+      {/* MIDDLE ROW: 4-CARD METRIC LEDGER (Sent, Delivered, Success Rate, Replies) */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        {/* Card 1: Sent */}
+        <div className="bg-surface rounded-xl border border-postal p-5 shadow-sm space-y-1.5 hover:border-postal-strong transition-colors">
+          <span className="text-xs font-mono text-muted block">Sent:</span>
+          <div className="font-display text-3xl font-bold text-ghost tabular-nums">
+            {data.total_sent.toLocaleString()}
+          </div>
+          <span className="text-[11px] font-mono text-faint block">Total queued letters</span>
+        </div>
+
+        {/* Card 2: Delivered */}
+        <div className="bg-surface rounded-xl border border-postal p-5 shadow-sm space-y-1.5 hover:border-postal-strong transition-colors">
+          <span className="text-xs font-mono text-muted block">Delivered:</span>
+          <div className="font-display text-3xl font-bold text-ghost tabular-nums">
+            {deliveredCount.toLocaleString()}
+          </div>
+          <span className="text-[11px] font-mono text-emerald-400 block">Accepted by Gmail</span>
+        </div>
+
+        {/* Card 3: Success Rate */}
+        <div className="bg-surface rounded-xl border border-postal p-5 shadow-sm space-y-1.5 hover:border-postal-strong transition-colors">
+          <span className="text-xs font-mono text-muted block">Success Rate:</span>
+          <div className="font-display text-3xl font-bold text-ghost tabular-nums">
+            {data.success_rate}%
+          </div>
+          <span className="text-[11px] font-mono text-faint block">
+            {data.total_failed === 0 ? '0 delivery failures' : `${data.total_failed} bounces filtered`}
+          </span>
+        </div>
+
+        {/* Card 4: Replies */}
+        <div className="bg-surface rounded-xl border border-postal p-5 shadow-sm space-y-1.5 hover:border-postal-strong transition-colors">
+          <span className="text-xs font-mono text-muted block">Replies:</span>
+          <div className="font-display text-3xl font-bold text-ghost tabular-nums">
+            {data.total_replied}
+          </div>
+          <span className="text-[11px] font-mono text-turmeric block">Recruiter responses</span>
+        </div>
+      </div>
+
+      {/* BOTTOM ROW: METRIC LEDGER PROGRESS STRIP */}
+      <div className="bg-surface rounded-xl border border-postal p-4 shadow-sm space-y-2">
+        <div className="flex items-center justify-between text-xs font-mono">
+          <span className="text-muted font-medium">4card Metric Ledger</span>
+          <span className="text-faint text-[11px]">Syncing to SQLite vault</span>
+        </div>
+        <div className="w-full bg-surface-2 rounded-full h-2 overflow-hidden border border-postal/40 relative">
+          <div
+            className="bg-gradient-to-r from-turmeric to-amber-400 h-full rounded-full shadow-[0_0_10px_rgba(255,191,11,0.6)]"
+            style={{ width: `${Math.max(12, quotaPct)}%` }}
+          />
+        </div>
+      </div>
+
+      {/* ACTIVE CAMPAIGN OR IDLE STATE */}
       {data.active_campaign ? (
-        <div className="bg-surface rounded-lg border border-postal-strong p-6 shadow-postal-card relative overflow-hidden">
+        <div className="bg-surface rounded-xl border border-postal-strong p-6 shadow-sm relative overflow-hidden">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-turmeric animate-sending" />
+                <span className="w-2 h-2 rounded-full bg-turmeric animate-ping" />
                 <span className="text-[10px] font-mono uppercase tracking-widest text-turmeric font-semibold">
                   DISPATCH IN FLIGHT
                 </span>
@@ -218,7 +277,7 @@ export const Dashboard: React.FC = () => {
 
             <Link
               to="/queue"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-turmeric text-accent-ink font-semibold text-xs tracking-wide shadow-btn-pressed hover:-translate-y-0.5 active:translate-y-0 transition-all self-start sm:self-auto"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-turmeric text-accent-ink font-semibold text-xs tracking-wide shadow-sm hover:brightness-105 active:scale-[0.98] transition-all self-start sm:self-auto"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
               <span>Open Queue Controls</span>
@@ -227,8 +286,8 @@ export const Dashboard: React.FC = () => {
         </div>
       ) : (
         <EnvelopeEmpty
-          headline="Queue is Ready & Idle"
-          subline="No outreach campaign is currently running. Start a targeted job application campaign or inspect your uploaded contacts."
+          headline="Postal Queue Ready"
+          subline="No outreach campaign is currently running. Select a target candidate list and template to launch your next batch."
           actionLabel="Launch Campaign Wizard"
           onAction={() => {
             apiRequest<any>('/api/campaigns', { method: 'POST', body: JSON.stringify({}) })
@@ -237,147 +296,6 @@ export const Dashboard: React.FC = () => {
           }}
         />
       )}
-
-      {/* 14-Day Delivery History Chart (Level 2: Normal card with Turmeric bars & dotted grid) */}
-      <div className="bg-surface rounded-lg border border-postal p-6 shadow-postal-card relative">
-        {/* Subtle Postmark Watermark in Header */}
-        <div className="absolute right-6 top-4 pointer-events-none">
-          <PostmarkBadge variant="watermark" label="RMS OUTBOUND" date="PAID 14D" className="w-24 h-24" />
-        </div>
-
-        <div className="flex items-center justify-between border-b border-postal pb-3 relative z-10">
-          <div className="flex items-center gap-2.5">
-            <Calendar className="w-4 h-4 text-turmeric" />
-            <div>
-              <h4 className="font-display font-semibold text-ghost text-base">14-Day Outbound Record</h4>
-              <p className="text-[11px] text-muted">Daily dispatched email volume over the last fortnight</p>
-            </div>
-          </div>
-          <span className="text-xs font-mono text-muted bg-surface-2 px-2.5 py-1 rounded border border-postal">
-            {hoveredBar ? (
-              <>
-                <strong className="text-turmeric">{hoveredBar.count} sent</strong> on {hoveredBar.label}
-              </>
-            ) : (
-              'Hover bars for count'
-            )}
-          </span>
-        </div>
-
-        {/* Bar chart container with thin axes and faint dotted grid */}
-        <div className="pt-6 pb-2 relative z-10">
-          <div
-            className="h-44 flex items-end justify-between gap-2 px-3 border-b border-postal relative"
-            style={{
-              backgroundImage: 'radial-gradient(rgba(255, 191, 11, 0.1) 1px, transparent 1px)',
-              backgroundSize: '16px 16px',
-            }}
-          >
-            {data.history_14d.map((item, idx) => {
-              const heightPct = Math.max(6, Math.round((item.count / maxHistoryCount) * 100));
-              const isToday = idx === data.history_14d.length - 1;
-
-              return (
-                <div
-                  key={item.date}
-                  className="flex-1 flex flex-col items-center gap-2 group relative h-full justify-end cursor-pointer"
-                  onMouseEnter={() => setHoveredBar({ label: item.label, count: item.count, date: item.date })}
-                  onMouseLeave={() => setHoveredBar(null)}
-                >
-                  {/* Floating tooltip */}
-                  <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-surface-3 border border-postal-strong text-ghost text-[10px] px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap z-20 font-mono">
-                    <strong>{item.count}</strong> sent
-                  </div>
-
-                  {/* Solid Turmeric Bar (No gradients) */}
-                  <div
-                    className={`w-full max-w-[22px] rounded-t transition-all ${
-                      item.count > 0
-                        ? isToday
-                          ? 'bg-turmeric'
-                          : 'bg-turmeric/80 hover:bg-turmeric'
-                        : 'bg-surface-2/70 hover:bg-surface-2'
-                    }`}
-                    style={{ height: `${heightPct}%` }}
-                  />
-
-                  {/* Date label */}
-                  <span
-                    className={`text-[10px] font-mono whitespace-nowrap truncate w-full text-center ${
-                      isToday ? 'text-turmeric font-bold' : 'text-faint'
-                    }`}
-                  >
-                    {item.label.split(' ')[1] || item.label}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* LEVEL 3: QUIET BLOCKS (No border, only background --surface-2) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Link
-          to="/campaigns"
-          className="bg-surface-2 p-4 rounded-lg hover:bg-surface-3 transition-colors flex items-center gap-3.5 group select-none"
-        >
-          <div className="w-9 h-9 rounded bg-surface flex items-center justify-center text-turmeric shrink-0">
-            <Send className="w-4 h-4" />
-          </div>
-          <div className="min-w-0">
-            <h5 className="text-xs font-semibold text-ghost group-hover:text-turmeric transition-colors truncate">
-              Outreach Campaigns
-            </h5>
-            <p className="text-[11px] text-muted truncate">Draft, schedule & send</p>
-          </div>
-        </Link>
-
-        <Link
-          to="/lists"
-          className="bg-surface-2 p-4 rounded-lg hover:bg-surface-3 transition-colors flex items-center gap-3.5 group select-none"
-        >
-          <div className="w-9 h-9 rounded bg-surface flex items-center justify-center text-turmeric shrink-0">
-            <FileSpreadsheet className="w-4 h-4" />
-          </div>
-          <div className="min-w-0">
-            <h5 className="text-xs font-semibold text-ghost group-hover:text-turmeric transition-colors truncate">
-              Contact Lists
-            </h5>
-            <p className="text-[11px] text-muted truncate">Clean Excel & CSV data</p>
-          </div>
-        </Link>
-
-        <Link
-          to="/resumes"
-          className="bg-surface-2 p-4 rounded-lg hover:bg-surface-3 transition-colors flex items-center gap-3.5 group select-none"
-        >
-          <div className="w-9 h-9 rounded bg-surface flex items-center justify-center text-turmeric shrink-0">
-            <FileText className="w-4 h-4" />
-          </div>
-          <div className="min-w-0">
-            <h5 className="text-xs font-semibold text-ghost group-hover:text-turmeric transition-colors truncate">
-              PDF Resumes
-            </h5>
-            <p className="text-[11px] text-muted truncate">Role-tagged attachments</p>
-          </div>
-        </Link>
-
-        <Link
-          to="/settings"
-          className="bg-surface-2 p-4 rounded-lg hover:bg-surface-3 transition-colors flex items-center gap-3.5 group select-none"
-        >
-          <div className="w-9 h-9 rounded bg-surface flex items-center justify-center text-turmeric shrink-0">
-            <Sliders className="w-4 h-4" />
-          </div>
-          <div className="min-w-0">
-            <h5 className="text-xs font-semibold text-ghost group-hover:text-turmeric transition-colors truncate">
-              Quota & Limits
-            </h5>
-            <p className="text-[11px] text-muted truncate">Daily cap & IST hours</p>
-          </div>
-        </Link>
-      </div>
     </div>
   );
 };

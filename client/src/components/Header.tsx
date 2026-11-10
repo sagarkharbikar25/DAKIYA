@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Plus, Search } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { apiRequest } from '../api/client';
 import { FrankingLines } from './ui/FrankingLines';
@@ -77,6 +77,16 @@ export const Header: React.FC<HeaderProps> = ({ title, subtitle }) => {
           isConnected={isConnected}
           isSmtp={isSmtp}
         />
+
+        {/* Search Input Box matching the reference design */}
+        <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-lg border border-postal bg-surface-2 text-xs font-mono text-muted w-40 focus-within:w-52 focus-within:border-turmeric/60 transition-all">
+          <Search className="w-3.5 h-3.5 text-faint shrink-0" />
+          <input
+            type="text"
+            placeholder="Search"
+            className="!bg-transparent !text-ghost !font-sans placeholder:!text-faint text-xs focus:!outline-none w-full border-none p-0"
+          />
+        </div>
 
         {/* Primary Action Button: Solid Turmeric, 8px radius, dark text, subtle 2px bottom pressed edge */}
         <button
