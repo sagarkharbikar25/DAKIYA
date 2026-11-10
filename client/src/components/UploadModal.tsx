@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { X, Upload, FileSpreadsheet, AlertCircle } from 'lucide-react';
 import { apiRequest } from '../api/client';
 
@@ -15,15 +15,23 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // Reset fields whenever the modal is opened
+  useEffect(() => {
+    if (isOpen) {
+      setFile(null);
+      setName('');
+      setError(null);
+      setUploading(false);
+    }
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const selected = e.target.files[0];
       setFile(selected);
-      if (!name) {
-        setName(selected.name.replace(/\.[^/.]+$/, ''));
-      }
+      setName(selected.name.replace(/\.[^/.]+$/, ''));
       setError(null);
     }
   };
@@ -36,9 +44,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
       const allowed = ['xlsx', 'csv', 'docx', 'pdf', 'txt'];
       if (ext && allowed.includes(ext)) {
         setFile(dropped);
-        if (!name) {
-          setName(dropped.name.replace(/\.[^/.]+$/, ''));
-        }
+        setName(dropped.name.replace(/\.[^/.]+$/, ''));
         setError(null);
       } else {
         setError('Supported files: .xlsx, .csv, .docx, .pdf, .txt');
