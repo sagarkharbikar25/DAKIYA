@@ -8,6 +8,17 @@
     "client",
     "server"
   ],
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.3.1",
+    "papaparse": "^5.7.0",
+    "pino": "^9.6.0",
+    "zod": "^3.24.2"
+  },
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "build:client": "npm run build --workspace=@dakiya/client",
@@ -31,7 +42,8 @@
       "electron/**/*",
       "client/dist/**/*",
       "server/dist/**/*",
-      "package.json"
+      "package.json",
+      "node_modules/**/*"
     ],
     "win": {
       "target": [
