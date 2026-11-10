@@ -40,25 +40,25 @@ export const StatusStrip: React.FC<StatusStripProps> = ({
   })();
 
   return (
-    <div className="flex items-center gap-3 select-none">
+    <div className="flex items-center gap-2.5 select-none">
       {/* Postal Counter Status Strip: Enhanced OPEN/CLOSED & Today's Cap */}
-      <div className="flex items-center rounded-lg border border-postal-strong bg-surface-2 px-3.5 py-1.5 shadow-sm">
+      <div className="flex items-center h-9 rounded-xl border border-postal-strong bg-surface-2 px-3.5 shadow-sm">
         {/* Open/Closed indicator */}
         <div className="flex items-center gap-2">
           {isCurrentlyOpen ? (
             <>
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 ring-2 ring-emerald-400/25" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 ring-2 ring-emerald-400/20" />
               </span>
-              <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono text-[10px] font-bold tracking-wider">
+              <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono text-[10px] font-bold tracking-wider leading-none">
                 OPEN
               </span>
             </>
           ) : (
             <>
               <span className="w-2 h-2 rounded-full bg-faint shrink-0" />
-              <span className="px-1.5 py-0.5 rounded bg-surface-3 border border-postal text-faint font-mono text-[10px] font-semibold tracking-wider">
+              <span className="px-1.5 py-0.5 rounded bg-surface-3 border border-postal text-faint font-mono text-[10px] font-semibold tracking-wider leading-none">
                 CLOSED
               </span>
             </>
@@ -70,14 +70,14 @@ export const StatusStrip: React.FC<StatusStripProps> = ({
         </div>
 
         {/* Vertical divider */}
-        <span className="mx-3 h-3.5 w-px bg-postal-strong" aria-hidden="true" />
+        <span className="mx-3 h-4 w-px bg-postal-strong" aria-hidden="true" />
 
         {/* Quota counter */}
         <div className="flex items-center gap-1.5 font-mono text-xs">
           <span className="text-faint text-[10px] uppercase tracking-wider font-medium">SENT TODAY</span>
-          <strong className="text-turmeric font-bold tabular-nums text-xs">
+          <span className="px-1.5 py-0.5 rounded bg-turmeric/10 border border-turmeric/20 text-turmeric font-bold tabular-nums text-xs leading-none">
             {todaySent}/{dailyCap}
-          </strong>
+          </span>
         </div>
       </div>
 
@@ -88,7 +88,7 @@ export const StatusStrip: React.FC<StatusStripProps> = ({
         className="transition-all hover:scale-[1.02] active:scale-[0.98]"
       >
         {isConnected ? (
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-emerald-500/50 bg-emerald-950/70 hover:bg-emerald-900/80 shadow-sm transition-colors group">
+          <span className="inline-flex items-center h-9 gap-2 px-3.5 rounded-xl border border-emerald-500/40 bg-emerald-950/70 hover:bg-emerald-900/80 shadow-sm transition-colors group">
             <span className="relative flex h-2 w-2 shrink-0">
               <span className="animate-pulse absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
@@ -99,7 +99,7 @@ export const StatusStrip: React.FC<StatusStripProps> = ({
             <Check className="w-3.5 h-3.5 text-emerald-400 stroke-[2.5]" />
           </span>
         ) : (
-          <span className="hazard-stripes inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-warning/80 font-mono text-[10px] uppercase tracking-widest font-bold text-accent-ink shadow-sm">
+          <span className="hazard-stripes inline-flex items-center h-9 gap-1.5 px-3.5 rounded-xl border border-warning/80 font-mono text-[10px] uppercase tracking-widest font-bold text-accent-ink shadow-sm">
             <span>⚠</span>
             <span>MOCK MODE</span>
           </span>
