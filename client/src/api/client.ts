@@ -1,16 +1,24 @@
 let cachedToken: string | null = null;
+let tokenPromise: Promise<string> | null = null;
 
 async function getSessionToken(): Promise<string> {
   if (cachedToken) {
     return cachedToken;
   }
-  const res = await fetch('/api/session');
-  if (!res.ok) {
-    throw new Error('Failed to obtain session token from Dakiya server');
+  if (!tokenPromise) {
+    tokenPromise = (async () => {
+      const res = await fetch('/api/session');
+      if (!res.ok) {
+        throw new Error('Failed to obtain session token from Dakiya server');
+      }
+      const data = await res.json();
+      cachedToken = data.token;
+      return data.token;
+    })().finally(() => {
+      tokenPromise = null;
+    });
   }
-  const data = await res.json();
-  cachedToken = data.token;
-  return data.token;
+  return tokenPromise;
 }
 
 export async function apiRequest<T = any>(

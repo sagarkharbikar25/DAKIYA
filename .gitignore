@@ -9,12 +9,17 @@ build/
 client/dist/
 server/dist/
 dist-electron/
+dist-release/
+*.tsbuildinfo
 
-# Local data & secrets
+# Local data, test fixtures & secrets
 data/
 .env
 .env.local
 *.log
+test-*.txt
+test_contacts.xlsx
+scripts/create_test_excel.js
 
 # Editor / OS
 .DS_Store

@@ -45,8 +45,16 @@ function getRandomInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+let isTicking = false;
+
 export async function tickQueue(): Promise<void> {
-  const db = getDb();
+  if (isTicking) {
+    return;
+  }
+  isTicking = true;
+
+  try {
+    const db = getDb();
 
   // 1. Check queue_state
   const queueState = db.prepare('SELECT * FROM queue_state WHERE id = 1').get() as any;
@@ -250,6 +258,9 @@ export async function tickQueue(): Promise<void> {
       VALUES (?, ?, 'failed', ?)
     `).run(nextRecipient.id, failedAt, err.message);
   }
+} finally {
+  isTicking = false;
+}
 }
 
 export function startQueueWorker(intervalMs = 1000): void {

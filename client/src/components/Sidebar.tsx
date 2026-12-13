@@ -31,15 +31,15 @@ export const Sidebar: React.FC = () => {
     <aside className="w-64 bg-surface border-r border-postal flex flex-col h-screen select-none shrink-0 relative z-20">
       {/* Brand Header: Golden 3D Origami Falcon & Devanagari डाकिया */}
       <div className="p-4 border-b border-postal flex items-center gap-3.5 bg-surface/50">
-        {/* Professional Postal Swift Stamp Logo */}
-        <DakiyaLogo size={42} showTile={true} />
+        {/* Floating 3D Origami Postal Falcon */}
+        <DakiyaLogo size={44} showTile={false} />
 
         <div className="min-w-0">
           <div className="flex items-baseline gap-1.5">
             <h1 className="font-display text-2xl font-bold tracking-tight text-ghost leading-none">
               डाकिया
             </h1>
-            <span className="text-[9px] font-mono uppercase tracking-widest text-turmeric font-bold">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-turmeric font-bold">
               DAKIYA
             </span>
           </div>

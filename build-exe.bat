@@ -62,12 +62,13 @@ echo               BUILD SUCCESSFUL! 🎉
 echo =========================================================
 echo.
 echo Your Windows executables are located in:
-echo   d:\dakiya\dist-electron\
+echo   d:\dakiya\dist-release\
 echo.
 echo 1. Portable EXE: Runs immediately without installation!
 echo 2. Setup Installer: Installs to Windows Start Menu and Desktop!
 echo.
 echo Opening output directory in Windows Explorer...
-start "" "%~dp0dist-electron"
+start "" "%~dp0dist-release"
 
 pause
+

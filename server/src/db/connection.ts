@@ -12,12 +12,20 @@ export function getDb(): DatabaseSync {
   ensureDataDirsExist();
   dbInstance = new DatabaseSync(DB_PATH);
 
-  // Enable WAL mode and foreign key constraints
+  // High-performance, concurrency-safe PRAGMAs
   dbInstance.exec('PRAGMA journal_mode = WAL;');
   dbInstance.exec('PRAGMA foreign_keys = ON;');
+  dbInstance.exec('PRAGMA busy_timeout = 5000;');
+  dbInstance.exec('PRAGMA synchronous = NORMAL;');
 
-  // Run schema initialization
-  dbInstance.exec(INIT_SQL);
+  // Run schema initialization once if settings table is missing
+  const tableCheck = dbInstance
+    .prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='settings'")
+    .get();
+
+  if (!tableCheck) {
+    dbInstance.exec(INIT_SQL);
+  }
 
   return dbInstance;
 }
