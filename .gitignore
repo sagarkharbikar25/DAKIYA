@@ -3,7 +3,7 @@ node_modules/
 .pnp
 .pnp.js
 
-# Build artifacts
+# Build artifacts & TypeScript caches
 dist/
 build/
 client/dist/
@@ -12,18 +12,55 @@ dist-electron/
 dist-release/
 *.tsbuildinfo
 
-# Local data, test fixtures & secrets
+# Local data, SQLite databases & secrets (NEVER commit)
 data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.secret
+*.key
+*.pem
 .env
-.env.local
+.env.*
+!.env.example
+client_secret*.json
+credentials*.json
 *.log
+
+# Public folder extra/draft concept images (keep only active logo.png & dakiya-bird-logo.jpg)
+client/public/*.jpg
+client/public/*.png
+client/public/*.svg
+client/public/concepts.html
+!client/public/logo.png
+!client/public/dakiya-bird-logo.jpg
+
+# Local test fixtures & scratch
 test-*.txt
-test_contacts.xlsx
+test_*.xlsx
 scripts/create_test_excel.js
+scratch/
+ref/
+
+# Internal agent / GSD scaffolding (local workspace only)
+.agent/
+.agents/
+.gemini/
+.gsd/
+adapters/
+GSD-STYLE.md
+PHASE_WISE_PLAN.md
+PROJECT_RULES.md
+model_capabilities.yaml
+VERSION
+scripts/search_repo.*
+scripts/setup_search.*
+scripts/validate-*
 
 # Editor / OS
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-

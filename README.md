@@ -23,6 +23,16 @@
 
 ---
 
+## Demo Walkthrough
+
+<p align="center">
+  <img src="docs/dakiya-demo.gif" alt="Dakiya Interactive Walkthrough Demo" width="100%" />
+</p>
+
+> Prefer HD video? [**Watch / Download Demo Video (`dakiya-demo.mp4`)**](docs/dakiya-demo.mp4)
+
+---
+
 ## Download Windows Desktop App (`.exe`)
 
 Run Dakiya immediately on Windows without installing Node.js or running a terminal server — the Express backend, SQLite vault, and queue worker are bundled directly inside the desktop app.
@@ -32,31 +42,59 @@ Run Dakiya immediately on Windows without installing Node.js or running a termin
 | **`Dakiya-Portable-1.0.0.exe`** | Portable Executable | Instant launch, zero installation | [**Download Portable `.exe`**](https://github.com/sagarkharbikar25/DAKIYA/releases/download/v1.0.0/Dakiya-Portable-1.0.0.exe) |
 | **`Dakiya-Setup-1.0.0.exe`** | Windows NSIS Installer | Start Menu & Desktop shortcuts | [**Download Setup Installer `.exe`**](https://github.com/sagarkharbikar25/DAKIYA/releases/download/v1.0.0/Dakiya-Setup-1.0.0.exe) |
 
-> Browse all release binaries and checksums on the [**Releases Page**](https://github.com/sagarkharbikar25/DAKIYA/releases/latest).
+> Browse all release binaries on the [**Releases Page**](https://github.com/sagarkharbikar25/DAKIYA/releases/latest).
+
+---
+
+## How to Use Dakiya (Complete Workflow)
+
+```mermaid
+flowchart LR
+    A["1. Connect Gmail\n(App Password / OAuth / Mock)"] --> B["2. Import Contacts\n(XLSX, CSV, PDF, DOCX, TXT)"]
+    B --> C["3. Prepare Assets\n(Templates, Subjects, Resume PDF)"]
+    C --> D["4. 5-Step Wizard\n(Select, Preview & Test Send)"]
+    D --> E["5. Human-Safe Queue\n(10-Batch Jitter + IST Window)"]
+    E --> F["6. History & Follow-Ups\n(Threaded Re: Replies)"]
+```
+
+### Step 1 — Launch Dakiya
+- Download and double-click **`Dakiya-Portable-1.0.0.exe`** (or install via `Dakiya-Setup-1.0.0.exe`).
+- By default, Dakiya boots in **Mock Mode** so you can explore the full workflow safely without sending real emails.
+
+### Step 2 — Connect Your Gmail & Pacing Rules (`Settings`)
+- **Option A — Gmail App Password (Fastest):** Enable 2-Step Verification on Google, create a 16-character App Password, and enter your Gmail + App Password in **Settings**.
+- **Option B — Google OAuth 2.0:** Add your OAuth Client ID & Secret with redirect URI `http://127.0.0.1:4747/api/auth/google/callback` and click **Connect with Google**.
+- Set your daily send cap (**70/day** recommended for personal Gmail safety; default max **200/day**) and active dispatch window (default **19:00–23:00 IST**).
+
+### Step 3 — Prepare Contacts, Templates & Resume
+1. **Data Lists (`/lists`):** Upload `.xlsx` or `.csv` recruiter sheets, or use **Smart Convert** to extract contacts directly from `.pdf`, `.docx`, or `.txt` files.
+2. **Templates (`/templates`) & Subjects (`/subjects`):** Craft outreach copy with dynamic variables and safe fallbacks:
+   ```text
+   Hi {{first_name|there}},
+
+   I am reaching out regarding Software Engineer opportunities at {{company|your team}}...
+   ```
+3. **Resumes (`/resumes`):** Upload your PDF resume and set a clean **Send-As Filename** (e.g., `YourName_SDE_Resume.pdf`) that recruiters see in their inbox.
+
+### Step 4 — Build & Preview in the 5-Step Wizard (`Campaigns`)
+1. **Choose Assets:** Pick your template, subject lines, and attached resume.
+2. **Select People:** Review contacts sorted A–Z with automatic alerts for duplicates or previously contacted recipients.
+3. **Preview Mails:** Inspect every rendered email individually, fix any missing variable highlights, optionally override a single recipient's copy, and send yourself a **Test Mail**.
+4. **Schedule & Limits:** Confirm the IST sending window and daily pacing buffer.
+5. **Confirm & Launch:** Queue the campaign safely.
+
+### Step 5 — Monitor Live Queue & Send Threaded Follow-Ups
+- **Live Queue (`/queue`):** Dakiya dispatches in **10-email batches**, waits **25–50 seconds** between mails, and pauses **3–5 minutes** between batches. If your laptop shuts down mid-send, interrupted items automatically recover as `uncertain` on reboot to prevent double-sends.
+- **History & Follow-Ups (`/history` & `/campaigns`):** Mark recruiters who responded with **Mark Replied**, then launch a **Threaded Follow-Up** (`3`, `5`, or `7` days later) that reuses the original Gmail `threadId` and `In-Reply-To` header so follow-ups stay neatly in the same thread.
 
 ---
 
 ## Key Highlights
 
-- **100% Local & Privacy-First:** Binds exclusively to `127.0.0.1:4747` with an embedded SQLite database (`node:sqlite` in WAL mode). Your recruiter lists, resumes, templates, and credentials never leave your machine.
-- **Human-Safe Queue Pacing:** Protects your personal Gmail sender reputation:
-  - Configurable daily send cap (default **200/day**, one-click **70/day** safe preset).
-  - Batch chunking (**10 emails** per batch) with **3–5 minute** batch breaks.
-  - Randomized **25–50 second** delays between individual dispatches.
-  - Automatic sending window enforcement (**19:00–23:00 IST** default).
-- **Smart Contact Converter:** Drop `.xlsx`, `.csv`, `.docx`, `.pdf`, or `.txt` files to automatically extract emails, infer names/companies, deduplicate entries, and save clean lists or export formatted `.xlsx` spreadsheets.
-- **5-Step Draft-Safe Campaign Wizard:**
-  1. **Choose** template, subject lines, and resume attachment (with custom *Send-As* filename).
-  2. **Select** recipients (A–Z sorted, automatic duplicate and previously-mailed warnings).
-  3. **Preview** rendered emails per recipient with `{{variable|fallback}}` highlighting and live test sends.
-  4. **Schedule** dispatch timing inside your active sending window.
-  5. **Confirm & Queue** with crash-safe state persistence.
-- **Threaded Follow-Ups:** Target non-repliers after **3, 5, or 7 days**, automatically prefixing `Re:` and preserving `gmail_thread_id` / `In-Reply-To` headers so follow-ups stay inside the original Gmail thread.
-- **Crash & Reboot Resilience:** If your system shuts down mid-dispatch, in-flight emails transition safely to `uncertain` on startup and pause the queue to prevent duplicate sends.
-- **Pluggable Dispatch Engines:**
-  - **Mock Mode:** Test full campaigns with simulated delays before connecting a real mailbox.
-  - **Gmail OAuth 2.0:** Official `gmail.send` integration with AES-256-GCM encrypted refresh tokens.
-  - **Gmail App Password SMTP:** Direct Nodemailer SMTP support with connection timeouts.
+- **100% Local & Privacy-First:** Binds strictly to `127.0.0.1:4747` with an embedded SQLite database (`node:sqlite` in WAL mode). Your recruiter lists, resumes, templates, and credentials never leave your machine.
+- **Zero External Database Dependencies:** Built with Node.js native `node:sqlite`, `node:crypto` (AES-256-GCM encrypted credentials), and local filesystem storage.
+- **Obsidian & Turmeric Falcon UI:** Warm obsidian canvas (`#0F0E0B`), dark malt cards (`#181712`), Turmeric Gold accents (`#FFBF0B`), Postage Stamp quota card, and 14-day Dispatch Activity Chart.
+- **Multi-Format Contact Extraction:** Parses `.xlsx`, `.csv`, `.docx`, `.pdf`, and `.txt` locally via ExcelJS, PapaParse, Mammoth, and `pdf-parse`.
 
 ---
 
@@ -107,33 +145,12 @@ npm run electron:build
 
 ---
 
-## Gmail Setup Guide
-
-### Option A: Mock Mode (Default)
-Out of the box, Dakiya simulates sending with realistic queue delays and delivery logs so you can test templates, attachments, and pacing safely with zero configuration.
-
-### Option B: Gmail App Password (Fastest)
-1. Enable **2-Step Verification** on your Google Account.
-2. Generate a 16-character **App Password** for Mail.
-3. Open Dakiya **Settings**, enter your Gmail address and App Password, and save.
-
-### Option C: Google OAuth 2.0
-1. Open [Google Cloud Console](https://console.cloud.google.com) and enable the **Gmail API**.
-2. Create an **OAuth 2.0 Client ID** (*Web application*).
-3. Add the authorized redirect URI:
-   ```text
-   http://127.0.0.1:4747/api/auth/google/callback
-   ```
-4. Paste your **Client ID** and **Client Secret** in Dakiya **Settings**, click **Save Credentials**, and complete **Connect with Google**.
-
----
-
 ## Project Structure
 
 ```text
 DAKIYA/
 ├── client/                     # React 19 + Vite + Tailwind CSS frontend
-│   ├── public/                 # Logos, favicons & static assets
+│   ├── public/                 # App icon & README logo assets
 │   └── src/
 │       ├── api/                # Session-authenticated API client
 │       ├── components/         # Sidebar, Header, Modals, Postal UI primitives
@@ -147,7 +164,9 @@ DAKIYA/
 │       ├── routes/             # REST endpoints (campaigns, lists, convert, queue, auth, history)
 │       └── services/           # Gmail API, SMTP, MailBuilder, Crypto, Contact Extractor
 ├── electron/                   # Desktop shell (main.cjs, preload.cjs, icon.png)
+├── docs/                       # Walkthrough demo video (.mp4) & preview (.gif)
 ├── plan/                       # Architecture specs & v2 roadmap (Android APK + Vercel)
+├── .env.example                # Safe optional environment overrides template
 ├── build-exe.bat               # Windows .exe build script
 ├── LICENSE                     # MIT License
 └── package.json                # Monorepo workspaces & Electron Builder config
@@ -158,8 +177,8 @@ DAKIYA/
 ## Security Architecture
 
 - **Loopback Isolation:** Server binds strictly to `127.0.0.1:4747` — never exposed to external network interfaces.
-- **In-Memory Session Guard:** Generates a fresh cryptographically random `x-session-token` on every server boot to block unauthorized cross-origin requests.
-- **Encrypted Credentials at Rest:** OAuth refresh tokens and SMTP credentials are encrypted locally using **AES-256-GCM** with a machine-generated key stored in `.secret`.
+- **In-Memory Session Guard:** Generates a fresh cryptographically random `x-session-token` on every server boot and validates localhost origins.
+- **Encrypted Credentials at Rest:** OAuth refresh tokens and SMTP credentials are encrypted locally using **AES-256-GCM** with a machine-generated key stored in `.secret` (`data/` is gitignored and strictly local).
 
 ---
 

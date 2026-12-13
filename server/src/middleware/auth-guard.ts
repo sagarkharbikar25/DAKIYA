@@ -1,10 +1,13 @@
 import { Request, Response, NextFunction } from 'express';
 import crypto from 'crypto';
+import { PORT } from '../config';
 
 // In-memory session token generated fresh on every server startup
 export const SESSION_TOKEN = crypto.randomBytes(32).toString('hex');
 
 const ALLOWED_ORIGINS = [
+  `http://localhost:${PORT}`,
+  `http://127.0.0.1:${PORT}`,
   'http://localhost:4747',
   'http://127.0.0.1:4747',
   'http://localhost:5173',

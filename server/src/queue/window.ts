@@ -46,14 +46,16 @@ export function isInsideWindow(windowStart = '19:00', windowEnd = '23:00', date 
 
 export function getTodaySentCount(db: DatabaseSync): number {
   const ist = getIstTime();
-  // Count sent recipients matching today's IST date prefix
+  // Count sent recipients matching today's IST date
   const rows = db
     .prepare(`
       SELECT COUNT(*) as count
       FROM recipients
-      WHERE status = 'sent' AND sent_at IS NOT NULL
+      WHERE status = 'sent'
+        AND sent_at IS NOT NULL
+        AND date(sent_at, '+330 minutes') = ?
     `)
-    .get() as { count: number };
+    .get(ist.dateStr) as { count: number };
 
   return rows.count;
 }
